@@ -1,0 +1,46 @@
+{
+  "name": "@autoride/mobile-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared React Native UI for the rider and driver apps (TypeScript source, compiled by each app's Metro). Uses the APP's copy of React / React Native — see metro.config.js and tsconfig paths in each app.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@autoride/types": "workspace:*"
+  },
+  "peerDependencies": {
+    "i18next": "*",
+    "react": "*",
+    "react-i18next": "*",
+    "react-native": "*",
+    "react-native-safe-area-context": "*",
+    "react-native-webview": "*",
+    "@expo/vector-icons": "*"
+  },
+  "peerDependenciesMeta": {
+    "i18next": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-i18next": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    },
+    "react-native-safe-area-context": {
+      "optional": true
+    },
+    "react-native-webview": {
+      "optional": true
+    },
+    "@expo/vector-icons": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18"
+  }
+}

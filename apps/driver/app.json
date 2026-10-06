@@ -1,0 +1,77 @@
+{
+  "expo": {
+    "name": "AutoRide Rider",
+    "slug": "autoride-driver",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "autoride-driver",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.autoride.driver",
+      "adaptiveIcon": {
+        "backgroundColor": "#0F7B3F",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.autoride.driver"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0F7B3F",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 76
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true,
+          "locationAlwaysAndWhenInUsePermission": "AutoRide needs your location while you are online so passengers can find your auto.",
+          "locationWhenInUsePermission": "AutoRide needs your location while you are online so passengers can find your auto."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "AutoRide uses the camera to photograph your license, bluebook and auto.",
+          "photosPermission": "AutoRide needs your photos to upload your documents."
+        }
+      ],
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "color": "#0F7B3F"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "9e06d670-415a-48be-a8a7-ca9383d08023"
+      }
+    },
+    "owner": "greycode"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@autoride/api",
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "admin",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@autoride/admin",
+        "dev"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "driver-web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@autoride/driver",
+        "exec",
+        "expo",
+        "start",
+        "--web",
+        "--port",
+        "8090"
+      ],
+      "port": 8090
+    },
+    {
+      "name": "rider-web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@autoride/rider",
+        "exec",
+        "expo",
+        "start",
+        "--web",
+        "--port",
+        "8091"
+      ],
+      "port": 8091
+    },
+    {
+      "name": "admin-prod",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@autoride/admin",
+        "exec",
+        "vite",
+        "preview",
+        "--port",
+        "4173",
+        "--strictPort"
+      ],
+      "port": 4173
+    },
+    {
+      "name": "passenger-expo",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@autoride/rider",
+        "exec",
+        "expo",
+        "start",
+        "--go",
+        "--port",
+        "8081",
+        "--clear"
+      ],
+      "port": 8081
+    },
+    {
+      "name": "rider-expo",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@autoride/driver",
+        "exec",
+        "expo",
+        "start",
+        "--go",
+        "--port",
+        "8082",
+        "--clear"
+      ],
+      "port": 8082
+    }
+  ]
+}

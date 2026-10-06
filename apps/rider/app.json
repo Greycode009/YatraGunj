@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "AutoRide",
+    "slug": "autoride-rider",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "autoride",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.autoride.rider",
+      "adaptiveIcon": {
+        "backgroundColor": "#0F7B3F",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.autoride.rider"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0F7B3F",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 76
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "AutoRide uses your location to set your pickup point."
+        }
+      ],
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "color": "#0F7B3F"
+        }
+      ]
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "e1924899-70d7-4264-ab4d-22058278d1fa"
+      }
+    },
+    "owner": "greycode"
+  }
+}

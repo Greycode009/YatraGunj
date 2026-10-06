@@ -1,0 +1,107 @@
+# Render Blueprint — a DEMO deployment of AutoRide (for showing the client).
+# Render -> New -> Blueprint -> pick this repo. It creates:
+#   autoride-api    the API (Docker), Singapore — closest Render region to Supabase (Mumbai)
+#   autoride-redis  Redis (Render Key Value), only reachable by the API
+#   autoride-admin  the admin panel (static site)
+#
+# DEMO MODE: NODE_ENV=development, so login codes are NOT sent by SMS — everyone uses
+# OTP_DEV_FIXED_CODE (keep it secret: whoever knows it can log in as any number).
+# Payments use eSewa's TEST server. For real users, follow DEPLOY.md instead.
+#
+# Values marked `sync: false`: Render asks for them when you create the Blueprint —
+# copy them from apps/api/.env (VITE_API_URL = the API's https://….onrender.com address).
+# The API finds its own public address by itself (RENDER_EXTERNAL_URL).
+
+services:
+  - type: web
+    name: autoride-api
+    runtime: docker
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    region: singapore
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: development
+      - key: LOG_LEVEL
+        value: info
+      # Render's load balancer is the one proxy in front of the API
+      - key: TRUST_PROXY_HOPS
+        value: '1'
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: autoride-redis
+          property: connectionString
+      # ---- secrets (copy from apps/api/.env) ----
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_ACCESS_KEY
+        sync: false
+      - key: S3_SECRET_KEY
+        sync: false
+      - key: S3_REGION
+        value: ap-south-1
+      - key: S3_BUCKET
+        value: autoride-documents
+      - key: S3_FORCE_PATH_STYLE
+        value: 'true'
+      # ---- demo login: fixed code instead of SMS (pick a random 6-digit number) ----
+      - key: OTP_DEV_FIXED_CODE
+        sync: false
+      - key: SMS_PROVIDER
+        value: mock
+      - key: MAPS_PROVIDER
+        value: osrm
+      - key: PUSH_PROVIDER
+        value: expo
+      - key: PAYMENTS_MODE
+        value: gateway
+      - key: ESEWA_ENV
+        value: test
+      - key: RIDER_MAX_DUES_RUPEES
+        value: '1000'
+
+  - type: web
+    name: autoride-admin
+    runtime: static
+    # Builds the shared packages, then the admin panel, pointing at VITE_API_URL.
+    buildCommand: >-
+      npx --yes pnpm@10.34.6 install --frozen-lockfile --filter "@autoride/admin..." &&
+      npx --yes pnpm@10.34.6 --filter @autoride/types build &&
+      npx --yes pnpm@10.34.6 --filter @autoride/i18n build &&
+      npx --yes pnpm@10.34.6 --filter @autoride/api-client build &&
+      npx --yes pnpm@10.34.6 --filter @autoride/admin build
+    staticPublishPath: ./apps/admin/dist
+    envVars:
+      # the API's public address, e.g. https://autoride-api.onrender.com (shown on the API's Render page)
+      - key: VITE_API_URL
+        sync: false
+      - key: NODE_VERSION
+        value: '22'
+    routes:
+      # single-page app: every path serves index.html
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+
+  - type: keyvalue
+    name: autoride-redis
+    region: singapore
+    plan: free
+    # BullMQ (ride matching jobs) needs keys never to be evicted
+    maxmemoryPolicy: noeviction
+    # only reachable from inside Render
+    ipAllowList: []

@@ -1,0 +1,21 @@
+name: autoride
+
+# Only Redis runs locally. The database (Postgres + PostGIS) and file storage
+# are on Supabase — see apps/api/.env.
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  redisdata:

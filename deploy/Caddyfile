@@ -1,0 +1,44 @@
+# Caddy config. Domains come from the environment (docker-compose.prod.yml):
+#   API_DOMAIN   e.g. api.autoride.com.np    -> the API (HTTP + Socket.IO websockets)
+#   ADMIN_DOMAIN e.g. admin.autoride.com.np  -> the admin panel (static files)
+# Caddy gets and renews HTTPS certificates by itself (needs ports 80 + 443 open).
+
+{
+	email {$ACME_EMAIL}
+}
+
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
+
+{$API_DOMAIN} {
+	import security_headers
+	encode zstd gzip
+	# One upstream today; add more api containers later and list them here.
+	reverse_proxy api:3000 {
+		# health check so a restarting API doesn't get traffic
+		health_uri /health
+		health_interval 10s
+	}
+}
+
+{$ADMIN_DOMAIN} {
+	import security_headers
+	header {
+		X-Frame-Options "DENY"
+		# Only our own code; API + map tiles + MapLibre's web worker.
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://{$API_DOMAIN} wss://{$API_DOMAIN} https://tile.openstreetmap.org; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+	}
+	encode zstd gzip
+	root * /srv/admin
+	# Single-page app: unknown paths serve index.html (React Router handles them)
+	try_files {path} /index.html
+	file_server
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+}

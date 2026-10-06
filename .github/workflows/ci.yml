@@ -1,0 +1,104 @@
+# Runs on every push / pull request:
+#   check : typecheck all apps, API unit tests, admin build
+#   e2e   : API end-to-end tests against throwaway Postgres+PostGIS, Redis and S3 (never Supabase)
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4 # version from package.json "packageManager"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build shared packages
+        run: |
+          pnpm --filter @autoride/types build
+          pnpm --filter @autoride/i18n build
+          pnpm --filter @autoride/api-client build
+      - name: Prisma client
+        run: pnpm --filter @autoride/api exec prisma generate
+
+      - name: Typecheck
+        run: |
+          pnpm --filter @autoride/api typecheck
+          pnpm --filter @autoride/admin typecheck
+          pnpm --filter @autoride/driver exec tsc --noEmit
+          pnpm --filter @autoride/rider exec tsc --noEmit
+      - name: API unit tests
+        run: pnpm --filter @autoride/api test
+      - name: Admin build
+        run: pnpm --filter @autoride/admin build
+        env:
+          VITE_API_URL: https://api.example.com
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: autoride
+          POSTGRES_PASSWORD: autoride
+          POSTGRES_DB: autoride
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U autoride" --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 20
+      s3:
+        image: rustfs/rustfs:latest
+        env:
+          RUSTFS_ACCESS_KEY: autoride
+          RUSTFS_SECRET_KEY: autoride-secret
+        ports: ['9000:9000']
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://autoride:autoride@localhost:5432/autoride?schema=public
+      DIRECT_URL: postgresql://autoride:autoride@localhost:5432/autoride?schema=public
+      REDIS_URL: redis://localhost:6379
+      JWT_ACCESS_SECRET: ci-only-secret-that-is-at-least-32-characters-long
+      OTP_DEV_FIXED_CODE: '123456'
+      S3_ENDPOINT: http://localhost:9000
+      S3_REGION: us-east-1
+      S3_BUCKET: autoride-documents
+      S3_ACCESS_KEY: autoride
+      S3_SECRET_KEY: autoride-secret
+      S3_FORCE_PATH_STYLE: 'true'
+      MAPS_PROVIDER: haversine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build shared packages
+        run: |
+          pnpm --filter @autoride/types build
+          pnpm --filter @autoride/i18n build
+      - name: Database (migrations + test data)
+        run: |
+          pnpm --filter @autoride/api exec prisma migrate deploy
+          pnpm --filter @autoride/api exec prisma db seed
+      - name: Storage bucket
+        run: pnpm --filter @autoride/api check:storage
+      - name: API end-to-end tests
+        run: pnpm --filter @autoride/api test:e2e

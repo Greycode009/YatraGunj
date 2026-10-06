@@ -1,0 +1,642 @@
+// AutoRide — Postgres + PostGIS schema.
+//
+// Conventions
+// - Money is stored as integer PAISA (Rs 1 = 100 paisa). Never floats.
+// - Geo columns are PostGIS geography(Point, 4326); Prisma can't read/write them
+//   natively, so the owning repository uses $queryRaw for those columns.
+// - Each table is OWNED by exactly one feature module (see comments). Other modules
+//   must go through that module's exported service — never its repository.
+// - "Rider" and "driver" ids on rides/bids/ratings are User ids. Profiles hang off
+//   users 1:1, so one identity is used everywhere (JWT sub, socket rooms, FKs).
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  /// Direct (non-pooled) connection for migrations. Same as DATABASE_URL locally.
+  directUrl  = env("DIRECT_URL")
+  extensions = [postgis]
+}
+
+// ───────────────────────────── Enums ─────────────────────────────
+
+enum Role {
+  RIDER
+  DRIVER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  BLOCKED
+}
+
+enum Language {
+  ne
+  en
+}
+
+enum DriverVerificationStatus {
+  PENDING_DOCUMENTS
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum DocumentType {
+  DRIVING_LICENSE
+  VEHICLE_BLUEBOOK
+  VEHICLE_PHOTO
+  CITIZENSHIP
+  DRIVER_PHOTO
+}
+
+enum DocumentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum VehicleType {
+  E_RICKSHAW
+  AUTO_RICKSHAW
+}
+
+enum RideType {
+  PRIVATE
+  SHARED
+}
+
+enum PricingMode {
+  BIDDING
+  FIXED
+}
+
+enum RideStatus {
+  REQUESTED
+  BIDDING
+  DRIVER_ASSIGNED
+  DRIVER_ARRIVING
+  ARRIVED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED_BY_RIDER
+  CANCELLED_BY_DRIVER
+  /// An admin ended a stuck ride (nobody is blamed)
+  CANCELLED_BY_ADMIN
+  NO_DRIVER_FOUND
+  EXPIRED
+}
+
+enum BidStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  EXPIRED
+  WITHDRAWN
+}
+
+enum PaymentMethod {
+  CASH
+  ESEWA
+  KHALTI
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+/// What a payment is for
+enum PaymentPurpose {
+  /// a passenger paying a ride fare online
+  RIDE_FARE
+  /// a rider paying the commission they owe AutoRide
+  RIDER_DUES
+}
+
+/// One line in a rider's wallet (amounts in paisa; + = AutoRide owes the rider, - = rider owes AutoRide)
+enum WalletEntryType {
+  /// AutoRide's share of a completed ride (negative)
+  COMMISSION
+  /// the full fare of a ride the passenger paid online (positive; AutoRide holds the money)
+  ONLINE_FARE
+  /// the rider paid their dues online (positive)
+  DUES_PAYMENT
+  /// an admin recorded cash the rider handed over (positive)
+  SETTLEMENT
+  /// an admin paid the rider out (negative)
+  PAYOUT
+  /// manual correction by an admin (+ or -)
+  ADJUSTMENT
+}
+
+enum SosStatus {
+  OPEN
+  ACKNOWLEDGED
+  RESOLVED
+}
+
+enum ComplaintStatus {
+  OPEN
+  IN_REVIEW
+  RESOLVED
+  DISMISSED
+}
+
+enum DevicePlatform {
+  ANDROID
+  IOS
+  WEB
+}
+
+// ─────────────────────── users / auth modules ───────────────────────
+
+/// Owned by: users
+model User {
+  id            String     @id @default(uuid()) @db.Uuid
+  /// E.164, e.g. +9779812345678
+  phone         String     @unique
+  name          String?
+  roles         Role[]
+  status        UserStatus @default(ACTIVE)
+  blockedReason String?
+  language      Language   @default(ne)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  sessions      Session[]
+  riderProfile  RiderProfile?
+  driverProfile DriverProfile?
+  deviceTokens  DeviceToken[]
+  ridesAsRider  Ride[]        @relation("RideRider")
+  ridesAsDriver Ride[]        @relation("RideDriver")
+  bids          RideBid[]
+  ratingsGiven  Rating[]      @relation("RatingRater")
+  ratingsGot    Rating[]      @relation("RatingRatee")
+
+  @@index([status])
+  @@index([createdAt])
+  @@map("users")
+}
+
+/// Owned by: auth. One row per logged-in device; holds the rotating refresh token hash.
+model Session {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @db.Uuid
+  /// App the session was opened from (RIDER or DRIVER app; ADMIN for the panel)
+  role             Role
+  refreshTokenHash String
+  deviceName       String?
+  expiresAt        DateTime
+  revokedAt        DateTime?
+  lastUsedAt       DateTime  @default(now())
+  createdAt        DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+/// Owned by: notifications
+model DeviceToken {
+  id         String         @id @default(uuid()) @db.Uuid
+  userId     String         @db.Uuid
+  token      String         @unique
+  platform   DevicePlatform
+  appRole    Role
+  lastSeenAt DateTime       @default(now())
+  createdAt  DateTime       @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("device_tokens")
+}
+
+// ─────────────────────────── riders module ───────────────────────────
+
+/// Owned by: riders
+model RiderProfile {
+  id                    String   @id @default(uuid()) @db.Uuid
+  userId                String   @unique @db.Uuid
+  emergencyContactName  String?
+  emergencyContactPhone String?
+  ratingAvg             Float    @default(5)
+  ratingCount           Int      @default(0)
+  totalRides            Int      @default(0)
+  /// Guard: a rider can have at most one active (non-terminal) ride.
+  activeRideId          String?  @unique @db.Uuid
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("rider_profiles")
+}
+
+// ────────────────────────── drivers module ──────────────────────────
+
+/// Owned by: drivers
+model DriverProfile {
+  id                 String                   @id @default(uuid()) @db.Uuid
+  userId             String                   @unique @db.Uuid
+  verificationStatus DriverVerificationStatus @default(PENDING_DOCUMENTS)
+  licenseNumber      String?                  @unique
+  citizenshipNumber  String?
+  rejectionReason    String?
+  /// When the driver last submitted for review (admin queue is FIFO on this)
+  submittedAt        DateTime?
+  approvedAt         DateTime?
+  approvedById       String?                  @db.Uuid
+  suspendedReason    String?
+  /// Mirror of Redis presence for admin queries; Redis is the source of truth while online.
+  isOnline           Boolean                  @default(false)
+  /// Last known position, sampled from Redis (not every GPS ping).
+  lastLocation       Unsupported("geography(Point, 4326)")?
+  lastLocationAt     DateTime?
+  /// Guard: a driver can hold at most one active ride. Set atomically on assignment.
+  currentRideId      String?                  @unique @db.Uuid
+  /// Seats taken by shared-ride passengers right now (private rides use currentRideId instead)
+  sharedSeatsInUse   Int                      @default(0)
+  ratingAvg          Float                    @default(5)
+  ratingCount        Int                      @default(0)
+  totalRides         Int                      @default(0)
+  createdAt          DateTime                 @default(now())
+  updatedAt          DateTime                 @updatedAt
+
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  documents DriverDocument[]
+  vehicle   Vehicle?
+
+  @@index([verificationStatus, submittedAt])
+  @@index([isOnline])
+  @@index([lastLocation], type: Gist)
+  @@map("driver_profiles")
+}
+
+/// Owned by: drivers
+model DriverDocument {
+  id          String         @id @default(uuid()) @db.Uuid
+  driverId    String         @db.Uuid
+  type        DocumentType
+  storageKey  String
+  mimeType    String
+  sizeBytes   Int
+  status      DocumentStatus @default(PENDING)
+  reviewNote  String?
+  reviewedAt  DateTime?
+  reviewedById String?       @db.Uuid
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  driver DriverProfile @relation(fields: [driverId], references: [id], onDelete: Cascade)
+
+  @@unique([driverId, type])
+  @@index([status])
+  @@map("driver_documents")
+}
+
+// ────────────────────────── vehicles module ──────────────────────────
+
+/// Owned by: vehicles
+model Vehicle {
+  id          String      @id @default(uuid()) @db.Uuid
+  driverId    String      @unique @db.Uuid
+  type        VehicleType @default(E_RICKSHAW)
+  /// Normalized plate, e.g. "LU-PRA-03-001-PA-1234"
+  plateNumber String      @unique
+  make        String?
+  model       String?
+  color       String?
+  seats       Int         @default(4)
+  isActive    Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  driver DriverProfile @relation(fields: [driverId], references: [id], onDelete: Cascade)
+
+  @@map("vehicles")
+}
+
+// ────────────────────────── pricing module ──────────────────────────
+
+/// Owned by: pricing. Admin-configurable. All amounts in paisa.
+model FareRule {
+  id            String      @id @default(uuid()) @db.Uuid
+  name          String
+  vehicleType   VehicleType
+  rideType      RideType
+  baseFare      Int
+  minimumFare   Int
+  perKmRate     Int
+  perMinuteRate Int         @default(0)
+  /// Bid floor/ceiling as % of the suggested fare (e.g. 80 and 150)
+  bidMinPercent Int         @default(80)
+  bidMaxPercent Int         @default(150)
+  /// SHARED rides: per-seat price as % of the private fare
+  perSeatPercent Int        @default(35)
+  /// AutoRide's commission on rides priced with this rule (% of the fare)
+  commissionPercent Int     @default(10)
+  isActive      Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([vehicleType, rideType, isActive])
+  @@map("fare_rules")
+}
+
+// ─────────────────────────── rides module ───────────────────────────
+
+/// Owned by: rides
+model Ride {
+  id              String        @id @default(uuid()) @db.Uuid
+  riderId         String        @db.Uuid
+  driverId        String?       @db.Uuid
+  vehicleId       String?       @db.Uuid
+  rideType        RideType      @default(PRIVATE)
+  pricingMode     PricingMode   @default(BIDDING)
+  status          RideStatus    @default(REQUESTED)
+  seats           Int           @default(1)
+
+  /// Plain lat/lng so Prisma can read/write them; the PostGIS points below are
+  /// filled from these (in the same transaction) for spatial queries/indexes.
+  pickupLat       Float
+  pickupLng       Float
+  dropLat         Float
+  dropLng         Float
+  pickupPoint     Unsupported("geography(Point, 4326)")?
+  pickupAddress   String?
+  /// Free text like "near Dhamboji chowk, opposite the bank"
+  pickupLandmark  String?
+  dropPoint       Unsupported("geography(Point, 4326)")?
+  dropAddress     String?
+  dropLandmark    String?
+
+  distanceMeters  Int
+  durationSeconds Int
+  suggestedFare   Int
+  /// Allowed offer range (paisa) for this ride, from the fare rule's bid limits
+  minFare         Int
+  maxFare         Int
+  riderOfferedFare Int?
+  agreedFare      Int?
+  finalFare       Int?
+  paymentMethod   PaymentMethod @default(CASH)
+  /// AutoRide's commission on this ride (paisa), set when it completes
+  commissionAmount Int?
+  /// When the passenger paid online (null = not paid online)
+  paidAt          DateTime?
+
+  /// 4-digit code the rider tells the driver to start the trip
+  tripOtp         String?
+  cancelReason    String?
+  /// Who a cancellation counts against (late passenger cancel / rider backing out), or null if nobody.
+  cancelPenaltyFor Role?
+  idempotencyKey  String?
+  /// Optimistic-lock counter, bumped on every status change
+  version         Int           @default(0)
+
+  requestedAt     DateTime      @default(now())
+  assignedAt      DateTime?
+  arrivedAt       DateTime?
+  startedAt       DateTime?
+  completedAt     DateTime?
+  cancelledAt     DateTime?
+  expiresAt       DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  rider         User                @relation("RideRider", fields: [riderId], references: [id])
+  driver        User?               @relation("RideDriver", fields: [driverId], references: [id])
+  bids          RideBid[]
+  statusHistory RideStatusHistory[]
+  ratings       Rating[]
+  payments      Payment[]
+
+  @@unique([riderId, idempotencyKey])
+  @@index([cancelPenaltyFor, cancelledAt])
+  @@index([status])
+  @@index([riderId, createdAt])
+  @@index([driverId, createdAt])
+  @@index([createdAt])
+  @@index([pickupPoint], type: Gist)
+  @@map("rides")
+}
+
+/// Owned by: rides. Append-only audit of every state transition.
+model RideStatusHistory {
+  id         String      @id @default(uuid()) @db.Uuid
+  rideId     String      @db.Uuid
+  fromStatus RideStatus?
+  toStatus   RideStatus
+  actorId    String?     @db.Uuid
+  actorRole  Role?
+  reason     String?
+  createdAt  DateTime    @default(now())
+
+  ride Ride @relation(fields: [rideId], references: [id], onDelete: Cascade)
+
+  @@index([rideId, createdAt])
+  @@map("ride_status_history")
+}
+
+// ────────────────────────── bidding module ──────────────────────────
+
+/// Owned by: bidding. One live offer per driver per ride (counter-offers update it).
+model RideBid {
+  id             String    @id @default(uuid()) @db.Uuid
+  rideId         String    @db.Uuid
+  driverId       String    @db.Uuid
+  amount         Int
+  isCounterOffer Boolean   @default(false)
+  status         BidStatus @default(PENDING)
+  etaSeconds     Int?
+  distanceMeters Int?
+  expiresAt      DateTime
+  respondedAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  ride   Ride @relation(fields: [rideId], references: [id], onDelete: Cascade)
+  driver User @relation(fields: [driverId], references: [id])
+
+  @@unique([rideId, driverId])
+  @@index([rideId, status])
+  @@index([driverId, createdAt])
+  @@map("ride_bids")
+}
+
+// ────────────────────────── ratings module ──────────────────────────
+
+/// Owned by: ratings
+model Rating {
+  id        String   @id @default(uuid()) @db.Uuid
+  rideId    String   @db.Uuid
+  raterId   String   @db.Uuid
+  rateeId   String   @db.Uuid
+  raterRole Role
+  score     Int
+  comment   String?
+  tags      String[]
+  createdAt DateTime @default(now())
+
+  ride  Ride @relation(fields: [rideId], references: [id], onDelete: Cascade)
+  rater User @relation("RatingRater", fields: [raterId], references: [id])
+  ratee User @relation("RatingRatee", fields: [rateeId], references: [id])
+
+  @@unique([rideId, raterId])
+  @@index([rateeId, createdAt])
+  @@map("ratings")
+}
+
+// ────────────────────────── payments module ──────────────────────────
+
+/// Owned by: payments. Provider-agnostic; eSewa/Khalti details go in providerRef/metadata.
+model Payment {
+  id             String         @id @default(uuid()) @db.Uuid
+  purpose        PaymentPurpose @default(RIDE_FARE)
+  /// RIDE_FARE: the ride being paid (one ride may have several attempts, at most one COMPLETED)
+  rideId         String?        @db.Uuid
+  /// who pays (passenger for RIDE_FARE, rider for RIDER_DUES)
+  payerId        String         @db.Uuid
+  amount         Int
+  currency       String         @default("NPR")
+  method         PaymentMethod
+  status         PaymentStatus  @default(PENDING)
+  /// eSewa transaction code / Khalti pidx
+  providerRef    String?
+  idempotencyKey String?        @unique
+  metadata       Json?
+  expiresAt      DateTime?
+  completedAt    DateTime?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  ride Ride? @relation(fields: [rideId], references: [id])
+
+  @@index([rideId])
+  @@index([payerId, createdAt])
+  @@index([status, createdAt])
+  @@map("payments")
+}
+
+/// Owned by: payments. A rider's running balance with AutoRide (see WalletEntryType).
+model RiderWallet {
+  userId    String   @id @db.Uuid
+  balance   Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@map("rider_wallets")
+}
+
+/// Owned by: payments. Every change to a rider's balance, never edited or deleted.
+model WalletEntry {
+  id           String          @id @default(uuid()) @db.Uuid
+  userId       String          @db.Uuid
+  type         WalletEntryType
+  /// paisa, signed
+  amount       Int
+  balanceAfter Int
+  rideId       String?         @db.Uuid
+  paymentId    String?         @db.Uuid
+  note         String?
+  /// admin who recorded it (settlements, payouts, adjustments)
+  createdById  String?         @db.Uuid
+  createdAt    DateTime        @default(now())
+
+  /// a ride can't be charged commission (or credited) twice
+  @@unique([rideId, type])
+  @@index([userId, createdAt])
+  @@map("wallet_entries")
+}
+
+// ─────────────────────────── safety module ───────────────────────────
+
+/// Owned by: safety
+model SosAlert {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @db.Uuid
+  rideId           String?   @db.Uuid
+  /// Who pressed it on that ride: RIDER = passenger, DRIVER = rider
+  raisedAs         Role?
+  /// Phone GPS when SOS was pressed (plain numbers, easy to read and link to maps)
+  lat              Float?
+  lng              Float?
+  location         Unsupported("geography(Point, 4326)")?
+  status           SosStatus @default(OPEN)
+  /// An SMS with a live tracking link went to the emergency contact
+  contactNotified  Boolean   @default(false)
+  note             String?
+  acknowledgedById String?   @db.Uuid
+  acknowledgedAt   DateTime?
+  resolvedById     String?   @db.Uuid
+  resolvedAt       DateTime?
+  createdAt        DateTime  @default(now())
+
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
+  @@map("sos_alerts")
+}
+
+/// Owned by: safety. Public read-only trip tracking link.
+model TripShareLink {
+  id          String    @id @default(uuid()) @db.Uuid
+  rideId      String    @db.Uuid
+  token       String    @unique
+  createdById String    @db.Uuid
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([rideId])
+  @@map("trip_share_links")
+}
+
+// ─────────────────────────── admin module ───────────────────────────
+
+/// Owned by: admin
+model Complaint {
+  id             String          @id @default(uuid()) @db.Uuid
+  reporterId     String          @db.Uuid
+  againstUserId  String?         @db.Uuid
+  rideId         String?         @db.Uuid
+  category       String
+  description    String
+  status         ComplaintStatus @default(OPEN)
+  resolutionNote String?
+  handledById    String?         @db.Uuid
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  @@index([status, createdAt])
+  @@index([againstUserId])
+  @@map("complaints")
+}
+
+// ────────────────────────── location module ──────────────────────────
+
+/// Owned by: location. Sampled GPS trail (NOT every ping — the hot path is Redis only).
+model DriverLocationSample {
+  id         BigInt   @id @default(autoincrement())
+  driverId   String   @db.Uuid
+  rideId     String?  @db.Uuid
+  point      Unsupported("geography(Point, 4326)")
+  headingDeg Float?
+  speedMps   Float?
+  accuracyM  Float?
+  recordedAt DateTime
+
+  @@index([driverId, recordedAt])
+  @@index([rideId, recordedAt])
+  @@map("driver_location_samples")
+}

@@ -1,0 +1,15 @@
+# Keep secrets and bulky local files out of Docker images
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+**/dist
+**/.expo
+**/.turbo
+**/*.log
+.git
+.claude
+apps/driver
+apps/rider
+packages/mobile-ui
+apps/api/load-test-report.md

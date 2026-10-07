@@ -181,6 +181,7 @@ model User {
   bids          RideBid[]
   ratingsGiven  Rating[]      @relation("RatingRater")
   ratingsGot    Rating[]      @relation("RatingRatee")
+  savedPlaces   SavedPlace[]
 
   @@index([status])
   @@index([createdAt])
@@ -605,9 +606,13 @@ model TripShareLink {
 // ─────────────────────────── admin module ───────────────────────────
 
 /// Owned by: admin
+/// A "Report a problem" ticket about a finished ride (passenger or rider).
+/// `resolutionNote` is the admin's reply; the reporter gets it as a push notification.
 model Complaint {
   id             String          @id @default(uuid()) @db.Uuid
   reporterId     String          @db.Uuid
+  /// RIDER = reported by the passenger, DRIVER = by the rider
+  reporterRole   Role            @default(RIDER)
   againstUserId  String?         @db.Uuid
   rideId         String?         @db.Uuid
   category       String
@@ -615,12 +620,37 @@ model Complaint {
   status         ComplaintStatus @default(OPEN)
   resolutionNote String?
   handledById    String?         @db.Uuid
+  repliedAt      DateTime?
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
 
   @@index([status, createdAt])
+  @@index([reporterId, createdAt])
   @@index([againstUserId])
   @@map("complaints")
+}
+
+enum SavedPlaceKind {
+  HOME
+  WORK
+}
+
+/// A passenger's Home / Work shortcut on the booking screen.
+model SavedPlace {
+  id        String         @id @default(uuid()) @db.Uuid
+  userId    String         @db.Uuid
+  kind      SavedPlaceKind
+  lat       Float
+  lng       Float
+  /// the passenger's own words, e.g. "Ganesh Man chowk, blue gate"
+  landmark  String?
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, kind])
+  @@map("saved_places")
 }
 
 // ────────────────────────── location module ──────────────────────────

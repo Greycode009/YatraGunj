@@ -1,16 +1,17 @@
 /**
  * "My rides" list (both apps). The app fetches pages; this only draws them.
- *   <RideHistoryList items={…} hasMore loading onLoadMore={…} />
+ *   <RideHistoryList items={…} hasMore loading onLoadMore={…} onPressItem={…} onReport={…} />
+ * `onPressItem` opens a ride (e.g. the receipt); `onReport` shows a "Report a problem" link on each ride.
  */
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Text, View } from 'react-native';
+import { FlatList, Pressable, Text, View } from 'react-native';
 import type { RideHistoryItem } from '@autoride/types';
-import { Avatar, Chip, PlaceTimeline } from './design';
+import { Avatar, Chip, EmptyState, PlaceTimeline } from './design';
 import { describePlace, rupees } from './format';
 import { Stars } from './rating';
 import { colors, shadow } from './theme';
-import { BigButton, Body, Loading } from './ui';
+import { BigButton, Icon, Loading } from './ui';
 
 const MONTHS = {
   en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -25,7 +26,7 @@ export function nepalDateTime(iso: string, lang: 'ne' | 'en' = 'en'): string {
   return `${d.getUTCDate()} ${MONTHS[lang][d.getUTCMonth()]}, ${h % 12 || 12}:${m} ${h < 12 ? 'AM' : 'PM'}`;
 }
 
-export function RideHistoryRow({ item }: { item: RideHistoryItem }) {
+export function RideHistoryRow({ item, onPress, onReport }: { item: RideHistoryItem; onPress?: (item: RideHistoryItem) => void; onReport?: (item: RideHistoryItem) => void }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === 'en' ? 'en' : 'ne';
   const done = item.status === 'COMPLETED';
@@ -33,7 +34,12 @@ export function RideHistoryRow({ item }: { item: RideHistoryItem }) {
   const drop = describePlace({ ...item.drop, landmark: item.dropLandmark }, lang);
 
   return (
-    <View style={[{ backgroundColor: colors.card, borderRadius: 18, padding: 14, gap: 12 }, shadow]}>
+    <Pressable
+      onPress={onPress ? () => onPress(item) : undefined}
+      disabled={!onPress}
+      accessibilityRole={onPress ? 'button' : undefined}
+      style={({ pressed }) => [{ backgroundColor: colors.card, borderRadius: 18, padding: 14, gap: 12, opacity: pressed ? 0.85 : 1 }, shadow]}
+    >
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <Text style={{ flex: 1, fontSize: 14, fontWeight: '700', color: colors.muted }}>{nepalDateTime(item.requestedAt, lang)}</Text>
         <Chip label={t(`history.status.${item.status}`)} tone={done ? 'green' : 'red'} />
@@ -51,7 +57,25 @@ export function RideHistoryRow({ item }: { item: RideHistoryItem }) {
           {done && <Text style={{ fontSize: 20, fontWeight: '900', color: colors.text }}>{rupees(item.fare)}</Text>}
         </View>
       )}
-    </View>
+      {(onPress || onReport) && (
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10 }}>
+          {onReport ? (
+            <Pressable onPress={() => onReport(item)} hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+              <Icon name="flag-outline" size={16} color={colors.muted} />
+              <Text style={{ fontSize: 13, fontWeight: '800', color: colors.muted }}>{t('support.report')}</Text>
+            </Pressable>
+          ) : (
+            <View />
+          )}
+          {onPress && done ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
+              <Text style={{ fontSize: 13, fontWeight: '800', color: colors.primary }}>{t('receipt.view')}</Text>
+              <Icon name="chevron-right" size={18} color={colors.primary} />
+            </View>
+          ) : null}
+        </View>
+      )}
+    </Pressable>
   );
 }
 
@@ -62,6 +86,8 @@ export function RideHistoryList(props: {
   loadingMore?: boolean;
   onLoadMore: () => void;
   header?: ReactElement | null;
+  onPressItem?: (item: RideHistoryItem) => void;
+  onReport?: (item: RideHistoryItem) => void;
 }) {
   const { t } = useTranslation();
   if (props.loading && props.items.length === 0) return <Loading />;
@@ -69,16 +95,10 @@ export function RideHistoryList(props: {
     <FlatList
       data={props.items}
       keyExtractor={(r) => r.id}
-      renderItem={({ item }) => <RideHistoryRow item={item} />}
+      renderItem={({ item }) => <RideHistoryRow item={item} onPress={props.onPressItem} onReport={props.onReport} />}
       contentContainerStyle={{ padding: 16, gap: 12 }}
       ListHeaderComponent={props.header ?? null}
-      ListEmptyComponent={
-        <View style={{ padding: 30 }}>
-          <Body muted center>
-            {t('history.empty')}
-          </Body>
-        </View>
-      }
+      ListEmptyComponent={<EmptyState icon="rickshaw" title={t('history.emptyTitle')} hint={t('history.empty')} />}
       ListFooterComponent={
         props.hasMore ? <BigButton variant="secondary" label={t('history.loadMore')} loading={props.loadingMore} onPress={props.onLoadMore} /> : null
       }

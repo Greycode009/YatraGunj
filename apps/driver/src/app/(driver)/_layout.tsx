@@ -38,6 +38,7 @@ export default function DriverLayout() {
       <Stack.Screen name="settings" options={{ title: t('driverApp.settings.title') }} />
       <Stack.Screen name="earnings" options={{ title: t('earnings.title') }} />
       <Stack.Screen name="wallet" options={{ title: t('wallet.title') }} />
+      <Stack.Screen name="support" options={{ title: t('support.title') }} />
     </Stack>
   );
 }

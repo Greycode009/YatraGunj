@@ -45,7 +45,7 @@ export function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-brand-dark p-4">
       <Card className="w-full max-w-sm">
         <div className="mb-6 text-center">
-          <div className="text-5xl">🛺</div>
+          <img src="/logo.svg" alt="" className="mx-auto h-16 w-16 rounded-2xl shadow" />
           <h1 className="mt-2 text-2xl font-extrabold">{t('adminApp.loginTitle')}</h1>
           <p className="mt-1 text-sm text-slate-500">{t('adminApp.loginHint')}</p>
         </div>

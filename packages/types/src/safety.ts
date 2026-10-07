@@ -93,6 +93,7 @@ export interface RegisterDeviceRequest {
 
 /** Extra data inside a push, so tapping it opens the right screen. */
 export interface PushData {
-  type: 'ride' | 'request' | 'account';
+  type: 'ride' | 'request' | 'account' | 'support';
   rideId?: string;
+  complaintId?: string;
 }

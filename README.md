@@ -1,4 +1,6 @@
-# AutoRide — auto-rickshaw booking for Nepalgunj
+# Yatragunj (code name AutoRide) — auto-rickshaw booking for Nepalgunj
+
+Users see the brand **Yatragunj** (यात्रागञ्ज); package names, folders and the database keep the code name `autoride`.
 
 Monorepo (Turborepo + pnpm):
 
@@ -134,6 +136,26 @@ A request pops up on your phone → Accept or counter → "I've arrived" → typ
   person's language. Dev prints them in the API console (`PUSH_PROVIDER=mock`). Real pushes need
   `PUSH_PROVIDER=expo`, an EAS project (`npx eas init` in each app) and a development build —
   **Expo Go on Android cannot receive pushes**.
+
+## Saved places, receipts, support
+
+- **Saved places** (passenger): on the booking screen, put the pin on a spot and tap **Save as Home / Work**.
+  From then on **Home**, **Work** and the last 5 destinations are one-tap chips in the pickup/drop steps.
+  Settings → Saved places shows and removes them. API: `GET/PUT/DELETE /riders/me/places[/:kind]`.
+- **Receipt** (passenger): after a completed ride ("View receipt") or by tapping a ride in **My rides**:
+  route, distance, time, fare, payment method, rider and plate. **Share receipt** sends it as text.
+- **Report a problem** (both apps): on any finished ride in My rides / Earnings → pick a category, describe
+  it → a support ticket. Admin → **Support** lists tickets (open ones oldest first); **Reply** sends a push
+  notification to the person and shows the answer under Settings → Help & support (`/support`).
+  "Send, keep open" = "we're looking into it"; "Close without reply" for spam. One open ticket per ride
+  per person (`apps/api/src/modules/support/`).
+
+## Branding
+
+The logo is drawn in code: `scripts/brand/logo.ts` (an e-rickshaw under a location pin, green/yellow).
+`pnpm brand` regenerates every icon from it: app icons + Android adaptive/monochrome icons + splash for
+both apps (passenger = green, rider = yellow), the login-screen logo, the admin favicon and the share-page
+logo. Change colours or shapes there, run `pnpm brand`, rebuild the APKs.
 
 ## Admin panel
 

@@ -14,6 +14,7 @@ export const queryKeys = {
   earnings: ['driver', 'earnings'] as const,
   wallet: ['driver', 'wallet'] as const,
   history: ['driver', 'history'] as const,
+  tickets: ['driver', 'tickets'] as const,
   myRating: (rideId: string) => ['driver', 'my-rating', rideId] as const,
 };
 
@@ -77,4 +78,9 @@ export function useRideHistory() {
 /** The stars I already gave the passenger for this ride (null = not yet). */
 export function useMyRating(rideId: string, enabled: boolean) {
   return useQuery({ queryKey: queryKeys.myRating(rideId), queryFn: async () => (await api.rides.myRating(rideId)).rating, enabled });
+}
+
+/** My "Report a problem" tickets with the admin's replies. */
+export function useMyTickets() {
+  return useQuery({ queryKey: queryKeys.tickets, queryFn: async () => (await api.support.mine()).items });
 }

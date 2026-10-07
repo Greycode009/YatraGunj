@@ -91,7 +91,7 @@ function jitter(seed: number, maxMeters: number): { dLat: number; dLng: number }
 async function seedAdmin(): Promise<void> {
   await prisma.user.upsert({
     where: { phone: '+9779800000000' },
-    create: { phone: '+9779800000000', name: 'AutoRide Admin', roles: ['ADMIN'], language: 'en' },
+    create: { phone: '+9779800000000', name: 'Yatragunj Admin', roles: ['ADMIN'], language: 'en' },
     update: { roles: ['ADMIN'] },
   });
 }
@@ -195,7 +195,7 @@ async function seedProductionAdmin(): Promise<void> {
   if (!/^9[78]\d{8}$/.test(raw)) throw new Error('Set ADMIN_PHONE to the first admin’s Nepali mobile number (98XXXXXXXX)');
   await prisma.user.upsert({
     where: { phone: `+977${raw}` },
-    create: { phone: `+977${raw}`, name: 'AutoRide Admin', roles: ['ADMIN'], language: 'en' },
+    create: { phone: `+977${raw}`, name: 'Yatragunj Admin', roles: ['ADMIN'], language: 'en' },
     update: {}, // never change an existing account's roles from a seed
   });
 }

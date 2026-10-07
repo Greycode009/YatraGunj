@@ -44,3 +44,31 @@ export function nearestPlace(point: LatLng): { place: KnownPlace; distanceMeters
   }
   return best && best.distanceMeters <= 3000 ? best : null;
 }
+
+// ---------------------------------------------------------------- saved places (passenger)
+
+export type SavedPlaceKind = 'HOME' | 'WORK';
+
+/** A passenger's Home / Work shortcut. */
+export interface SavedPlace {
+  kind: SavedPlaceKind;
+  lat: number;
+  lng: number;
+  landmark: string | null;
+}
+
+/** Where the passenger went recently (from completed rides, newest first). */
+export interface RecentPlace {
+  lat: number;
+  lng: number;
+  landmark: string | null;
+  /** when they last went there */
+  lastUsedAt: string;
+}
+
+export interface SavedPlacesView {
+  saved: SavedPlace[];
+  recent: RecentPlace[];
+}
+
+export const RECENT_PLACES_LIMIT = 5;

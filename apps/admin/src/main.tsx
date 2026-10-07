@@ -22,6 +22,7 @@ import { PeoplePage } from '@/pages/PeoplePage';
 import { PersonPage } from '@/pages/PersonPage';
 import { RidesPage } from '@/pages/RidesPage';
 import { SosPage } from '@/pages/SosPage';
+import { SupportPage } from '@/pages/SupportPage';
 
 // The map library is big (~1 MB): only download it when the map page is opened.
 const LiveMapPage = lazy(() => import('@/pages/LiveMapPage').then((m) => ({ default: m.LiveMapPage })));
@@ -62,6 +63,7 @@ const router = createBrowserRouter([
       { path: 'fares', element: <FaresPage /> },
       { path: 'insights', element: <InsightsPage /> },
       { path: 'sos', element: <SosPage /> },
+      { path: 'support', element: <SupportPage /> },
       {
         path: 'map',
         element: (

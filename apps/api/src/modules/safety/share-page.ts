@@ -9,6 +9,7 @@
 import { randomBytes } from 'node:crypto';
 import type { Language } from '@autoride/types';
 import { type TranslationKey, translate } from '@autoride/i18n';
+import { BRAND_LOGO_SVG } from '../../common/brand-logo';
 
 const MAPLIBRE = 'https://unpkg.com/maplibre-gl@5.24.0/dist';
 /**
@@ -70,7 +71,8 @@ export function renderSharePage(token: string, language: Language, nonce: string
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f2f4f6; color: #101418; }
   header { background: #0f7b3f; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
-  header h1 { margin: 0; font-size: 18px; }
+  header h1 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+  header .logo svg { width: 32px; height: 32px; display: block; }
   header a { color: #fff; font-size: 14px; }
   #map { height: 55vh; min-height: 280px; }
   .card { background: #fff; margin: 12px; border-radius: 16px; padding: 14px 16px; box-shadow: 0 4px 14px rgba(11,31,20,.08); }
@@ -84,7 +86,7 @@ export function renderSharePage(token: string, language: Language, nonce: string
 </style>
 </head>
 <body>
-<header><h1>🛺 ${esc(t('heading'))}</h1><a href="?lang=${other.lang}">${other.label}</a></header>
+<header><h1><span class="logo">${BRAND_LOGO_SVG}</span>${esc(t('heading'))}</h1><a href="?lang=${other.lang}">${other.label}</a></header>
 <div id="map"></div>
 <div class="card">
   <div id="status">…</div>

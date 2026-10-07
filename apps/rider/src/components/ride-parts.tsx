@@ -1,5 +1,6 @@
 /** Pieces of the rider's ride screen: offer cards, the driver card, trip code, the end screen. */
 import { useQueryClient } from '@tanstack/react-query';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, ScrollView, Text, View } from 'react-native';
@@ -124,6 +125,7 @@ export function RideEnd({ ride, onDone }: { ride: RideView; onDone: () => void }
             </View>
             {!ride.payment.paid && ride.payment.method !== 'CASH' && <RidePayment ride={ride} afterRide />}
             <RateTrip ride={ride} />
+            <BigButton variant="secondary" icon="receipt" label={t('receipt.view')} onPress={() => router.push(`/receipt/${ride.id}`)} style={{ minHeight: 50 }} />
           </>
         ) : (
           <Banner kind="warning">{messages[ride.status] ?? ride.status}</Banner>

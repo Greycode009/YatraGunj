@@ -11,3 +11,4 @@ export * from './ratings';
 export * from './fare';
 export * from './safety';
 export * from './payments';
+export * from './support';

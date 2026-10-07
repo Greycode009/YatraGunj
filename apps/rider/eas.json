@@ -20,7 +20,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://YOUR-NAME.ngrok-free.app"
+        "EXPO_PUBLIC_API_URL": "https://autoride-api.onrender.com"
       }
     },
     "preview": {

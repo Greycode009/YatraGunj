@@ -12,8 +12,9 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { colors, Loading } from '@autoride/mobile-ui';
+import { AppIntro, colors, Loading } from '@autoride/mobile-ui';
 import { AuthProvider } from '@/lib/auth';
 import { initI18n } from '@/lib/i18n';
 import { RealtimeProvider } from '@/lib/realtime';
@@ -29,6 +30,8 @@ const queryClient = new QueryClient({
 
 export default function RootLayout() {
   const [ready, setReady] = useState(false);
+  // The opening animation plays once per launch, over whatever screen loads underneath.
+  const [intro, setIntro] = useState(true);
 
   useEffect(() => {
     initI18n().finally(() => {
@@ -41,6 +44,7 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
+      {intro && <Intro onDone={() => setIntro(false)} />}
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <RealtimeProvider>
@@ -63,4 +67,9 @@ export default function RootLayout() {
       </QueryClientProvider>
     </SafeAreaProvider>
   );
+}
+
+function Intro({ onDone }: { onDone: () => void }) {
+  const { t } = useTranslation();
+  return <AppIntro background={colors.accent} tagline={t('driverApp.loginSubtitle')} onDone={onDone} />;
 }

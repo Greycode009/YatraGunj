@@ -17,9 +17,12 @@
     "infra:down": "docker compose down",
     "db:migrate": "pnpm --filter @autoride/api prisma:migrate",
     "db:seed": "pnpm --filter @autoride/api prisma:seed",
-    "db:reset": "pnpm --filter @autoride/api prisma:reset"
+    "db:reset": "pnpm --filter @autoride/api prisma:reset",
+    "brand": "tsx scripts/brand/generate.ts"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "tsx": "^4.23.15",
     "turbo": "^2.11.7",
     "typescript": "~5.9.3"
   }

@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { errorMessage } from './errors';
+import { BrandLogo } from './intro';
 import { colors } from './theme';
 import { BigButton, Body, Screen, TextField, Title } from './ui';
 
@@ -39,7 +40,7 @@ export function PhoneLoginScreen(props: {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.primary }}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
         <View style={{ padding: 24, paddingTop: 48, gap: 8 }}>
-          <Text style={{ fontSize: 40 }}>🛺</Text>
+          <BrandLogo size={72} style={{ marginBottom: 6 }} />
           <Text style={{ color: colors.white, fontSize: 32, fontWeight: '800' }}>{t('common.appName')}</Text>
           <Text style={{ color: colors.white, fontSize: 18 }}>{props.subtitle}</Text>
         </View>

@@ -18,6 +18,9 @@ export function Layout() {
   // Open SOS alerts are checked on every page, every 10 s, so nobody misses one.
   const openSos = useQuery({ queryKey: ['admin', 'sos', 'OPEN'], queryFn: () => api.admin.sosAlerts('OPEN'), refetchInterval: 10_000 });
   const sosCount = openSos.data?.length ?? 0;
+  // Open support tickets: a count on the menu item, checked every 30 s.
+  const openTickets = useQuery({ queryKey: ['admin', 'complaints', 'OPEN'], queryFn: () => api.admin.complaints('OPEN'), refetchInterval: 30_000 });
+  const ticketCount = openTickets.data?.length ?? 0;
   useEffect(() => {
     document.title = sosCount > 0 ? `(${sosCount}) 🚨 ${t('adminApp.title')}` : t('adminApp.title');
   }, [sosCount, t]);
@@ -31,6 +34,7 @@ export function Layout() {
     { to: '/fares', label: t('adminApp.nav.fares'), icon: '💰', end: false },
     { to: '/insights', label: t('adminApp.nav.insights'), icon: '📈', end: false },
     { to: '/map', label: t('adminApp.nav.liveMap'), icon: '🗺️', end: false },
+    { to: '/support', label: ticketCount > 0 ? `${t('adminApp.nav.support')} (${ticketCount})` : t('adminApp.nav.support'), icon: '🎧', end: false },
   ];
 
   async function logout() {
@@ -56,7 +60,10 @@ export function Layout() {
     <div className="flex min-h-screen flex-col md:flex-row">
       {/* Desktop sidebar */}
       <aside className="hidden w-60 shrink-0 flex-col bg-brand-dark text-white md:flex">
-        <div className="px-5 py-5 text-xl font-extrabold">🛺 {t('adminApp.title')}</div>
+        <div className="flex items-center gap-3 px-5 py-5 text-xl font-extrabold">
+          <img src="/logo.svg" alt="" className="h-9 w-9 rounded-lg" />
+          {t('adminApp.title')}
+        </div>
         <nav className="flex flex-1 flex-col gap-1 px-3">
           {links.map((link) => (
             <NavLink
@@ -84,7 +91,10 @@ export function Layout() {
       {/* Phone top bar */}
       <header className="bg-brand-dark text-white md:hidden">
         <div className="flex items-center justify-between px-4 py-3">
-          <span className="font-extrabold">🛺 {t('adminApp.title')}</span>
+          <span className="flex items-center gap-2 font-extrabold">
+            <img src="/logo.svg" alt="" className="h-7 w-7 rounded-md" />
+            {t('adminApp.title')}
+          </span>
           <button className="text-sm underline" onClick={() => void logout()}>
             {t('adminApp.nav.logout')}
           </button>

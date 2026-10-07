@@ -150,7 +150,7 @@ export async function startTracking(): Promise<TrackingMode> {
           timeInterval: SEND_EVERY_MS,
           distanceInterval: 0, // send even when parked, so we don't look "stale"
           foregroundService: {
-            notificationTitle: 'AutoRide',
+            notificationTitle: 'Yatragunj',
             notificationBody: i18n.t('driverApp.home.online'),
             notificationColor: colors.primary,
             killServiceOnDestroy: false,

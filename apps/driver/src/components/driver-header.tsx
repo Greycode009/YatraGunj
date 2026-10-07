@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { DriverMeView } from '@autoride/types';
-import { Avatar, Chip, colors, IconButton } from '@autoride/mobile-ui';
+import { Avatar, BrandLogo, Chip, colors, IconButton } from '@autoride/mobile-ui';
 
 export function DriverHeader({ driver, online }: { driver: DriverMeView; online: boolean | null }) {
   const { t } = useTranslation();
@@ -14,11 +14,12 @@ export function DriverHeader({ driver, online }: { driver: DriverMeView; online:
     <SafeAreaView edges={['top']} style={{ backgroundColor: colors.primary, borderBottomLeftRadius: 28, borderBottomRightRadius: 28 }}>
       <View style={{ paddingHorizontal: 18, paddingTop: 8, paddingBottom: 22, gap: 14 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <View style={{ borderWidth: 3, borderColor: 'rgba(255,255,255,0.35)', borderRadius: 30 }}>
-            <Avatar name={driver.name} size={52} />
-          </View>
+          <BrandLogo size={48} />
           <View style={{ flex: 1 }}>
-            <Text style={{ color: 'rgba(255,255,255,0.8)', fontSize: 14, fontWeight: '600' }}>{t('common.appName')}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <Avatar name={driver.name} size={18} />
+              <Text style={{ color: 'rgba(255,255,255,0.8)', fontSize: 14, fontWeight: '600' }}>{t('common.appName')}</Text>
+            </View>
             <Text style={{ color: colors.white, fontSize: 22, fontWeight: '900' }} numberOfLines={1}>
               {firstName ? t('driverApp.home.greeting', { name: firstName }) : t('common.appName')}
             </Text>

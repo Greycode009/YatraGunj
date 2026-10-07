@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <rect width="120" height="120" rx="28" fill="#FFFFFF"/>
+  <g transform="translate(11.5 17) scale(0.92)">
+    <!-- location pin above the roof -->
+    <path d="M50 4 C42.3 4 37 9.6 37 16.6 C37 25 50 34 50 34 C50 34 63 25 63 16.6 C63 9.6 57.7 4 50 4 Z" fill="#0F7B3F"/>
+    <circle cx="50" cy="16.4" r="4.6" fill="#FFFFFF"/>
+    <!-- roof (canopy) with a small front visor -->
+    <path d="M12 50 C12 41.5 17.5 36 26 36 L70 36 C74 36 77 37.6 79 40.5 L83.5 46 L18 46 C16 46 14.5 47.5 14 50 Z" fill="#F5B400"/>
+    <!-- rear pillar and slanted windscreen -->
+    <rect x="14" y="45" width="6" height="16" rx="1.5" fill="#0F7B3F"/>
+    <path d="M73 45 L79.5 45 L88 61 L81 61 Z" fill="#0F7B3F"/>
+    <!-- seat back, seen through the open side -->
+    <rect x="34" y="51" width="16" height="10" rx="3" fill="#0F7B3F" opacity="0.55"/>
+    <!-- body -->
+    <path d="M12 64 C12 61.8 13.8 60 16 60 L80 60 C85.5 60 89.5 63 92.5 68.5 L93 74 C93 76.2 91.2 78 89 78 L16 78 C13.8 78 12 76.2 12 74 Z" fill="#0F7B3F"/>
+    <!-- headlight -->
+    <circle cx="88.5" cy="67.5" r="2.6" fill="#F5B400"/>
+    <!-- wheels, outlined in the background colour so they look cut out of the body -->
+    <circle cx="29" cy="78" r="8.5" fill="#073D1F" stroke="#FFFFFF" stroke-width="3.5"/>
+    <circle cx="29" cy="78" r="3" fill="#FFFFFF"/>
+    <circle cx="77" cy="78" r="8.5" fill="#073D1F" stroke="#FFFFFF" stroke-width="3.5"/>
+    <circle cx="77" cy="78" r="3" fill="#FFFFFF"/></g>
+</svg>

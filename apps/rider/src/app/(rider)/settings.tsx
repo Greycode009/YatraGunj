@@ -1,14 +1,15 @@
-/** Settings: emergency contact, language (Nepali / English) and logout. */
+/** Settings: emergency contact, saved places, help & support, language (Nepali / English) and logout. */
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 import type { Language } from '@autoride/types';
-import { Banner, BigButton, Body, Card, errorMessage, Screen, TextField } from '@autoride/mobile-ui';
+import { Avatar, Banner, BigButton, Body, Card, CardHeader, Chip, colors, describePlace, errorMessage, Icon, LinkRow, Screen, SegmentedControl, TextField } from '@autoride/mobile-ui';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { currentLanguage, setLanguage } from '@/lib/i18n';
+import { queryKeys, useSavedPlaces } from '@/lib/queries';
 
 export default function SettingsScreen() {
   const { t } = useTranslation();
@@ -26,22 +27,45 @@ export default function SettingsScreen() {
   return (
     <Screen>
       {user && (
-        <Card>
-          <Body>{user.name ?? '—'}</Body>
-          <Body muted>{user.phone}</Body>
+        <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+          <Avatar name={user.name} size={56} />
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={{ fontSize: 18, fontWeight: '800', color: colors.text }} numberOfLines={1}>
+              {user.name ?? user.phone}
+            </Text>
+            <Text style={{ fontSize: 14, color: colors.muted }} numberOfLines={1}>
+              {user.phone}
+            </Text>
+          </View>
+          <Chip icon="account" label={t('common.passengerRole')} tone="green" />
         </Card>
       )}
 
+      <Body muted>{t('common.safetySection')}</Body>
       <EmergencyContactCard />
 
-      <Body>{t('driverApp.settings.language')}</Body>
-      <View style={{ flexDirection: 'row', gap: 12 }}>
-        <BigButton style={{ flex: 1 }} label="नेपाली" variant={language === 'ne' ? 'primary' : 'secondary'} onPress={() => void choose('ne')} />
-        <BigButton style={{ flex: 1 }} label="English" variant={language === 'en' ? 'primary' : 'secondary'} onPress={() => void choose('en')} />
-      </View>
+      <Body muted>{t('common.account')}</Body>
+      <SavedPlacesCard />
+      <Card>
+        <CardHeader icon="translate" title={t('driverApp.settings.language')} />
+        <SegmentedControl
+          value={language}
+          options={[
+            { value: 'ne', label: 'नेपाली' },
+            { value: 'en', label: 'English' },
+          ]}
+          onChange={(lang) => void choose(lang)}
+        />
+      </Card>
+
+      <Body muted>{t('common.helpSection')}</Body>
+      <Card>
+        <LinkRow icon="headset" title={t('support.title')} subtitle={t('support.myReports')} onPress={() => router.push('/support')} />
+      </Card>
 
       <BigButton
-        variant="danger"
+        variant="secondary"
+        icon="logout"
         label={t('driverApp.settings.logout')}
         loading={loggingOut}
         onPress={async () => {
@@ -49,7 +73,7 @@ export default function SettingsScreen() {
           await signOut();
           router.replace('/login');
         }}
-        style={{ marginTop: 24 }}
+        style={{ marginTop: 8 }}
       />
     </Screen>
   );
@@ -93,8 +117,7 @@ function EmergencyContactCard() {
 
   return (
     <Card style={{ gap: 12 }}>
-      <Body>{t('safety.emergencyContact')}</Body>
-      <Body muted>{t('safety.emergencyHint')}</Body>
+      <CardHeader icon="account-heart" title={t('safety.emergencyContact')} subtitle={t('safety.emergencyHint')} tone={colors.danger} />
       <TextField label={t('safety.contactName')} icon="account-heart" value={name} onChangeText={setName} maxLength={60} />
       <TextField label={t('safety.contactPhone')} icon="phone" value={phone} onChangeText={setPhone} keyboardType="phone-pad" maxLength={14} placeholder="98XXXXXXXX" />
       {message && <Banner kind={message.kind}>{message.text}</Banner>}
@@ -110,6 +133,44 @@ function EmergencyContactCard() {
           <BigButton style={{ flex: 1 }} variant="secondary" label={t('safety.remove')} onPress={() => void run(() => api.passenger.removeEmergencyContact())} />
         )}
       </View>
+    </Card>
+  );
+}
+
+/** Home / Work shortcuts. They are SET on the booking screen (pin + "Save as Home"); here you can see and remove them. */
+function SavedPlacesCard() {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language === 'en' ? 'en' : 'ne';
+  const queryClient = useQueryClient();
+  const places = useSavedPlaces();
+  const [busy, setBusy] = useState<'HOME' | 'WORK' | null>(null);
+
+  async function remove(kind: 'HOME' | 'WORK') {
+    setBusy(kind);
+    try {
+      await api.passenger.removePlace(kind);
+      await queryClient.invalidateQueries({ queryKey: queryKeys.places });
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  return (
+    <Card style={{ gap: 12 }}>
+      <CardHeader icon="map-marker-star" title={t('places.saved')} subtitle={t('places.savedHint')} />
+      {(['HOME', 'WORK'] as const).map((kind) => {
+        const place = places.data?.saved.find((p) => p.kind === kind);
+        return (
+          <View key={kind} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10 }}>
+            <Icon name={kind === 'HOME' ? 'home' : 'briefcase'} size={24} color={place ? colors.primary : colors.subtle} />
+            <View style={{ flex: 1 }}>
+              <Body>{t(kind === 'HOME' ? 'places.home' : 'places.work')}</Body>
+              <Body muted>{place ? describePlace(place, lang).title : t('places.notSet')}</Body>
+            </View>
+            {place && <BigButton variant="secondary" label={t('places.remove')} loading={busy === kind} onPress={() => void remove(kind)} style={{ minHeight: 40, paddingHorizontal: 12 }} />}
+          </View>
+        );
+      })}
     </Card>
   );
 }

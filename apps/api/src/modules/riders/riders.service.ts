@@ -1,5 +1,5 @@
 import type { RiderProfile } from '@prisma/client';
-import type { EmergencyContact } from '@autoride/types';
+import { type EmergencyContact, RECENT_PLACES_LIMIT, type RecentPlace, type SavedPlace, type SavedPlaceKind, type SavedPlacesView } from '@autoride/types';
 import { NotFoundError } from '../../common/errors';
 import type { Tx } from '../../infrastructure/transaction';
 import type { RidersRepository } from './riders.repository';
@@ -39,6 +39,29 @@ export class RidersService {
     return contact;
   }
 
+  // ----- saved places: Home / Work shortcuts + where they went recently
+
+  async getPlaces(userId: string): Promise<SavedPlacesView> {
+    const [saved, rides] = await Promise.all([this.riders.listSavedPlaces(userId), this.riders.recentCompletedRides(userId, 25)]);
+    const recent: RecentPlace[] = [];
+    for (const ride of rides) {
+      const place = { lat: ride.dropLat, lng: ride.dropLng };
+      // the same spot twice (within ~100 m) is shown once; Home/Work are already shortcuts
+      if ([...saved, ...recent].some((p) => isSameSpot(p, place))) continue;
+      recent.push({ ...place, landmark: ride.dropLandmark, lastUsedAt: (ride.completedAt ?? ride.requestedAt).toISOString() });
+      if (recent.length >= RECENT_PLACES_LIMIT) break;
+    }
+    return { saved: saved.map(toSavedPlace), recent };
+  }
+
+  async setPlace(userId: string, kind: SavedPlaceKind, place: { lat: number; lng: number; landmark: string | null }): Promise<SavedPlace> {
+    return toSavedPlace(await this.riders.upsertSavedPlace(userId, kind, place));
+  }
+
+  removePlace(userId: string, kind: SavedPlaceKind): Promise<void> {
+    return this.riders.deleteSavedPlace(userId, kind);
+  }
+
   // ----- admin
 
   async getProfiles(userIds: string[]): Promise<Map<string, RiderProfile>> {
@@ -63,4 +86,13 @@ export class RidersService {
   incrementTotalRides(userId: string, tx?: Tx): Promise<void> {
     return this.riders.incrementTotalRides(userId, tx);
   }
+}
+
+function toSavedPlace(p: { kind: SavedPlaceKind; lat: number; lng: number; landmark: string | null }): SavedPlace {
+  return { kind: p.kind, lat: p.lat, lng: p.lng, landmark: p.landmark };
+}
+
+/** Roughly the same spot: within ~100 m (0.001 degrees is about 110 m). */
+function isSameSpot(a: { lat: number; lng: number }, b: { lat: number; lng: number }): boolean {
+  return Math.abs(a.lat - b.lat) < 0.001 && Math.abs(a.lng - b.lng) < 0.001;
 }

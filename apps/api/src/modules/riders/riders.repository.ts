@@ -1,5 +1,5 @@
 /** All database access for the `rider_profiles` table. */
-import type { PrismaClient, RiderProfile } from '@prisma/client';
+import type { PrismaClient, Ride, RiderProfile, SavedPlace, SavedPlaceKind } from '@prisma/client';
 import type { Db } from '../../infrastructure/transaction';
 
 export class RidersRepository {
@@ -56,5 +56,24 @@ export class RidersRepository {
       create: { userId, emergencyContactName: contact?.name ?? null, emergencyContactPhone: contact?.phone ?? null },
       update: { emergencyContactName: contact?.name ?? null, emergencyContactPhone: contact?.phone ?? null },
     });
+  }
+
+  // ----- saved places (Home / Work) + recent destinations
+
+  listSavedPlaces(userId: string): Promise<SavedPlace[]> {
+    return this.db.savedPlace.findMany({ where: { userId }, orderBy: { kind: 'asc' } });
+  }
+
+  upsertSavedPlace(userId: string, kind: SavedPlaceKind, place: { lat: number; lng: number; landmark: string | null }): Promise<SavedPlace> {
+    return this.db.savedPlace.upsert({ where: { userId_kind: { userId, kind } }, create: { userId, kind, ...place }, update: place });
+  }
+
+  async deleteSavedPlace(userId: string, kind: SavedPlaceKind): Promise<void> {
+    await this.db.savedPlace.deleteMany({ where: { userId, kind } });
+  }
+
+  /** The passenger's last completed rides (for "recent destinations"); newest first. */
+  recentCompletedRides(userId: string, take: number): Promise<Ride[]> {
+    return this.db.ride.findMany({ where: { riderId: userId, status: 'COMPLETED' }, orderBy: { completedAt: 'desc' }, take });
   }
 }

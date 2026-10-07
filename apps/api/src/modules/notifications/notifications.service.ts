@@ -22,7 +22,8 @@ export type PushKey =
   | 'noAuto'
   | 'approved'
   | 'rejected'
-  | 'suspended';
+  | 'suspended'
+  | 'supportReply';
 
 /** Which app gets it: RIDER = passenger app, DRIVER = rider app. */
 export type AppRole = 'RIDER' | 'DRIVER';

@@ -162,7 +162,7 @@ export class KhaltiGateway implements PaymentGateway {
       amount: req.amount, // Khalti uses paisa
       purchase_order_id: req.paymentId,
       purchase_order_name: req.productName,
-      customer_info: { name: req.customer.name ?? 'AutoRide customer', phone: req.customer.phone.replace(/^\+977/, '') },
+      customer_info: { name: req.customer.name ?? 'Yatragunj customer', phone: req.customer.phone.replace(/^\+977/, '') },
     });
     if (!ok || !body.pidx || !body.payment_url) {
       logger.error({ body }, 'Khalti initiate failed');

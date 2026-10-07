@@ -220,3 +220,73 @@ const styles = StyleSheet.create({
   sheet: { backgroundColor: colors.card, borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: 18, paddingBottom: 14, gap: 14 },
   handle: { alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: colors.border, marginTop: 8 },
 });
+
+/** Icon + title (+ subtitle) at the top of a Card, so every settings card looks the same. */
+export function CardHeader({ icon, title, subtitle, tone = colors.primary }: { icon: IconName; title: string; subtitle?: string; tone?: string }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: `${tone}1A`, alignItems: 'center', justifyContent: 'center' }}>
+        <Icon name={icon} size={22} color={tone} />
+      </View>
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontSize: 17, fontWeight: '800', color: colors.text }}>{title}</Text>
+        {subtitle ? <Text style={{ fontSize: 13, color: colors.muted, marginTop: 2 }}>{subtitle}</Text> : null}
+      </View>
+    </View>
+  );
+}
+
+/** A tappable row inside a Card: icon, text, chevron. */
+export function LinkRow({ icon, title, subtitle, onPress, tone = colors.primary }: { icon: IconName; title: string; subtitle?: string; onPress: () => void; tone?: string }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, opacity: pressed ? 0.6 : 1 })}
+    >
+      <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: `${tone}1A`, alignItems: 'center', justifyContent: 'center' }}>
+        <Icon name={icon} size={22} color={tone} />
+      </View>
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontSize: 17, fontWeight: '800', color: colors.text }}>{title}</Text>
+        {subtitle ? <Text style={{ fontSize: 13, color: colors.muted, marginTop: 2 }}>{subtitle}</Text> : null}
+      </View>
+      <Icon name="chevron-right" size={24} color={colors.subtle} />
+    </Pressable>
+  );
+}
+
+/** Two or more choices in one pill, e.g. the language switch. */
+export function SegmentedControl<T extends string>({ value, options, onChange }: { value: T; options: Array<{ value: T; label: string }>; onChange: (v: T) => void }) {
+  return (
+    <View style={{ flexDirection: 'row', backgroundColor: colors.background, borderRadius: 14, padding: 4, gap: 4 }}>
+      {options.map((o) => {
+        const on = o.value === value;
+        return (
+          <Pressable
+            key={o.value}
+            onPress={() => onChange(o.value)}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: on }}
+            style={[{ flex: 1, minHeight: 44, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? colors.card : 'transparent' }, on ? shadow : null]}
+          >
+            <Text style={{ fontSize: 16, fontWeight: '800', color: on ? colors.primary : colors.muted }}>{o.label}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+/** Friendly "nothing here yet" block for empty lists. */
+export function EmptyState({ icon, title, hint }: { icon: IconName; title: string; hint?: string }) {
+  return (
+    <View style={{ alignItems: 'center', gap: 10, padding: 32 }}>
+      <View style={{ width: 84, height: 84, borderRadius: 42, backgroundColor: colors.primaryLight, alignItems: 'center', justifyContent: 'center' }}>
+        <Icon name={icon} size={40} color={colors.primary} />
+      </View>
+      <Text style={{ fontSize: 18, fontWeight: '800', color: colors.text, textAlign: 'center' }}>{title}</Text>
+      {hint ? <Text style={{ fontSize: 14, color: colors.muted, textAlign: 'center', lineHeight: 21 }}>{hint}</Text> : null}
+    </View>
+  );
+}

@@ -71,7 +71,7 @@ export const docs = {
   build(): ReturnType<OpenApiGeneratorV3['generateDocument']> {
     return new OpenApiGeneratorV3(registry.definitions).generateDocument({
       openapi: '3.0.3',
-      info: { title: 'AutoRide API', version: '1.0', description: 'Auto-rickshaw booking for Nepalgunj' },
+      info: { title: 'Yatragunj API', version: '1.0', description: 'Auto-rickshaw booking for Nepalgunj' },
     });
   },
 };

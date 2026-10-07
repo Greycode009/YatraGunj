@@ -17,3 +17,13 @@ export const emergencyContactSchema = z
 export const emergencyContactResponseSchema = z.object({
   contact: z.object({ name: z.string(), phone: z.string() }).nullable(),
 });
+
+export const savedPlaceKindParamSchema = z.object({ kind: z.enum(['HOME', 'WORK']) });
+
+export const savedPlaceSchema = z
+  .object({
+    lat: z.number().min(-90).max(90),
+    lng: z.number().min(-180).max(180),
+    landmark: z.string().trim().max(120).nullable().optional(),
+  })
+  .strict();

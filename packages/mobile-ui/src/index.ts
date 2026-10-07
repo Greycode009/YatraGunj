@@ -11,3 +11,5 @@ export * from './cancel-sheet';
 export * from './history';
 export * from './safety';
 export * from './payments';
+export * from './support';
+export * from './intro';

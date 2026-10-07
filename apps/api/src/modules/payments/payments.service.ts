@@ -114,7 +114,7 @@ export class PaymentsService {
     const checkout = await this.gateway(payment).start({
       paymentId: payment.id,
       amount: payment.amount,
-      productName: payment.purpose === 'RIDE_FARE' ? 'AutoRide ride fare' : 'AutoRide rider dues',
+      productName: payment.purpose === 'RIDE_FARE' ? 'Yatragunj ride fare' : 'Yatragunj rider dues',
       customer: { name: payer.name, phone: payer.phone },
     });
     if (checkout.kind === 'redirect' && checkout.providerRef) await this.payments.setProviderRef(payment.id, checkout.providerRef);

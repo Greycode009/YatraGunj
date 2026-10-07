@@ -8,6 +8,8 @@ export const queryKeys = {
   offers: (id: string) => ['rider', 'offers', id] as const,
   myRating: (id: string) => ['rider', 'my-rating', id] as const,
   history: ['rider', 'history'] as const,
+  places: ['rider', 'places'] as const,
+  tickets: ['rider', 'tickets'] as const,
 };
 
 /** Do I have a ride in progress? (Used to jump straight to the ride screen.) */
@@ -36,4 +38,14 @@ export function useRideHistory() {
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) => last.nextCursor ?? undefined,
   });
+}
+
+/** Home / Work shortcuts + recent destinations (booking screen, settings). */
+export function useSavedPlaces() {
+  return useQuery({ queryKey: queryKeys.places, queryFn: () => api.passenger.places(), staleTime: 60_000 });
+}
+
+/** My "Report a problem" tickets with the admin's replies. */
+export function useMyTickets() {
+  return useQuery({ queryKey: queryKeys.tickets, queryFn: async () => (await api.support.mine()).items });
 }

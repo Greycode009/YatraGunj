@@ -70,6 +70,9 @@ import { RidersController } from './modules/riders/riders.controller';
 import { registerRiderListeners } from './modules/riders/riders.listeners';
 import { RidersRepository } from './modules/riders/riders.repository';
 import { RidersService } from './modules/riders/riders.service';
+import { SupportController } from './modules/support/support.controller';
+import { SupportRepository } from './modules/support/support.repository';
+import { SupportService } from './modules/support/support.service';
 import { RidesController } from './modules/rides/rides.controller';
 import { registerRideNotifier } from './modules/rides/rides.notifier';
 import { RidesRepository } from './modules/rides/rides.repository';
@@ -214,6 +217,9 @@ export function createContainer(infra: Infrastructure = createInfrastructure()) 
   const notificationsService = new NotificationsService(new NotificationsRepository(db), infra.push, usersService);
   registerNotificationListeners(events, notificationsService, usersService, driversService);
 
+  // ---- support tickets ("Report a problem") ----
+  const supportService = new SupportService(new SupportRepository(db), ridesService, usersService, notificationsService);
+
   // ---- admin (no tables of its own: uses the other modules' services) ----
   const adminUsersService = new AdminUsersService(
     usersService,
@@ -257,6 +263,7 @@ export function createContainer(infra: Infrastructure = createInfrastructure()) 
       notificationsService,
       walletService,
       paymentsService,
+      supportService,
     },
     controllers: {
       auth: new AuthController(authService),
@@ -270,6 +277,7 @@ export function createContainer(infra: Infrastructure = createInfrastructure()) 
       riders: new RidersController(ridersService),
       safety: new SafetyController(safetyService),
       notifications: new NotificationsController(notificationsService),
+      support: new SupportController(supportService),
       payments: new PaymentsController(paymentsService, walletService, usersService),
       adminOps: new AdminOpsController(
         ridesService,

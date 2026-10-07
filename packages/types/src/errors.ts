@@ -59,6 +59,10 @@ export const ErrorCode = {
   PAYMENT_NOT_ALLOWED: 'PAYMENT_NOT_ALLOWED',
   ALREADY_PAID: 'ALREADY_PAID',
   PAYMENT_FAILED: 'PAYMENT_FAILED',
+
+  // support
+  COMPLAINT_NOT_ALLOWED: 'COMPLAINT_NOT_ALLOWED',
+  COMPLAINT_ALREADY_OPEN: 'COMPLAINT_ALREADY_OPEN',
 } as const;
 export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];
 

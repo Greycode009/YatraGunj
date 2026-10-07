@@ -29,7 +29,7 @@ async function main(): Promise<void> {
   const stopMatchingWorker = startMatchingWorker(services.matchingService);
 
   httpServer.listen(config.port, () => {
-    logger.info(`AutoRide API on http://localhost:${config.port}/api/v1`);
+    logger.info(`Yatragunj API on http://localhost:${config.port}/api/v1`);
     if (!config.isProduction) logger.info(`Swagger docs on http://localhost:${config.port}/docs`);
   });
 

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "AutoRide",
+    "name": "Yatragunj",
     "slug": "autoride-rider",
     "version": "0.1.0",
     "orientation": "portrait",
@@ -32,13 +32,13 @@
         {
           "backgroundColor": "#0F7B3F",
           "image": "./assets/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 200
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "AutoRide uses your location to set your pickup point."
+          "locationWhenInUsePermission": "Yatragunj uses your location to set your pickup point."
         }
       ],
       "expo-font",

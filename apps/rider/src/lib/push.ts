@@ -1,8 +1,9 @@
 /**
  * Push notifications (Expo) for the passenger app.
  *
- * - Works in a development or store build. Expo Go on Android can't receive
- *   remote pushes, and on web we skip it — the app works fine without them.
+ * - Works in a development or store build (the APK). Expo Go (SDK 53+) has no
+ *   remote push support and throws if asked, and web has none either — in both
+ *   we skip everything; the app works fine without pushes.
  * - Needs an EAS project id (run `npx eas init` once in this folder); without
  *   one we skip quietly.
  */
@@ -17,7 +18,10 @@ import { api } from './api';
 
 /** Which app this is, for the server: RIDER = passenger app. */
 const APP = 'RIDER' as const;
-const supported = Platform.OS !== 'web';
+// 'storeClient' = running inside Expo Go.
+const inExpoGo = Constants.executionEnvironment === 'storeClient';
+const supported = Platform.OS !== 'web' && !inExpoGo;
+if (inExpoGo) console.info('Push notifications are off in Expo Go — build the APK to test them.');
 
 if (supported) {
   // While the app is open, still show the banner (e.g. a request while looking at another screen).
@@ -34,7 +38,7 @@ export async function registerForPush(): Promise<void> {
     if (!supported || !Device.isDevice) return;
     if (Platform.OS === 'android') {
       await Notifications.setNotificationChannelAsync('default', {
-        name: 'AutoRide',
+        name: 'Yatragunj',
         importance: Notifications.AndroidImportance.HIGH,
         sound: 'default',
         vibrationPattern: [0, 250, 250, 250],
@@ -71,6 +75,7 @@ export function usePushTaps(): void {
     const open = (raw: unknown) => {
       const data = (raw ?? {}) as Partial<PushData>;
       if (data.type === 'ride' && data.rideId) router.push(`/ride/${data.rideId}`);
+      if (data.type === 'support') router.push('/support');
     };
     void Notifications.getLastNotificationResponseAsync().then((r) => r && open(r.notification.request.content.data));
     const sub = Notifications.addNotificationResponseReceivedListener((r) => open(r.notification.request.content.data));

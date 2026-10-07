@@ -25,6 +25,7 @@ import { createNotificationsRouter } from './modules/notifications/notifications
 import { createPaymentPagesRouter, createPaymentsRouter } from './modules/payments/payments.routes';
 import { createRatingsRouter } from './modules/ratings/ratings.routes';
 import { createRidersRouter } from './modules/riders/riders.routes';
+import { createSupportRouter } from './modules/support/support.routes';
 import { createSafetyRouter, createSharePageRouter } from './modules/safety/safety.routes';
 import { createRidesRouter } from './modules/rides/rides.routes';
 import { createHealthRouter } from './modules/health/health.routes';
@@ -58,6 +59,7 @@ export function createApp(container: Container): Express {
   api.use(createRidersRouter(controllers.riders, requireAuth));
   api.use(createSafetyRouter(controllers.safety, requireAuth));
   api.use(createNotificationsRouter(controllers.notifications, requireAuth));
+  api.use(createSupportRouter(controllers.support, requireAuth));
   api.use(createPaymentsRouter(controllers.payments, requireAuth));
   api.use(createAdminRouter(controllers.adminDrivers, controllers.adminOverview, controllers.adminOps, requireAuth));
   app.use('/api/v1', api);

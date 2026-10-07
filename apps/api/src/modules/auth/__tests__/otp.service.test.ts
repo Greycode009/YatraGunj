@@ -51,7 +51,7 @@ describe('OtpService', () => {
     expect(stored.hash).toMatch(/^[0-9a-f]{64}$/);
     const [to, text] = sms.send.mock.calls[0] as [string, string];
     expect(to).toBe('+9779812345678');
-    expect(text).toMatch(/^\d{6} is your AutoRide code/);
+    expect(text).toMatch(/^\d{6} is your Yatragunj code/);
   });
 
   it('enforces the resend cooldown', async () => {

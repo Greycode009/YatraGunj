@@ -8,7 +8,8 @@
     "dev:client": "expo start --dev-client",
     "android": "expo start --android",
     "typecheck": "tsc --noEmit",
-    "doctor": "expo-doctor"
+    "doctor": "expo-doctor",
+    "eas-build-post-install": "pnpm --filter @autoride/types build && pnpm --filter @autoride/i18n build && pnpm --filter @autoride/api-client build"
   },
   "dependencies": {
     "@autoride/api-client": "workspace:*",

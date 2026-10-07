@@ -30,6 +30,8 @@ export default function RiderLayout() {
       <Stack.Screen name="ride/[id]" options={{ headerShown: false }} />
       <Stack.Screen name="settings" options={{ title: t('driverApp.settings.title') }} />
       <Stack.Screen name="history" options={{ title: t('history.title') }} />
+      <Stack.Screen name="receipt/[id]" options={{ title: t('receipt.title') }} />
+      <Stack.Screen name="support" options={{ title: t('support.title') }} />
     </Stack>
   );
 }

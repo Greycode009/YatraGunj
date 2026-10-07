@@ -4,6 +4,7 @@
  *   2. drop    — same for the destination
  *   3. offer   — Private (suggested price, adjust with − / +) or Shared
  *                (fixed price per seat, choose 1–3 seats), then "Find auto"
+ * Steps 1–2 show shortcuts: Home / Work (saved by the passenger) and recent destinations.
  * If a ride is already in progress, we jump straight to it.
  */
 import { useQueryClient } from '@tanstack/react-query';
@@ -11,12 +12,13 @@ import * as Location from 'expo-location';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, Platform, Pressable, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { type FareEstimate, NEPALGUNJ_CENTER, type RidePlace } from '@autoride/types';
+import { type FareEstimate, NEPALGUNJ_CENTER, type RecentPlace, type RidePlace, type SavedPlace, type SavedPlaceKind } from '@autoride/types';
 import {
   Banner,
   BigButton,
+  BrandLogo,
   Chip,
   colors,
   describePlace,
@@ -31,11 +33,12 @@ import {
   PlaceTimeline,
   randomId,
   rupees,
+  shadow,
   Sheet,
   TextField,
 } from '@autoride/mobile-ui';
 import { api } from '@/lib/api';
-import { queryKeys, useActiveRide } from '@/lib/queries';
+import { queryKeys, useActiveRide, useSavedPlaces } from '@/lib/queries';
 
 type Step = 'pickup' | 'drop' | 'offer';
 const PRICE_STEP = 1000; // Rs 10
@@ -46,6 +49,7 @@ export default function HomeScreen() {
   const lang = i18n.language === 'en' ? 'en' : 'ne';
   const queryClient = useQueryClient();
   const active = useActiveRide();
+  const places = useSavedPlaces();
   const mapRef = useRef<MapViewHandle>(null);
 
   const [step, setStep] = useState<Step>('pickup');
@@ -60,6 +64,8 @@ export default function HomeScreen() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [noLocation, setNoLocation] = useState(false);
+  const [savingPlace, setSavingPlace] = useState<SavedPlaceKind | null>(null);
+  const [placeNotice, setPlaceNotice] = useState<string | null>(null);
   // One key per "Find auto" screen: a retry on a bad network can't create two rides.
   const idempotencyKey = useRef(randomId());
 
@@ -129,6 +135,29 @@ export default function HomeScreen() {
     }
   }
 
+  /** A shortcut chip: move the map there and use its landmark. */
+  function usePlace(place: { lat: number; lng: number; landmark: string | null }) {
+    mapRef.current?.flyTo(place.lat, place.lng, 17);
+    setCenter({ lat: place.lat, lng: place.lng });
+    setLandmark(place.landmark ?? '');
+  }
+
+  /** "Save as Home / Work": the pin's current spot (+ the typed landmark). */
+  async function savePlace(kind: SavedPlaceKind) {
+    setSavingPlace(kind);
+    setError(null);
+    try {
+      await api.passenger.savePlace(kind, { ...center, landmark: landmark.trim() || null });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.places });
+      setPlaceNotice(t(kind === 'HOME' ? 'places.savedHome' : 'places.savedWork'));
+      setTimeout(() => setPlaceNotice(null), 2500);
+    } catch (err: unknown) {
+      setError(errorMessage(t, err));
+    } finally {
+      setSavingPlace(null);
+    }
+  }
+
   function back() {
     setError(null);
     if (step === 'offer') {
@@ -161,7 +190,11 @@ export default function HomeScreen() {
 
       {/* Floating buttons over the map */}
       <SafeAreaView edges={['top']} style={{ position: 'absolute', top: 0, left: 0, right: 0, flexDirection: 'row', justifyContent: 'space-between', padding: 14 }}>
-        {step !== 'pickup' ? <IconButton icon="arrow-left" onPress={back} background={colors.card} color={colors.text} size={50} /> : <View />}
+        {step !== 'pickup' ? (
+          <IconButton icon="arrow-left" onPress={back} background={colors.card} color={colors.text} size={50} />
+        ) : (
+          <BrandLogo size={50} style={shadow} />
+        )}
         <View style={{ flexDirection: 'row', gap: 10 }}>
           <IconButton icon="history" onPress={() => router.push('/history')} background={colors.card} color={colors.text} size={50} />
           <IconButton icon="account-circle-outline" onPress={() => router.push('/settings')} background={colors.card} color={colors.text} size={50} />
@@ -256,6 +289,14 @@ export default function HomeScreen() {
                   <Text style={{ fontSize: 13, color: colors.muted }}>{t('riderApp.home.moveMapHint')}</Text>
                 </View>
               </View>
+              <PlaceShortcuts
+                saved={places.data?.saved ?? []}
+                recent={places.data?.recent ?? []}
+                saving={savingPlace}
+                onUse={usePlace}
+                onSave={(kind) => void savePlace(kind)}
+              />
+              {placeNotice && <Banner kind="success">{placeNotice}</Banner>}
               <TextField
                 label=""
                 icon="map-marker-outline"
@@ -327,5 +368,61 @@ function KindTab(props: { selected: boolean; icon: 'rickshaw' | 'account-group';
         {props.hint}
       </Text>
     </Pressable>
+  );
+}
+
+/**
+ * One row of chips: Home, Work (or "+ Home" / "+ Work" to save the pin's spot),
+ * then recent destinations. Scrolls sideways when there are many.
+ */
+function PlaceShortcuts(props: {
+  saved: SavedPlace[];
+  recent: RecentPlace[];
+  saving: SavedPlaceKind | null;
+  onUse: (place: { lat: number; lng: number; landmark: string | null }) => void;
+  onSave: (kind: SavedPlaceKind) => void;
+}) {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language === 'en' ? 'en' : 'ne';
+  const chip = (key: string, icon: 'home' | 'briefcase' | 'history' | 'plus', label: string, onPress: () => void, filled: boolean, busy = false) => (
+    <Pressable
+      key={key}
+      onPress={onPress}
+      disabled={busy}
+      style={({ pressed }) => ({
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+        paddingHorizontal: 12,
+        paddingVertical: 8,
+        borderRadius: 999,
+        borderWidth: 1.5,
+        borderColor: filled ? colors.primary : colors.border,
+        backgroundColor: filled ? colors.primaryLight : colors.card,
+        opacity: pressed || busy ? 0.6 : 1,
+      })}
+    >
+      <Icon name={icon} size={16} color={filled ? colors.primaryDark : colors.muted} />
+      <Text style={{ fontSize: 13, fontWeight: '800', color: filled ? colors.primaryDark : colors.muted }} numberOfLines={1}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+
+  const kinds: Array<{ kind: SavedPlaceKind; icon: 'home' | 'briefcase'; label: string; saveLabel: string }> = [
+    { kind: 'HOME', icon: 'home', label: t('places.home'), saveLabel: t('places.saveHome') },
+    { kind: 'WORK', icon: 'briefcase', label: t('places.work'), saveLabel: t('places.saveWork') },
+  ];
+
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 8, paddingVertical: 2 }}>
+      {kinds.map(({ kind, icon, label, saveLabel }) => {
+        const place = props.saved.find((p) => p.kind === kind);
+        return place
+          ? chip(kind, icon, label, () => props.onUse(place), true)
+          : chip(kind, 'plus', saveLabel, () => props.onSave(kind), false, props.saving === kind);
+      })}
+      {props.recent.map((place, i) => chip(`recent-${i}`, 'history', describePlace(place, lang).title, () => props.onUse(place), false))}
+    </ScrollView>
   );
 }

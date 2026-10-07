@@ -25,6 +25,14 @@ import type {
   RiderWalletView,
   StartPaymentResponse,
   EmergencyContact,
+  AdminComplaint,
+  AdminReplyRequest,
+  ComplaintStatus,
+  ComplaintView,
+  CreateComplaintRequest,
+  SavedPlace,
+  SavedPlaceKind,
+  SavedPlacesView,
   RaiseSosRequest,
   RegisterDeviceRequest,
   SosResult,
@@ -104,6 +112,19 @@ export function createApiClient(options: HttpClientOptions) {
       emergencyContact: () => http.get<{ contact: EmergencyContact | null }>('/riders/me/emergency-contact'),
       setEmergencyContact: (contact: EmergencyContact) => http.put<{ contact: EmergencyContact | null }>('/riders/me/emergency-contact', contact),
       removeEmergencyContact: () => http.delete<{ contact: null }>('/riders/me/emergency-contact'),
+      /** Home / Work shortcuts + the last 5 destinations. */
+      places: () => http.get<SavedPlacesView>('/riders/me/places'),
+      savePlace: (kind: SavedPlaceKind, place: { lat: number; lng: number; landmark?: string | null }) =>
+        http.put<SavedPlace>(`/riders/me/places/${kind}`, place),
+      removePlace: (kind: SavedPlaceKind) => http.delete<void>(`/riders/me/places/${kind}`),
+    },
+
+    /** "Report a problem" tickets (both apps). */
+    support: {
+      /** `as: 'driver'` when the rider app reports. */
+      report: (input: CreateComplaintRequest, as: 'rider' | 'driver' = 'rider') =>
+        http.post<ComplaintView>('/support/complaints', input, { query: { as } }),
+      mine: () => http.get<{ items: ComplaintView[] }>('/support/complaints'),
     },
 
     safety: {
@@ -180,6 +201,10 @@ export function createApiClient(options: HttpClientOptions) {
       sosAlerts: (status?: 'OPEN' | 'ACKNOWLEDGED' | 'RESOLVED') => http.get<AdminSosAlert[]>('/admin/sos', { query: { status } }),
       acknowledgeSos: (id: string) => http.post<void>(`/admin/sos/${id}/acknowledge`),
       resolveSos: (id: string, note: string) => http.post<void>(`/admin/sos/${id}/resolve`, { note }),
+      // support tickets
+      complaints: (status?: ComplaintStatus) => http.get<AdminComplaint[]>('/admin/complaints', { query: { status } }),
+      replyComplaint: (id: string, input: AdminReplyRequest) => http.post<AdminComplaint>(`/admin/complaints/${id}/reply`, input),
+      dismissComplaint: (id: string) => http.post<AdminComplaint>(`/admin/complaints/${id}/dismiss`),
     },
 
     rides: {

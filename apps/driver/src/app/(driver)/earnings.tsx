@@ -1,17 +1,41 @@
 /**
  * Earnings: a bar for each of the last 7 days (Nepal dates), totals, and every
- * finished ride below (20 at a time).
+ * finished ride below (20 at a time). Each ride has "Report a problem".
  */
+import { useQueryClient } from '@tanstack/react-query';
+import { router } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
-import type { EarningsSummary } from '@autoride/types';
-import { Banner, colors, Icon, RideHistoryList, rupees, SectionHeader, shadow, StatTile } from '@autoride/mobile-ui';
-import { useEarnings, useRideHistory } from '@/lib/queries';
+import { type ComplaintCategory, type EarningsSummary, RIDER_COMPLAINT_CATEGORIES, type RideHistoryItem } from '@autoride/types';
+import { Banner, colors, errorMessage, Icon, ReportSheet, RideHistoryList, rupees, SectionHeader, shadow, StatTile } from '@autoride/mobile-ui';
+import { api } from '@/lib/api';
+import { queryKeys, useEarnings, useRideHistory } from '@/lib/queries';
 
 export default function EarningsScreen() {
   const { t } = useTranslation();
+  const queryClient = useQueryClient();
   const earnings = useEarnings();
   const history = useRideHistory();
+  const [reporting, setReporting] = useState<RideHistoryItem | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function report(input: { category: ComplaintCategory; description: string }) {
+    if (!reporting) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await api.support.report({ rideId: reporting.id, ...input }, 'driver');
+      setSent(true);
+      void queryClient.invalidateQueries({ queryKey: queryKeys.tickets });
+    } catch (err: unknown) {
+      setError(errorMessage(t, err));
+    } finally {
+      setBusy(false);
+    }
+  }
 
   const header = (
     <View style={{ gap: 14, marginBottom: 4 }}>
@@ -29,14 +53,33 @@ export default function EarningsScreen() {
   );
 
   return (
-    <RideHistoryList
-      header={header}
-      items={history.data?.pages.flatMap((p) => p.items) ?? []}
-      loading={history.isLoading}
-      hasMore={history.hasNextPage}
-      loadingMore={history.isFetchingNextPage}
-      onLoadMore={() => void history.fetchNextPage()}
-    />
+    <>
+      <RideHistoryList
+        header={header}
+        items={history.data?.pages.flatMap((p) => p.items) ?? []}
+        loading={history.isLoading}
+        hasMore={history.hasNextPage}
+        loadingMore={history.isFetchingNextPage}
+        onLoadMore={() => void history.fetchNextPage()}
+        onReport={(item) => {
+          setSent(false);
+          setError(null);
+          setReporting(item);
+        }}
+      />
+      <ReportSheet
+        visible={reporting !== null}
+        categories={RIDER_COMPLAINT_CATEGORIES}
+        busy={busy}
+        sent={sent}
+        error={error}
+        onSubmit={(input) => void report(input)}
+        onClose={() => {
+          setReporting(null);
+          if (sent) router.push('/support');
+        }}
+      />
+    </>
   );
 }
 

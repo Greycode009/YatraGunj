@@ -88,7 +88,16 @@
       contactEmail: "इमेल",
       contactAddress: "ठेगाना",
 
-      footerTag: "नेपालगञ्जको अटो र ई-रिक्सा बुकिङ सेवा"
+      footerTag: "नेपालगञ्जको अटो र ई-रिक्सा बुकिङ सेवा",
+      footerLegal: "कानुनी जानकारी",
+      footerPrivacy: "गोपनीयता नीति",
+      footerTerms: "सर्तहरू",
+      footerDelete: "खाता मेटाउने",
+
+      privacyPageTitle: "गोपनीयता नीति — यात्रागञ्ज",
+      termsPageTitle: "प्रयोगका सर्तहरू — यात्रागञ्ज",
+      deletePageTitle: "खाता र डेटा मेटाउने — यात्रागञ्ज",
+      contactSoon: "सम्पर्क विवरण छिट्टै यहाँ प्रकाशित गरिनेछ।"
     },
 
     en: {
@@ -176,7 +185,16 @@
       contactEmail: "Email",
       contactAddress: "Address",
 
-      footerTag: "Auto and e-rickshaw booking in Nepalgunj"
+      footerTag: "Auto and e-rickshaw booking in Nepalgunj",
+      footerLegal: "Legal",
+      footerPrivacy: "Privacy",
+      footerTerms: "Terms",
+      footerDelete: "Delete account",
+
+      privacyPageTitle: "Privacy Policy — Yatragunj",
+      termsPageTitle: "Terms of Use — Yatragunj",
+      deletePageTitle: "Delete your account and data — Yatragunj",
+      contactSoon: "Contact details will be published here soon."
     }
   };
 
@@ -224,7 +242,7 @@
     });
   }
 
-  /* ---------- Contact rows ---------- */
+  /* ---------- Contact rows (a page may have several contact lists) ---------- */
   function applyContacts() {
     var phone = clean(CONFIG.phone);
     var email = clean(CONFIG.email);
@@ -232,16 +250,16 @@
     var address = clean(CONFIG.address);
 
     function row(name, text, href) {
-      var li = document.querySelector('[data-contact="' + name + '"]');
-      if (!li) return;
-      var value = li.querySelector(".contact-value");
-      if (!text) { li.hidden = true; return; }
-      value.textContent = text;
-      if (value.tagName === "A") {
-        if (href) value.setAttribute("href", href);
-        else value.removeAttribute("href");
-      }
-      li.hidden = false;
+      document.querySelectorAll('[data-contact="' + name + '"]').forEach(function (li) {
+        var value = li.querySelector(".contact-value");
+        if (!text) { li.hidden = true; return; }
+        value.textContent = text;
+        if (value.tagName === "A") {
+          if (href) value.setAttribute("href", href);
+          else value.removeAttribute("href");
+        }
+        li.hidden = false;
+      });
     }
 
     var telDigits = phone.replace(/[^\d+]/g, "");
@@ -250,9 +268,14 @@
     row("whatsapp", whatsapp ? "+" + whatsapp : "", whatsapp ? "https://wa.me/" + whatsapp : "");
     row("address", address, "");
 
-    // Hide the whole card if nothing is filled in.
-    var list = document.querySelector(".contact-list");
-    if (list) list.hidden = !list.querySelector("li:not([hidden])");
+    // Hide a whole list if nothing in it is filled in.
+    document.querySelectorAll(".contact-list").forEach(function (list) {
+      list.hidden = !list.querySelector("li:not([hidden])");
+    });
+
+    // Legal pages: "Contact details will be published here soon" when there is no way to reach us.
+    var reachable = Boolean(phone || email || whatsapp);
+    document.querySelectorAll("[data-contact-empty]").forEach(function (el) { el.hidden = reachable; });
   }
 
   /* ---------- Language ---------- */
@@ -260,7 +283,12 @@
     currentLang = I18N[lang] ? lang : "ne";
     var root = document.documentElement;
     root.setAttribute("lang", currentLang);
-    document.title = t("pageTitle");
+    document.title = t(document.body.getAttribute("data-title-key") || "pageTitle");
+
+    // Long texts (legal pages) are written as one block per language.
+    document.querySelectorAll("[data-lang-block]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-lang-block") !== currentLang;
+    });
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       el.textContent = t(el.getAttribute("data-i18n"));
@@ -332,6 +360,8 @@
   if (year) year.textContent = String(new Date().getFullYear());
 
   applyContacts();
+  // ?lang=en (or ?lang=ne) in the address opens the page in that language, e.g. for Play Console links.
+  var urlLang = (/[?&]lang=(ne|en)(?![a-z])/.exec(window.location.search) || [])[1];
   var saved = safeGet(STORAGE_KEY);
-  setLang(saved && I18N[saved] ? saved : "ne", false);
+  setLang(urlLang || (saved && I18N[saved] ? saved : "ne"), false);
 })();

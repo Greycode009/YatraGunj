@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- Yatragunj QR sticker for autos: 4 identical 10 × 10 cm stickers per A4 sheet, with cut lines and crop marks.
+     qr-sticker.html#single shows one sticker (render.sh saves it as a 1200 × 1200 px PNG). -->
+<html lang="ne">
+<head>
+<meta charset="utf-8" />
+<title>Yatragunj QR sticker (4 per A4)</title>
+<link rel="stylesheet" href="print.css" />
+<style>
+  @page { size: A4; margin: 0; }
+  .page { background: var(--white); }
+  /* 2 × 2 grid of 100 mm squares, centred: 5 mm side margins, 48.5 mm top/bottom */
+  .sheet { position: absolute; left: 5mm; top: 48.5mm; width: 200mm; height: 200mm; display: grid; grid-template-columns: 100mm 100mm; grid-template-rows: 100mm 100mm; }
+
+  .sticker { position: relative; width: 100mm; height: 100mm; overflow: hidden; background: var(--green); color: var(--white); }
+  .sticker .blob { background: rgba(255,255,255,0.07); }
+  .sticker .head { position: absolute; left: 6mm; right: 6mm; top: 6mm; display: flex; align-items: center; gap: 3.5mm; }
+  .sticker .head .logo { width: 19mm; height: 19mm; flex: none; box-shadow: 0 0 0 0.6mm rgba(255,255,255,0.85); }
+  .sticker .brand { font-size: 3.3mm; font-weight: 800; color: var(--yellow); line-height: 1.2; }
+  .sticker .ne { font-size: 5.3mm; font-weight: 900; line-height: 1.2; }
+  .sticker .en { font-size: 3.5mm; font-weight: 500; color: var(--white); opacity: 0.95; line-height: 1.25; }
+  .sticker .qr { position: absolute; left: 50%; transform: translateX(-50%); top: 30.5mm; width: 60mm; padding: 1.2mm 1.2mm 1.6mm; border-radius: 3mm; }
+  .sticker .qr img { width: 54mm; height: 54mm; }
+
+  /* cut lines (thin, grey) on the grid, crop marks running into the page margin */
+  .cut { position: absolute; background: #8A9199; }
+  .cut.h { height: 0.2mm; }
+  .cut.v { width: 0.2mm; }
+  .note { position: absolute; left: 10mm; right: 10mm; font-size: 3.3mm; color: var(--muted); text-align: center; line-height: 1.4; }
+  .note b { color: var(--ink); font-weight: 700; }
+
+  html.single, html.single body { width: 100mm; height: 100mm; margin: 0; padding: 0; background: var(--green); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="note" style="top: 22mm;"><b>यात्रागञ्ज QR स्टिकर</b> · ४ स्टिकर, हरेक १० × १० से.मि. · 100% (Actual size) मा प्रिन्ट गर्नुहोस्<br/>Yatragunj QR sticker · 4 stickers, each 10 × 10 cm · print at 100% (actual size)</div>
+  <div class="sheet" id="sheet"></div>
+  <div class="note" style="top: 266mm;">खैरो रेखामा काट्नुहोस् · Cut along the grey lines</div>
+</div>
+
+<template id="tpl">
+  <div class="sticker">
+    <div class="blob" style="width:70mm;height:70mm;right:-26mm;top:-30mm"></div>
+    <div class="blob" style="width:40mm;height:40mm;left:-18mm;bottom:-20mm;background:rgba(245,180,0,0.20)"></div>
+    <div class="head">
+      <img class="logo" src="../../src/img/logo.png" alt="" />
+      <div>
+        <div class="brand">यात्रागञ्ज · Yatragunj</div>
+        <div class="ne">स्क्यान गर्नुहोस्,<br/>अटो बुक गर्नुहोस्</div>
+        <div class="en">Scan to book an auto</div>
+      </div>
+    </div>
+    <div class="qr"><img src="qr/passenger.svg" alt="QR code" /></div>
+  </div>
+</template>
+
+<script>
+  // 4 identical stickers + cut lines / crop marks (all positions in mm on the A4 page)
+  const sheet = document.getElementById('sheet');
+  const tpl = document.getElementById('tpl').content;
+  for (let i = 0; i < 4; i++) sheet.appendChild(tpl.cloneNode(true));
+  const page = document.querySelector('.page');
+  const line = (cls, css) => { const d = document.createElement('div'); d.className = 'cut ' + cls; d.style.cssText = css; page.appendChild(d); };
+  const X = [5, 105, 205], Y = [48.5, 148.5, 248.5];
+  // horizontal cuts: full width of the page (they also act as crop marks in the margins)
+  Y.forEach((y) => line('h', `left:0;right:0;top:${y - 0.1}mm`));
+  // vertical cuts: from top crop mark to bottom crop mark
+  X.forEach((x) => line('v', `left:${x - 0.1}mm;top:${Y[0] - 12}mm;height:${Y[2] - Y[0] + 24}mm`));
+
+  // #single: one sticker, scaled so 100 mm = 1200 px
+  window.SINGLE = () => {
+    const one = sheet.querySelector('.sticker');
+    document.body.innerHTML = '';
+    document.body.appendChild(one);
+    document.documentElement.classList.add('png', 'single');
+    document.body.style.zoom = 1200 / (100 * 96 / 25.4);
+  };
+</script>
+<script src="print.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<!-- Yatragunj A5 flyer, two-sided: page 1 = passenger (front), page 2 = rider (back). Render: bash marketing/print/render.sh -->
+<html lang="ne" class="a5">
+<head>
+<meta charset="utf-8" />
+<title>Yatragunj flyer (A5, two-sided)</title>
+<link rel="stylesheet" href="print.css" />
+<style>
+  @page { size: A5; margin: 0; }
+  .brand { position: absolute; left: 9mm; top: 8mm; display: flex; align-items: center; gap: 3mm; }
+  .brand .logo { width: 12mm; height: 12mm; }
+  .brand b { display: block; font-size: 6.2mm; font-weight: 900; line-height: 1.1; }
+  .brand span { display: block; font-size: 3.4mm; font-weight: 600; line-height: 1.2; }
+  .h-ne { position: absolute; left: 9mm; width: 84mm; font-weight: 900; line-height: 1.24; }
+  .h-en { position: absolute; left: 9mm; width: 84mm; font-size: 4.3mm; font-weight: 600; line-height: 1.25; }
+
+  .scan { position: absolute; left: 9mm; right: 9mm; top: 161mm; height: 41mm; background: var(--green-dark); border-radius: 4mm; color: var(--white); display: flex; align-items: center; padding: 2.5mm; gap: 5mm; }
+  .scan .qr { width: 40mm; height: 36mm; padding: 0.6mm 0.6mm 1.2mm; justify-content: center; border-radius: 2.5mm; }
+  .scan .qr img { width: 31mm; height: 31mm; }
+  .scan .cta .ne { font-size: 6.4mm; font-weight: 900; line-height: 1.22; }
+  .scan .cta .en { font-size: 3.8mm; color: var(--white); opacity: 0.95; margin-top: 0.8mm; }
+  .scan .cta .url2 { font-size: 3mm; font-weight: 700; margin-top: 2.2mm; }
+
+  /* ---- front: passenger (green) ---- */
+  .front .hero { position: absolute; left: 0; top: 0; width: 148mm; height: 74mm; background: var(--green); color: var(--white); overflow: hidden; }
+  .front .brand .logo { box-shadow: 0 0 0 0.6mm rgba(255,255,255,0.85); }
+  .front .h-ne { top: 24mm; font-size: 9.2mm; }
+  .front .h-en { top: 62mm; font-weight: 500; }
+  .front .steps { position: absolute; left: 9mm; top: 80mm; width: 82mm; }
+  .front .steps .title { font-size: 5.4mm; font-weight: 900; color: var(--green-dark); line-height: 1.2; }
+  .front .steps .sub { font-size: 3.3mm; color: var(--muted); line-height: 1.3; margin-bottom: 1.2mm; }
+  .front .step { display: flex; align-items: center; gap: 3mm; margin-top: 2.2mm; }
+  .front .step .ic { position: relative; flex: none; width: 11mm; height: 11mm; border-radius: 3mm; background: var(--green-light); color: var(--green); display: flex; }
+  .front .step .ic .ico { width: 100%; height: 100%; }
+  .front .step .ic .n { position: absolute; left: -1.6mm; top: -1.6mm; width: 5.4mm; height: 5.4mm; border-radius: 50%; background: var(--green); color: var(--white); font-size: 3.2mm; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+  .front .step .ne { font-size: 4.8mm; font-weight: 800; line-height: 1.2; }
+  .front .step .en { font-size: 3mm; line-height: 1.25; }
+  .front .feats { position: absolute; left: 9mm; right: 9mm; top: 132.5mm; display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
+  .front .feat { background: var(--white); border-radius: 2.5mm; padding: 1.6mm 2mm; display: flex; align-items: center; gap: 2mm; }
+  .front .feat .ico { width: 7.5mm; height: 7.5mm; border-radius: 50%; background: var(--green-light); color: var(--green); }
+  .front .feat .ne { font-size: 3.4mm; font-weight: 800; line-height: 1.2; }
+  .front .feat .en { font-size: 2.6mm; line-height: 1.2; }
+
+  /* ---- back: rider (yellow) ---- */
+  .back { background: var(--yellow); color: var(--green-dark); }
+  .back .brand .logo { box-shadow: 0 0 0 0.6mm var(--green-dark); }
+  .back .h-ne { top: 25mm; font-size: 9.6mm; }
+  .back .h-en { top: 50mm; }
+  .back .bens { position: absolute; left: 9mm; top: 60mm; width: 84mm; display: flex; flex-direction: column; gap: 2mm; }
+  .back .ben { display: flex; align-items: center; gap: 2.5mm; }
+  .back .ben .ico { width: 8.5mm; height: 8.5mm; border-radius: 50%; background: var(--green-dark); color: var(--yellow); }
+  .back .ben .ne { font-size: 4.2mm; font-weight: 800; line-height: 1.2; }
+  .back .ben .en { font-size: 2.9mm; line-height: 1.2; opacity: 0.85; }
+  .back .join { position: absolute; left: 9mm; right: 9mm; top: 114mm; background: var(--white); border-radius: 4mm; padding: 3.2mm 3.5mm 3.5mm; color: var(--ink); }
+  .back .join .title { font-size: 4.8mm; font-weight: 900; color: var(--green-dark); line-height: 1.2; }
+  .back .join .title span { font-size: 3.1mm; font-weight: 500; color: var(--muted); margin-left: 1.5mm; }
+  .back .join .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: 2mm; }
+  .back .join .col { display: flex; flex-direction: column; gap: 0.8mm; }
+  .back .join .top { display: flex; align-items: center; gap: 1.5mm; margin-bottom: 0.6mm; }
+  .back .join .n { width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--yellow); color: var(--green-dark); font-size: 3.6mm; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+  .back .join .top .ico { width: 8.5mm; height: 8.5mm; border-radius: 2.5mm; background: var(--green-light); color: var(--green); }
+  .back .join .ne { font-size: 3.7mm; font-weight: 800; line-height: 1.25; }
+  .back .join .ne2 { font-size: 2.9mm; font-weight: 600; line-height: 1.3; }
+  .back .join .en { font-size: 2.6mm; line-height: 1.3; }
+  .back .scan .cta .ne { color: var(--yellow); }
+</style>
+</head>
+<body>
+
+<!-- ================= FRONT: passenger ================= -->
+<div class="page front">
+  <div class="hero">
+    <div class="blob" style="width:84mm;height:84mm;right:-22mm;top:-28mm;background:rgba(255,255,255,0.07)"></div>
+    <div class="blob" style="width:44mm;height:44mm;left:-16mm;bottom:-22mm;background:rgba(245,180,0,0.18)"></div>
+    <div class="brand"><img class="logo" src="../../src/img/logo.png" alt="" /><div><b>यात्रागञ्ज</b><span>Yatragunj</span></div></div>
+    <div class="h-ne">नेपालगञ्जमा<br/>जहाँ पनि <span class="u">अटो</span><br/>बुक गर्नुहोस्</div>
+    <div class="h-en">Book an auto anywhere in Nepalgunj</div>
+  </div>
+  <div class="phone" style="right:9mm;top:16mm;width:46mm;"><img src="../../src/img/phone-p-offers.png" alt="" /></div>
+
+  <div class="steps">
+    <div class="title">३ ट्यापमा अटो</div>
+    <div class="sub">Book an auto in 3 taps</div>
+    <div class="step"><div class="ic"><i class="ico" data-i="pin"></i><span class="n">१</span></div><div><div class="ne">पिन राख्नुहोस्</div><div class="en">Drop a pin for pickup and destination</div></div></div>
+    <div class="step"><div class="ic"><i class="ico" data-i="cash"></i><span class="n">२</span></div><div><div class="ne">आफ्नो मूल्य भन्नुहोस्</div><div class="en">Offer your price — or share, pay per seat</div></div></div>
+    <div class="step"><div class="ic"><i class="ico" data-i="tap"></i><span class="n">३</span></div><div><div class="ne">नजिकैको अटो आउँछ</div><div class="en">A nearby rider accepts — track it live</div></div></div>
+  </div>
+
+  <div class="feats">
+    <div class="feat"><i class="ico" data-i="nav"></i><div><div class="ne">लाइभ ट्र्याकिङ र ट्रिप कोड</div><div class="en">Live tracking and trip code</div></div></div>
+    <div class="feat"><i class="ico" data-i="shield"></i><div><div class="ne">SOS र ट्रिप सेयर</div><div class="en">SOS and share your trip</div></div></div>
+    <div class="feat"><i class="ico" data-i="people"></i><div><div class="ne">सेयर्ड यात्रा, प्रति सीट</div><div class="en">Shared ride, pay per seat</div></div></div>
+    <div class="feat"><i class="ico" data-i="cash"></i><div><div class="ne">नगद, eSewa वा Khalti</div><div class="en">Cash, eSewa or Khalti</div></div></div>
+  </div>
+
+  <div class="scan">
+    <div class="qr"><img src="qr/passenger.svg" alt="QR code" /></div>
+    <div class="cta">
+      <div class="ne">स्क्यान गरेर<br/>एप पाउनुहोस्</div>
+      <div class="en">Scan to get the app</div>
+      <div class="url2" style="color:var(--yellow)">यात्रागञ्ज · Yatragunj</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= BACK: rider ================= -->
+<div class="page back">
+  <div class="blob" style="width:100mm;height:100mm;right:-34mm;top:-22mm;background:rgba(255,255,255,0.26)"></div>
+  <div class="brand"><img class="logo" src="../../src/img/logo-rider.png" alt="" /><div><b>यात्रागञ्ज राइडर</b><span>Yatragunj Rider</span></div></div>
+  <div class="h-ne">आफ्नो अटोबाट<br/>कमाउनुहोस्</div>
+  <div class="h-en">Earn with your own auto</div>
+  <div class="bens">
+    <div class="ben"><i class="ico" data-i="bell"></i><div><div class="ne">नजिकैका सवारी अनुरोध</div><div class="en">Ride requests near you</div></div></div>
+    <div class="ben"><i class="ico" data-i="cash"></i><div><div class="ne">स्वीकार वा काउन्टर अफर</div><div class="en">Accept, or counter-offer your price</div></div></div>
+    <div class="ben"><i class="ico" data-i="people"></i><div><div class="ne">सेयर्ड यात्रा, धेरै यात्री</div><div class="en">Shared trips — several passengers</div></div></div>
+    <div class="ben"><i class="ico" data-i="wallet"></i><div><div class="ne">कमाइ र वालेट एकै ठाउँमा</div><div class="en">Earnings and wallet in one place</div></div></div>
+  </div>
+  <div class="phone" style="right:9mm;top:16mm;width:44mm;"><img src="../../src/img/phone-r-request.png" alt="" /></div>
+
+  <div class="join">
+    <div class="title">जोडिन ३ चरण<span>3 steps to join</span></div>
+    <div class="cols">
+      <div class="col"><div class="top"><span class="n">१</span><i class="ico" data-i="download"></i></div>
+        <div class="ne">एप डाउनलोड गर्नुहोस्</div><div class="en">Download the Rider app</div></div>
+      <div class="col"><div class="top"><span class="n">२</span><i class="ico" data-i="idcard"></i></div>
+        <div class="ne">दर्ता गर्नुहोस्</div><div class="ne2">लाइसेन्स, ब्लुबुक, अटोको फोटो</div><div class="en">Register: licence, bluebook, auto photo</div></div>
+      <div class="col"><div class="top"><span class="n">३</span><i class="ico" data-i="check"></i></div>
+        <div class="ne">स्वीकृतिपछि अनलाइन</div><div class="en">Get approved, then go online</div></div>
+    </div>
+  </div>
+
+  <div class="scan">
+    <div class="qr"><img src="qr/rider.svg" alt="QR code" /></div>
+    <div class="cta">
+      <div class="ne">स्क्यान गरेर<br/>राइडर एप पाउनुहोस्</div>
+      <div class="en">Scan to get the Rider app</div>
+      <div class="url2">यात्रागञ्ज राइडर · Yatragunj Rider</div>
+    </div>
+  </div>
+</div>
+<script src="print.js"></script>
+</body>
+</html>

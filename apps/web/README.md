@@ -3,10 +3,13 @@
 One-page marketing site for Yatragunj (यात्रागञ्ज). Plain HTML/CSS/JS — no framework, no build step.
 
 ```
-index.html   page markup
-styles.css   all styles
-main.js      language toggle (नेपाली / English), download buttons, contact links, menu
-config.js    download links + contact details (edit this)
+index.html           page markup
+privacy.html         Privacy Policy (draft, नेपाली + English)
+terms.html           Terms of Use (draft, नेपाली + English)
+delete-account.html  how to request account + data deletion (for Google Play)
+styles.css           all styles
+main.js              language toggle (नेपाली / English), download buttons, contact links, menu
+config.js            download links + contact details (edit this)
 assets/      logos, favicon, phone screenshots, og-image.png
 tools/og.html  source for assets/og-image.png
 ```
@@ -36,7 +39,32 @@ window.YATRAGUNJ_CONFIG = {
 
 - An empty download link shows a greyed-out **छिट्टै आउँदैछ / Coming soon** button.
 - An empty phone / email / WhatsApp / address is simply not shown.
-- All text lives in the `I18N` object at the top of `main.js` (`ne` and `en`).
+- All short text lives in the `I18N` object at the top of `main.js` (`ne` and `en`).
+  The long legal text is written straight into each legal page as two blocks,
+  `<div data-lang-block="ne">` and `<div data-lang-block="en">`; the toggle shows one of them.
+- The legal pages show the phone / WhatsApp / email from `config.js`. While all three are empty they show
+  "सम्पर्क विवरण छिट्टै यहाँ प्रकाशित गरिनेछ। / Contact details will be published here soon." —
+  fill in at least one before submitting the apps to Google Play.
+
+## Legal pages (Google Play)
+
+| Page | URL |
+| --- | --- |
+| Privacy Policy | https://yatragunj-web.onrender.com/privacy.html |
+| Terms of Use | https://yatragunj-web.onrender.com/terms.html |
+| Delete account | https://yatragunj-web.onrender.com/delete-account.html |
+
+In Play Console, for **both** apps (Yatragunj and Yatragunj Rider):
+
+- **App content → Privacy policy**: use the Privacy Policy URL.
+- **App content → Data safety → Delete account URL**: use the Delete account URL.
+
+Pages open in Nepali by default; add `?lang=en` to open them in English
+(e.g. `https://yatragunj-web.onrender.com/delete-account.html?lang=en`) if you want reviewers to land on English.
+
+`privacy.html` and `terms.html` carry a yellow "draft — review with a legal advisor" box. Remove that
+`<div class="draft-note">` from both pages once a legal advisor has reviewed them, and update the
+"Last updated / अन्तिम अद्यावधिक" date whenever the text changes.
 
 ## Deploy (Render)
 
@@ -44,9 +72,9 @@ The `yatragunj-web` service in the root `render.yaml` publishes this folder as a
 (`staticPublishPath: ./apps/web`, no build, no env vars). Push to the repo and Render redeploys.
 If the Blueprint already exists, use **Blueprint → Sync** in Render to pick up the new service.
 
-After the first deploy, change the two `assets/og-image.png` links in `index.html`
-(`og:image`, `twitter:image`) to the full address, e.g.
-`https://yatragunj-web.onrender.com/assets/og-image.png` — Facebook/WhatsApp previews need an absolute URL.
+`og:image`, `twitter:image` and `og:url` in `index.html` use the full address
+`https://yatragunj-web.onrender.com/...` (Facebook/WhatsApp previews need an absolute URL).
+Change them if the site moves to another domain.
 
 ## Regenerate the share image
 

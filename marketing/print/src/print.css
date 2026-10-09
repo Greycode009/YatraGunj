@@ -1,0 +1,45 @@
+/* Yatragunj print materials — shared styles.
+   Pages are sized in mm; each HTML file sets its own @page size (A4 or A5, margin 0).
+   Screen view shows the pages on a grey desk; render.sh adds #png / #png-2 / #single for previews. */
+@import url("../../src/fonts/noto-fonts.css");
+
+:root {
+  --green: #0F7B3F; --green-dark: #0A5A2D; --green-light: #E6F4EC; --yellow: #F5B400;
+  --ink: #101418; --muted: #59616B; --canvas: #F2F4F6; --white: #FFFFFF;
+  --yellow-soft: #FBE3A1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { background: var(--white); }
+body { font-family: "Noto Sans Devanagari", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+.page { position: relative; overflow: hidden; width: 210mm; height: 297mm; break-after: page; page-break-after: always; background: var(--canvas); }
+.page:last-child { break-after: auto; page-break-after: auto; }
+.a5 .page { width: 148mm; height: 210mm; }
+
+@media screen {
+  html:not(.png) body { background: #7d848c; padding: 10mm 0; }
+  html:not(.png) .page { margin: 0 auto 10mm; box-shadow: 0 2mm 8mm rgba(0, 0, 0, 0.35); }
+}
+/* preview mode (set by print.js from the URL hash) */
+html.png, html.png body { overflow: hidden; }
+html.png .page { display: none; }
+html.png .page.show { display: block; }
+
+/* icons are inline SVG injected by print.js into <i class="ico" data-i="name"> */
+.ico { display: inline-flex; align-items: center; justify-content: center; font-style: normal; flex: none; }
+.ico svg { width: 62%; height: 62%; display: block; }
+
+/* phone image: the crop has a 12px margin around a 48px-radius device; clip it to the device shape (same as graphics.html) */
+.phone { position: absolute; filter: drop-shadow(0 4mm 6mm rgba(11, 31, 20, 0.28)); }
+.phone img { display: block; width: 100%; clip-path: inset(2.2% round 9.2% / 4.7%); }
+
+.logo { display: block; border-radius: 22%; }
+.ne { font-weight: 800; line-height: 1.3; }
+.en { font-weight: 400; line-height: 1.3; color: var(--muted); }
+.u { background-image: linear-gradient(var(--yellow), var(--yellow)); background-repeat: no-repeat; background-size: 100% 0.16em; background-position: 0 88%; }
+
+/* QR block: white tile, QR (with its own quiet zone), URL underneath */
+.qr { display: flex; flex-direction: column; align-items: center; background: var(--white); border-radius: 3mm; }
+.qr img { display: block; image-rendering: pixelated; }
+
+.blob { position: absolute; border-radius: 50%; }

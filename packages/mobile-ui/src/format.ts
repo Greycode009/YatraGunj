@@ -35,3 +35,6 @@ export function randomId(): string {
   const hex = () => Math.floor(Math.random() * 0x10000).toString(16).padStart(4, '0');
   return `${hex()}${hex()}-${hex()}-4${hex().slice(1)}-${hex()}-${hex()}${hex()}${hex()}`;
 }
+
+/** The public website (privacy policy, terms, account deletion). Override with EXPO_PUBLIC_WEBSITE_URL. */
+export const WEBSITE_URL = (process.env.EXPO_PUBLIC_WEBSITE_URL ?? 'https://yatragunj-web.onrender.com').replace(/\/$/, '');

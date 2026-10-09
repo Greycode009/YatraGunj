@@ -1,0 +1,244 @@
+<!doctype html>
+<!-- "How to use Yatragunj Rider" — two-page A4 guide for auto riders (drivers). Render: bash marketing/print/render.sh -->
+<html lang="ne">
+<head>
+<meta charset="utf-8" />
+<title>Yatragunj Rider guide (A4, 2 pages)</title>
+<link rel="stylesheet" href="print.css" />
+<style>
+  @page { size: A4; margin: 0; }
+  .page { background: var(--canvas); }
+
+  /* header band */
+  .top { position: absolute; left: 0; top: 0; width: 210mm; background: var(--yellow); color: var(--green-dark); overflow: hidden; }
+  .top .in { position: relative; padding: 6mm 10mm 5mm; display: flex; align-items: center; gap: 4mm; }
+  .top .logo { width: 18mm; height: 18mm; flex: none; box-shadow: 0 0 0 0.7mm var(--green-dark); }
+  .top .t-ne { font-size: 8mm; font-weight: 900; line-height: 1.2; }
+  .top .t-en { font-size: 4.6mm; font-weight: 600; line-height: 1.3; }
+  .top .t-sub { font-size: 3.6mm; font-weight: 500; line-height: 1.35; margin-top: 1mm; }
+  .top .qr { margin-left: auto; width: 38mm; padding: 0.6mm 0.6mm 1mm; border-radius: 2.5mm; flex: none; }
+  .top .qr img { width: 29mm; height: 29mm; }
+  .top .qr .cap { font-size: 2.5mm; font-weight: 800; color: var(--green-dark); line-height: 1.2; text-align: center; margin-top: 0.4mm; }
+
+  /* step cards */
+  .steps { position: absolute; left: 10mm; right: 10mm; display: flex; flex-direction: column; gap: 2.2mm; }
+  .card { background: var(--white); border-radius: 4mm; padding: 3.2mm 4mm; display: flex; gap: 4mm; align-items: flex-start; }
+  .card .num { flex: none; width: 11mm; height: 11mm; border-radius: 50%; background: var(--yellow); color: var(--green-dark); font-size: 6.4mm; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+  .card .body { flex: 1; min-width: 0; }
+  .card h2 { font-size: 5.8mm; font-weight: 900; color: var(--green-dark); line-height: 1.2; }
+  .card h2 + .en { font-size: 3.7mm; font-weight: 500; margin-bottom: 1.2mm; }
+  .card ul { list-style: none; display: flex; flex-direction: column; gap: 1.1mm; }
+  .card li { position: relative; padding-left: 4.5mm; }
+  .card li::before { content: ""; position: absolute; left: 0.6mm; top: 2mm; width: 1.8mm; height: 1.8mm; border-radius: 50%; background: var(--green); }
+  .card li .ne { font-size: 4.1mm; font-weight: 600; line-height: 1.32; color: var(--ink); }
+  .card li .en { font-size: 3.1mm; line-height: 1.28; }
+  .card .vis { flex: none; position: relative; }
+  .card .vis .phone { position: relative; }
+  .btn { display: inline-block; font-weight: 800; color: var(--green-dark); background: var(--green-light); border-radius: 1.2mm; padding: 0 1.2mm; }
+
+  /* small picture rows */
+  .flow { display: flex; align-items: center; gap: 2mm; margin-top: 2mm; flex-wrap: nowrap; }
+  .flow .box { display: flex; flex-direction: column; align-items: center; gap: 0.8mm; text-align: center; }
+  .flow .tile { width: 11.5mm; height: 11.5mm; border-radius: 3mm; background: var(--green-light); color: var(--green); display: flex; align-items: center; justify-content: center; }
+  .flow .tile .ico { width: 100%; height: 100%; }
+  .flow .tile.ok { background: var(--green); color: var(--white); }
+  .flow .lb { font-size: 3.1mm; font-weight: 800; line-height: 1.15; color: var(--ink); }
+  .flow .lb-en { font-size: 2.6mm; line-height: 1.15; color: var(--muted); }
+  .flow .arr { width: 6mm; height: 6mm; color: var(--green); margin-bottom: 6.5mm; }
+  .code { display: flex; gap: 0.8mm; height: 11.5mm; align-items: center; }
+  .code span { width: 5.6mm; height: 7.6mm; border: 0.5mm solid var(--green); border-radius: 1.2mm; background: var(--white); }
+
+  .docs { display: grid; grid-template-columns: 22mm 22mm; gap: 1.5mm 1mm; }
+  .docs .box { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.6mm; }
+  .docs .tile { width: 11.5mm; height: 11.5mm; border-radius: 3mm; background: var(--green-light); color: var(--green); display: flex; align-items: center; justify-content: center; }
+  .docs .tile .ico { width: 100%; height: 100%; }
+  .docs .tile.ok { background: var(--green); color: var(--white); }
+  .docs .lb { font-size: 3.1mm; font-weight: 800; line-height: 1.15; }
+  .docs .lb-en { font-size: 2.6mm; line-height: 1.15; color: var(--muted); }
+  .sos { width: 11.5mm; height: 11.5mm; border-radius: 50%; background: #C62828; color: var(--white); font-size: 3.6mm; font-weight: 900; display: flex; align-items: center; justify-content: center; letter-spacing: 0.02em; }
+  .note { background: var(--green-light); border-radius: 3mm; padding: 1.8mm 3mm; margin-top: 1.6mm; }
+  .note .ne { font-size: 4.1mm; font-weight: 700; color: var(--green-dark); line-height: 1.35; }
+  .note .en { font-size: 3.1mm; line-height: 1.28; }
+  .warn { background: #FFF4D6; }
+
+  .foot { position: absolute; left: 10mm; right: 10mm; bottom: 6mm; display: flex; justify-content: space-between; font-size: 3mm; color: var(--muted); }
+
+  .scan { background: var(--green-dark); border-radius: 4mm; color: var(--white); display: flex; align-items: center; padding: 3mm 5mm 3mm 3mm; gap: 6mm; }
+  .scan .qr { width: 46mm; padding: 0.8mm 0.8mm 1.2mm; border-radius: 2.5mm; flex: none; }
+  .scan .qr img { width: 43mm; height: 43mm; }
+  .scan .ne { font-size: 6.6mm; font-weight: 900; line-height: 1.22; color: var(--yellow); }
+  .scan .en { font-size: 4.2mm; color: var(--white); margin-top: 0.8mm; }
+  .scan .small { font-size: 3.4mm; margin-top: 2.5mm; opacity: 0.9; line-height: 1.35; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1 ======================= -->
+<div class="page">
+  <div class="top">
+    <div class="blob" style="width:90mm;height:90mm;right:20mm;top:-50mm;background:rgba(255,255,255,0.25)"></div>
+    <div class="in">
+      <img class="logo" src="../../src/img/logo-rider.png" alt="" />
+      <div>
+        <div class="t-ne">यात्रागञ्ज राइडर कसरी चलाउने?</div>
+        <div class="t-en">How to use Yatragunj Rider</div>
+        <div class="t-sub">अटो चालक साथीहरूका लागि सजिलो गाइड · An easy guide for auto riders</div>
+      </div>
+      <div class="qr"><img src="qr/rider.svg" alt="QR code" /><div class="cap">एप पाउनुहोस्<br/>Get the app</div></div>
+    </div>
+  </div>
+
+  <div class="steps" style="top: 46mm;">
+    <!-- 1 -->
+    <div class="card">
+      <div class="num">१</div>
+      <div class="body">
+        <h2>डाउनलोड र दर्ता गर्नुहोस्</h2><div class="en">Download the app and register</div>
+        <ul>
+          <li><div class="ne">QR स्क्यान गरेर Yatragunj Rider एप डाउनलोड गर्नुहोस्।</div><div class="en">Scan the QR code and download the Yatragunj Rider app.</div></li>
+          <li><div class="ne">लाइसेन्स, ब्लुबुक र अटोको फोटो अपलोड गर्नुहोस्।</div><div class="en">Upload your licence, bluebook and a photo of your auto.</div></li>
+          <li><div class="ne">हामी जाँच गर्छौं। स्वीकृतिको लागि पर्खनुहोस्।</div><div class="en">We check your documents. Wait for approval.</div></li>
+        </ul>
+      </div>
+      <div class="vis docs">
+        <div class="box"><div class="tile"><i class="ico" data-i="idcard"></i></div><div class="lb">लाइसेन्स</div><div class="lb-en">Licence</div></div>
+        <div class="box"><div class="tile"><i class="ico" data-i="book"></i></div><div class="lb">ब्लुबुक</div><div class="lb-en">Bluebook</div></div>
+        <div class="box"><div class="tile"><i class="ico" data-i="camera"></i></div><div class="lb">अटोको फोटो</div><div class="lb-en">Auto photo</div></div>
+        <div class="box"><div class="tile ok"><i class="ico" data-i="check"></i></div><div class="lb">स्वीकृत</div><div class="lb-en">Approved</div></div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="num">२</div>
+      <div class="body">
+        <h2>अनलाइन हुनुहोस्</h2><div class="en">Go online</div>
+        <ul>
+          <li><div class="ne">ठूलो <span class="btn">अनलाइन हुनुहोस्</span> बटन थिच्नुहोस्।</div><div class="en">Press the big GO ONLINE button.</div></li>
+          <li><div class="ne">अनलाइन हुँदा मात्र सवारी अनुरोध आउँछ।</div><div class="en">Ride requests come only while you are online.</div></li>
+          <li><div class="ne">फोन चार्ज राख्नुहोस्। लोकेसन खुला राख्नुहोस्।</div><div class="en">Keep your phone charged. Keep location on.</div></li>
+        </ul>
+      </div>
+      <div class="vis"><div class="phone" style="width:22mm;"><img src="../../src/img/phone-r-online.png" alt="" /></div></div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="num">३</div>
+      <div class="body">
+        <h2>अनुरोध आयो: स्वीकार वा काउन्टर अफर</h2><div class="en">A request comes: Accept or Counter offer</div>
+        <ul>
+          <li><div class="ne">पिकअप, गन्तव्य र भाडा हेर्नुहोस्।</div><div class="en">Check the pickup, the destination and the fare.</div></li>
+          <li><div class="ne">भाडा ठीक छ? <span class="btn">स्वीकार</span> थिच्नुहोस्।</div><div class="en">Fare is fine? Press Accept.</div></li>
+          <li><div class="ne">बढी चाहिन्छ? काउन्टर अफर पठाउनुहोस्।</div><div class="en">Want more? Send a counter offer.</div></li>
+          <li><div class="ne">यात्रुले तपाईंलाई छानेपछि यात्रा पक्का हुन्छ।</div><div class="en">The trip is yours when the passenger picks you.</div></li>
+        </ul>
+      </div>
+      <div class="vis"><div class="phone" style="width:22mm;"><img src="../../src/img/phone-r-request.png" alt="" /></div></div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="num">४</div>
+      <div class="body">
+        <h2>पिकअपदेखि गन्तव्यसम्म</h2><div class="en">From pickup to drop</div>
+        <ul>
+          <li><div class="ne">पिकअप ठाउँमा जानुहोस्। पुगेपछि <span class="btn">म आइपुगेँ</span> थिच्नुहोस्।</div><div class="en">Go to the pickup. When you get there, press "I've arrived".</div></li>
+          <li><div class="ne">यात्रुसँग ४ अंकको कोड सोधेर हाल्नुहोस्।</div><div class="en">Ask the passenger for their 4-digit code and enter it.</div></li>
+          <li><div class="ne"><span class="btn">यात्रा सुरु गर्नुहोस्</span> थिच्नुहोस्। गन्तव्यमा <span class="btn">यात्रा सकियो</span> थिच्नुहोस्।</div><div class="en">Press "Start trip". At the drop, press "End trip".</div></li>
+        </ul>
+        <div class="flow">
+          <div class="box"><div class="tile"><i class="ico" data-i="pin"></i></div><div class="lb">म आइपुगेँ</div><div class="lb-en">I've arrived</div></div>
+          <i class="ico arr" data-i="arrow"></i>
+          <div class="box"><div class="code"><span></span><span></span><span></span><span></span></div><div class="lb">४ अंकको कोड</div><div class="lb-en">4-digit code</div></div>
+          <i class="ico arr" data-i="arrow"></i>
+          <div class="box"><div class="tile ok"><i class="ico" data-i="play"></i></div><div class="lb">सुरु</div><div class="lb-en">Start</div></div>
+          <i class="ico arr" data-i="arrow"></i>
+          <div class="box"><div class="tile"><i class="ico" data-i="stop"></i></div><div class="lb">सकियो</div><div class="lb-en">End</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>यात्रागञ्ज राइडर · Yatragunj Rider</span><span>पाना १ / २ · Page 1 of 2</span></div>
+</div>
+
+<!-- ======================= PAGE 2 ======================= -->
+<div class="page">
+  <div class="steps" style="top: 10mm;">
+    <!-- 5 -->
+    <div class="card">
+      <div class="num">५</div>
+      <div class="body">
+        <h2>सेयर्ड यात्रा</h2><div class="en">Shared trips</div>
+        <ul>
+          <li><div class="ne">एउटै यात्रामा धेरै यात्री हुन सक्छन्।</div><div class="en">One trip can have several passengers.</div></li>
+          <li><div class="ne">हरेक यात्रीबाट एपले देखाएको रकम मात्र लिनुहोस्।</div><div class="en">Collect from each passenger only the amount the app shows.</div></li>
+        </ul>
+      </div>
+      <div class="vis"><div class="phone" style="width:22mm;"><img src="../../src/img/phone-r-shared.png" alt="" /></div></div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="num">६</div>
+      <div class="body">
+        <h2>वालेट र कमिसन</h2><div class="en">Wallet and commission</div>
+        <ul>
+          <li><div class="ne">नगद सवारीमा यात्रागञ्जको कमिसन तपाईंको बाँकीमा जोडिन्छ।</div><div class="en">On cash rides, the Yatragunj commission is added to your dues.</div></li>
+          <li><div class="ne">बाँकी रकम eSewa वा Khalti बाट तिर्नुहोस्।</div><div class="en">Pay your dues with eSewa or Khalti.</div></li>
+          <li><div class="ne">आजको र हप्ताको कमाइ एपमै हेर्नुहोस्।</div><div class="en">See today's and this week's earnings in the app.</div></li>
+        </ul>
+      </div>
+      <div class="vis"><div class="phone" style="width:22mm;"><img src="../../src/img/phone-r-earnings.png" alt="" /></div></div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <div class="num">७</div>
+      <div class="body">
+        <h2>सुरक्षा र व्यवहार</h2><div class="en">Safety and good manners</div>
+        <ul>
+          <li><div class="ne">खतरा भए <span class="btn" style="background:#FDE7E7;color:#C62828">SOS</span> बटन थिच्नुहोस्।</div><div class="en">In danger? Press the SOS button.</div></li>
+          <li><div class="ne">यात्रुसँग नम्र भएर बोल्नुहोस्।</div><div class="en">Be polite with passengers.</div></li>
+          <li><div class="ne">यात्रुले तपाईंलाई रेटिङ दिन्छन्। रेटिङ महत्त्वपूर्ण छ।</div><div class="en">Passengers rate you. Ratings matter.</div></li>
+        </ul>
+      </div>
+      <div class="vis flow" style="margin-top:1mm; gap: 2mm;">
+        <div class="box"><div class="sos">SOS</div></div>
+        <div class="box"><div class="tile"><i class="ico" data-i="smile"></i></div></div>
+        <div class="box"><div class="tile" style="color:var(--yellow);background:#FFF4D6"><i class="ico" data-i="star"></i></div></div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="card">
+      <div class="num">८</div>
+      <div class="body">
+        <h2>रद्द गर्ने नियम</h2><div class="en">Cancelling a ride</div>
+        <ul>
+          <li><div class="ne">स्वीकार गरेपछि तपाईंले रद्द गर्नुभयो भने त्यो तपाईंको विरुद्ध गनिन्छ।</div><div class="en">If you cancel after accepting, it counts against you.</div></li>
+        </ul>
+        <div class="note warn">
+          <div class="ne">छुट: पिकअपमा ५ मिनेट पर्खँदा पनि यात्रु आउनुभएन भने रद्द गर्दा <span class="btn">यात्रु आउनुभएन</span> छान्नुहोस्। यो गनिँदैन।</div>
+          <div class="en">Exception: you waited 5 minutes at the pickup and the passenger didn't come? Cancel with "Passenger didn't come". It does not count against you.</div>
+        </div>
+      </div>
+      <div class="vis flow" style="margin-top:1mm; flex-direction: column;">
+        <div class="box"><div class="tile" style="width:15mm;height:15mm"><i class="ico" data-i="clock"></i></div><div class="lb">५ मिनेट</div><div class="lb-en">5 minutes</div></div>
+      </div>
+    </div>
+
+    <div class="scan">
+      <div class="qr"><img src="qr/rider.svg" alt="QR code" /></div>
+      <div>
+        <div class="ne">स्क्यान गरेर राइडर एप पाउनुहोस्</div>
+        <div class="en">Scan to get the Yatragunj Rider app</div>
+        <div class="small">अनलाइन जानुहोस्, नजिकैको सवारी लिनुहोस्, आफ्नो कमाइ हेर्नुहोस्।<br/>Go online, take rides near you, see your earnings.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>यात्रागञ्ज राइडर · Yatragunj Rider</span><span>पाना २ / २ · Page 2 of 2</span></div>
+</div>
+<script src="print.js"></script>
+</body>
+</html>

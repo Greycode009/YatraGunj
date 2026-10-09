@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Yatragunj passenger poster, A4 portrait. Render: bash marketing/print/render.sh -->
+<html lang="ne">
+<head>
+<meta charset="utf-8" />
+<title>Yatragunj poster — passenger (A4)</title>
+<link rel="stylesheet" href="print.css" />
+<style>
+  @page { size: A4; margin: 0; }
+  .hero { position: absolute; left: 0; top: 0; width: 210mm; height: 104mm; background: var(--green); color: var(--white); overflow: hidden; }
+  .brand { position: absolute; left: 12mm; top: 11mm; display: flex; align-items: center; gap: 4mm; }
+  .brand .logo { width: 17mm; height: 17mm; box-shadow: 0 0 0 0.8mm rgba(255,255,255,0.85); }
+  .brand b { display: block; font-size: 9mm; font-weight: 900; line-height: 1.1; }
+  .brand span { display: block; font-size: 4.6mm; font-weight: 600; opacity: 0.9; line-height: 1.2; }
+  .h-ne { position: absolute; left: 12mm; top: 33mm; width: 112mm; font-size: 13.4mm; font-weight: 900; line-height: 1.24; }
+  .h-en { position: absolute; left: 12mm; top: 87mm; width: 112mm; font-size: 6mm; font-weight: 500; line-height: 1.25; opacity: 0.95; }
+
+  .steps { position: absolute; left: 12mm; top: 111mm; width: 112mm; }
+  .steps .title { font-size: 7.6mm; font-weight: 900; color: var(--green-dark); line-height: 1.2; }
+  .steps .sub { font-size: 4.6mm; color: var(--muted); line-height: 1.3; margin-bottom: 2.5mm; }
+  .step { display: flex; align-items: center; gap: 4.5mm; margin-top: 2.8mm; }
+  .step .ic { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 15mm; height: 15mm; border-radius: 4mm; background: var(--green-light); color: var(--green); }
+  .step .ic .ico { width: 100%; height: 100%; }
+  .step .ic .n { position: absolute; left: -2.2mm; top: -2.2mm; width: 7.4mm; height: 7.4mm; border-radius: 50%; background: var(--green); color: var(--white); font-size: 4.4mm; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+  .step .ne { font-size: 7mm; font-weight: 800; line-height: 1.2; }
+  .step .en { font-size: 4.1mm; line-height: 1.25; }
+
+  .feats { position: absolute; left: 12mm; right: 12mm; top: 187mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+  .feat { background: var(--white); border-radius: 3.5mm; padding: 3mm 2.6mm; display: flex; flex-direction: column; gap: 1.2mm; }
+  .feat .ico { width: 9mm; height: 9mm; border-radius: 50%; background: var(--green-light); color: var(--green); }
+  .feat .ne { font-size: 4.3mm; font-weight: 800; line-height: 1.25; }
+  .feat .en { font-size: 3.1mm; line-height: 1.25; }
+
+  .scan { position: absolute; left: 12mm; right: 12mm; top: 222mm; height: 68mm; background: var(--green-dark); border-radius: 5mm; color: var(--white); display: flex; align-items: center; padding: 3mm; gap: 7mm; }
+  .scan .qr { width: 62mm; height: 62mm; padding: 1mm 1mm 1.8mm; justify-content: center; }
+  .scan .qr img { width: 55mm; height: 55mm; }
+  .scan .cta .ne { font-size: 10mm; font-weight: 900; line-height: 1.22; }
+  .scan .cta .en { font-size: 5.6mm; color: var(--white); opacity: 0.92; margin-top: 1mm; }
+  .scan .cta .row { display: flex; align-items: center; gap: 2.5mm; margin-top: 3.5mm; font-size: 4.2mm; font-weight: 700; color: var(--yellow); }
+  .scan .cta .row .ico { width: 7mm; height: 7mm; border-radius: 50%; background: var(--yellow); color: var(--green-dark); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hero">
+    <div class="blob" style="width:120mm;height:120mm;right:-30mm;top:-40mm;background:rgba(255,255,255,0.07)"></div>
+    <div class="blob" style="width:60mm;height:60mm;left:-22mm;bottom:-30mm;background:rgba(245,180,0,0.18)"></div>
+    <div class="brand"><img class="logo" src="../../src/img/logo.png" alt="" /><div><b>यात्रागञ्ज</b><span>Yatragunj</span></div></div>
+    <div class="h-ne">नेपालगञ्जमा<br/>जहाँ पनि <span class="u">अटो</span><br/>बुक गर्नुहोस्</div>
+    <div class="h-en">Book an auto anywhere in Nepalgunj</div>
+  </div>
+  <div class="phone" style="right:12mm;top:24mm;width:68mm;"><img src="../../src/img/phone-p-offers.png" alt="" /></div>
+
+  <div class="steps">
+    <div class="title">३ ट्यापमा अटो</div>
+    <div class="sub">Book an auto in 3 taps</div>
+    <div class="step"><div class="ic"><i class="ico" data-i="pin"></i><span class="n">१</span></div><div><div class="ne">पिन राख्नुहोस्</div><div class="en">Drop a pin for pickup and destination</div></div></div>
+    <div class="step"><div class="ic"><i class="ico" data-i="cash"></i><span class="n">२</span></div><div><div class="ne">आफ्नो मूल्य भन्नुहोस्</div><div class="en">Offer your price — or share, pay per seat</div></div></div>
+    <div class="step"><div class="ic"><i class="ico" data-i="tap"></i><span class="n">३</span></div><div><div class="ne">नजिकैको अटो आउँछ</div><div class="en">A nearby rider accepts — track it live</div></div></div>
+  </div>
+
+  <div class="feats">
+    <div class="feat"><i class="ico" data-i="nav"></i><div class="ne">लाइभ ट्र्याकिङ र ट्रिप कोड</div><div class="en">Live tracking and trip code</div></div>
+    <div class="feat"><i class="ico" data-i="shield"></i><div class="ne">SOS र ट्रिप सेयर</div><div class="en">SOS and share your trip</div></div>
+    <div class="feat"><i class="ico" data-i="people"></i><div class="ne">सेयर्ड यात्रा, प्रति सीट</div><div class="en">Shared ride, pay per seat</div></div>
+    <div class="feat"><i class="ico" data-i="cash"></i><div class="ne">नगद, eSewa वा Khalti</div><div class="en">Cash, eSewa or Khalti</div></div>
+  </div>
+
+  <div class="scan">
+    <div class="qr"><img src="qr/passenger.svg" alt="QR code" /></div>
+    <div class="cta">
+      <div class="ne">स्क्यान गरेर<br/>एप पाउनुहोस्</div>
+      <div class="en">Scan to get the app</div>
+      <div class="row"><i class="ico" data-i="phone"></i>यात्रागञ्ज · Yatragunj</div>
+    </div>
+  </div>
+</div>
+<script src="print.js"></script>
+</body>
+</html>

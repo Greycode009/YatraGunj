@@ -1,0 +1,35 @@
+node_modules/
+dist/
+build/
+coverage/
+.turbo/
+.expo/
+.next/
+*.log
+.env
+.env.local
+.env.*.local
+.env.*
+!.env.example
+.DS_Store
+*.tsbuildinfo
+
+# Expo (native folders are generated)
+apps/*/android/
+apps/*/ios/
+expo-env.d.ts
+
+# Video projects: keep the sources, not the generated output
+videos/*/renders/
+videos/*/snapshots/
+videos/*/.hyperframes/
+videos/*/node_modules/
+# HyperFrames agent skills (downloaded tooling; reinstall with `npx skills add heygen-com/hyperframes`)
+.agents/
+.claude/skills/
+skills-lock.json
+
+# Not needed to build the mobile apps
+videos/
+marketing/
+apps/web/

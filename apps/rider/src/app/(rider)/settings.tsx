@@ -3,9 +3,9 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { Linking, Text, View } from 'react-native';
 import type { Language } from '@autoride/types';
-import { Avatar, Banner, BigButton, Body, Card, CardHeader, Chip, colors, describePlace, errorMessage, Icon, LinkRow, Screen, SegmentedControl, TextField } from '@autoride/mobile-ui';
+import { Avatar, Banner, BigButton, Body, Card, CardHeader, Chip, colors, describePlace, errorMessage, Icon, LinkRow, Screen, SegmentedControl, TextField, WEBSITE_URL } from '@autoride/mobile-ui';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { currentLanguage, setLanguage } from '@/lib/i18n';
@@ -61,6 +61,9 @@ export default function SettingsScreen() {
       <Body muted>{t('common.helpSection')}</Body>
       <Card>
         <LinkRow icon="headset" title={t('support.title')} subtitle={t('support.myReports')} onPress={() => router.push('/support')} />
+        <LinkRow icon="shield-lock-outline" title={t('common.privacy')} onPress={() => void Linking.openURL(`${WEBSITE_URL}/privacy.html`)} />
+        <LinkRow icon="file-document-outline" title={t('common.terms')} onPress={() => void Linking.openURL(`${WEBSITE_URL}/terms.html`)} />
+        <LinkRow icon="account-remove-outline" title={t('common.deleteAccount')} subtitle={t('common.deleteAccountHint')} tone={colors.danger} onPress={() => void Linking.openURL(`${WEBSITE_URL}/delete-account.html`)} />
       </Card>
 
       <BigButton

@@ -1,0 +1,332 @@
+<template>
+<style>
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: 'Noto Sans Devanagari'; color: #101418; }
+#root .clip { position: absolute; inset: 0; }
+#f13-bg { background: #F2F4F6; }
+#root .f13-abs { position: absolute; }
+#root svg { display: block; }
+
+/* ---- left column ---- */
+#f13-eyebrow { left: 120px; top: 150px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; background: #101418; color: #fff; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: 0.08em; white-space: nowrap; }
+#f13-headline { left: 120px; top: 210px; width: 680px; font-weight: 900; font-size: 64px; line-height: 1.12; letter-spacing: -0.01em; color: #101418; white-space: nowrap; }
+#root .f13-bullet { left: 120px; width: 640px; height: 44px; display: flex; align-items: center; gap: 18px; font-weight: 700; font-size: 30px; color: #101418; white-space: nowrap; opacity: 0; }
+#root .f13-bullet-icon { width: 44px; height: 44px; border-radius: 50%; background: #E6F4EC; display: flex; align-items: center; justify-content: center; flex: 0 0 44px; }
+
+/* ---- browser window ---- */
+#f13-browser { left: 860px; top: 150px; width: 1000px; height: 640px; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 6px 20px rgba(11,31,20,0.10), 0 24px 60px rgba(11,31,20,0.14); }
+#f13-titlebar { left: 0; top: 0; width: 1000px; height: 44px; background: #101418; }
+#root .f13-dot { top: 17px; width: 10px; height: 10px; border-radius: 50%; }
+#f13-url { left: 340px; top: 9px; width: 320px; height: 26px; border-radius: 999px; background: #2A2F35; color: #C9CED3; font-size: 13px; font-weight: 400; display: flex; align-items: center; justify-content: center; letter-spacing: 0.01em; }
+#f13-sidebar { left: 0; top: 44px; width: 180px; height: 596px; background: #0A5A2D; }
+#f13-sb-logo { left: 16px; top: 18px; width: 28px; height: 28px; border-radius: 7px; }
+#f13-sb-title { left: 52px; top: 18px; height: 28px; line-height: 28px; color: #fff; font-weight: 900; font-size: 15px; white-space: nowrap; }
+#root .f13-nav { left: 12px; width: 156px; height: 32px; line-height: 32px; padding-left: 12px; box-sizing: border-box; color: rgba(255,255,255,0.8); font-size: 14px; font-weight: 700; white-space: nowrap; }
+#root .f13-nav-pill { left: 12px; width: 156px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.2); }
+#f13-content { left: 180px; top: 44px; width: 820px; height: 596px; background: #F2F4F6; overflow: hidden; }
+#root .f13-page { position: absolute; inset: 0; }
+#root .f13-page-title { left: 28px; top: 22px; font-weight: 900; font-size: 20px; color: #101418; white-space: nowrap; }
+#root .f13-page-sub { left: 28px; top: 48px; font-weight: 400; font-size: 13px; color: #59616B; white-space: nowrap; }
+#root .f13-card { background: #fff; border-radius: 18px; box-shadow: 0 6px 20px rgba(11,31,20,0.10); }
+#root .f13-badge { height: 20px; line-height: 20px; padding: 0 8px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; }
+#root .f13-badge-pending { background: #F5B400; color: #101418; }
+#root .f13-badge-approved { background: #0F7B3F; color: #fff; }
+#root .f13-row { left: 0; width: 300px; height: 56px; }
+#root .f13-row-name { left: 16px; top: 10px; font-size: 14px; font-weight: 700; color: #101418; white-space: nowrap; }
+#root .f13-row-sub { left: 16px; top: 31px; font-size: 11px; font-weight: 400; color: #8B939C; white-space: nowrap; }
+#root .f13-row-badge { right: 14px; top: 18px; }
+#root .f13-tile { width: 120px; height: 130px; }
+#root .f13-thumb { left: 0; top: 0; width: 120px; height: 80px; border-radius: 10px; background: #E3E7EB; display: flex; align-items: center; justify-content: center; }
+#root .f13-tile-label { left: 0; top: 84px; width: 120px; font-size: 12px; font-weight: 700; color: #59616B; white-space: nowrap; }
+#root .f13-tile-btn { left: 0; top: 104px; width: 120px; height: 26px; border-radius: 8px; font-size: 12px; font-weight: 700; line-height: 26px; text-align: center; white-space: nowrap; }
+#root .f13-tile-btn-off { border: 1.5px solid #0F7B3F; color: #0F7B3F; background: #fff; box-sizing: border-box; line-height: 23px; }
+#root .f13-tile-btn-on { background: #0F7B3F; color: #fff; opacity: 0; }
+#root .f13-tile-ok { left: -2px; top: -2px; width: 124px; height: 84px; border-radius: 12px; border: 2px solid #0F7B3F; box-sizing: border-box; opacity: 0; }
+#root .f13-tick { right: -8px; top: -8px; width: 24px; height: 24px; border-radius: 50%; background: #0F7B3F; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(11,31,20,0.25); }
+#f13-approve-btn { left: 20px; top: 226px; width: 400px; height: 48px; border-radius: 16px; background: #0F7B3F; color: #fff; font-size: 16px; font-weight: 700; line-height: 48px; text-align: center; white-space: nowrap; }
+#root .f13-field { width: 202px; height: 54px; }
+#root .f13-field-label { left: 0; top: 0; font-size: 12px; font-weight: 700; color: #8B939C; letter-spacing: 0.02em; white-space: nowrap; }
+#root .f13-field-box { left: 0; top: 18px; width: 202px; height: 36px; border-radius: 10px; border: 1.5px solid #E3E7EB; background: #fff; box-sizing: border-box; overflow: hidden; }
+#root .f13-field-val { left: 12px; top: 0; height: 33px; line-height: 33px; font-size: 15px; font-weight: 700; color: #101418; white-space: nowrap; }
+#root .f13-field-focus { left: 0; top: 18px; width: 202px; height: 36px; border-radius: 10px; border: 2px solid #0F7B3F; box-shadow: 0 0 0 4px rgba(15,123,63,0.18); box-sizing: border-box; opacity: 0; }
+#f13-glow { left: 0; top: 18px; width: 202px; height: 36px; border-radius: 10px; border: 2px solid #F5B400; box-shadow: 0 0 0 5px rgba(245,180,0,0.35), 0 0 18px rgba(245,180,0,0.55); box-sizing: border-box; opacity: 0; }
+#f13-save-btn { left: 238px; top: 278px; width: 202px; height: 36px; border-radius: 12px; background: #0F7B3F; color: #fff; font-size: 14px; font-weight: 700; line-height: 36px; text-align: center; white-space: nowrap; }
+#f13-ex-label { left: 20px; top: 18px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #0F7B3F; white-space: nowrap; }
+#f13-ex-input { left: 20px; top: 40px; font-size: 16px; font-weight: 700; color: #101418; white-space: nowrap; }
+#root .f13-ex-price { left: 20px; top: 74px; height: 50px; line-height: 50px; font-size: 42px; font-weight: 900; color: #0F7B3F; white-space: nowrap; }
+#root .f13-ex-math { left: 20px; top: 136px; font-size: 12px; font-weight: 400; color: #59616B; white-space: nowrap; }
+#f13-rule2 { left: 28px; top: 424px; width: 460px; height: 64px; opacity: 0; }
+#f13-rule2-chip { right: 20px; top: 18px; height: 28px; line-height: 28px; padding: 0 12px; border-radius: 999px; background: #E6F4EC; color: #0F7B3F; font-size: 13px; font-weight: 700; white-space: nowrap; }
+#f13-cursor { left: 0; top: 0; width: 22px; height: 22px; transform-origin: 0 0; opacity: 0; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3)); }
+</style>
+
+<div data-layout-allow-overlap id="root" data-composition-id="13-admin-riders-fares" data-width="1920" data-height="1080" data-duration="6.5">
+  <div data-layout-allow-overlap id="f13-bg" class="clip" data-start="0" data-duration="6.5" data-track-index="0"></div>
+
+  <div data-layout-allow-overlap id="f13-stage" class="clip" data-start="0" data-duration="6.5" data-track-index="1">
+
+    <!-- LEFT COLUMN -->
+    <div data-layout-allow-overlap id="f13-eyebrow" class="f13-abs">
+      <svg data-layout-allow-overlap viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="#fff" stroke-width="2"/><line x1="3" y1="9.5" x2="21" y2="9.5" stroke="#fff" stroke-width="2"/><circle cx="6.5" cy="6.8" r="1.1" fill="#fff"/><circle cx="9.8" cy="6.8" r="1.1" fill="#fff"/></svg>
+      <span data-layout-allow-overlap>ADMIN PANEL</span>
+    </div>
+    <div data-layout-allow-overlap id="f13-headline" class="f13-abs">Riders and fares</div>
+
+    <div data-layout-allow-overlap id="f13-b1" class="f13-abs f13-bullet" style="top:400px">
+      <div data-layout-allow-overlap class="f13-bullet-icon"><svg data-layout-allow-overlap viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0F7B3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 14l2 2 4-4"/></svg></div>
+      <span data-layout-allow-overlap>Document review: approve, reject, suspend</span>
+    </div>
+    <div data-layout-allow-overlap id="f13-b2" class="f13-abs f13-bullet" style="top:492px">
+      <div data-layout-allow-overlap class="f13-bullet-icon"><svg data-layout-allow-overlap viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0F7B3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="15" height="10" rx="2"/><path d="M7 5h14v10"/><circle cx="10.5" cy="13" r="2.4"/></svg></div>
+      <span data-layout-allow-overlap>Fare rules in rupees with a live example</span>
+    </div>
+    <div data-layout-allow-overlap id="f13-b3" class="f13-abs f13-bullet" style="top:584px">
+      <div data-layout-allow-overlap class="f13-bullet-icon"><svg data-layout-allow-overlap viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0F7B3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
+      <span data-layout-allow-overlap>Commission percentage per ride type</span>
+    </div>
+
+    <!-- BROWSER WINDOW -->
+    <div data-layout-allow-overlap id="f13-browser" class="f13-abs">
+      <div data-layout-allow-overlap id="f13-titlebar" class="f13-abs">
+        <div data-layout-allow-overlap class="f13-abs f13-dot" style="left:16px;background:#FF5F57"></div>
+        <div data-layout-allow-overlap class="f13-abs f13-dot" style="left:32px;background:#FEBC2E"></div>
+        <div data-layout-allow-overlap class="f13-abs f13-dot" style="left:48px;background:#28C840"></div>
+        <div data-layout-allow-overlap id="f13-url" class="f13-abs">admin.yatragunj.app</div>
+      </div>
+
+      <div data-layout-allow-overlap id="f13-sidebar" class="f13-abs">
+        <img id="f13-sb-logo" class="f13-abs" src="assets/logo.png" alt="">
+        <div data-layout-allow-overlap id="f13-sb-title" class="f13-abs">Yatragunj Admin</div>
+        <div data-layout-allow-overlap id="f13-pill-riders" class="f13-abs f13-nav-pill" style="top:216px"></div>
+        <div data-layout-allow-overlap id="f13-pill-fares" class="f13-abs f13-nav-pill" style="top:250px;opacity:0"></div>
+        <div data-layout-allow-overlap class="f13-abs f13-nav" style="top:80px">Dashboard</div>
+        <div data-layout-allow-overlap class="f13-abs f13-nav" style="top:114px">SOS</div>
+        <div data-layout-allow-overlap class="f13-abs f13-nav" style="top:148px">Rides</div>
+        <div data-layout-allow-overlap class="f13-abs f13-nav" style="top:182px">People</div>
+        <div data-layout-allow-overlap class="f13-abs f13-nav" style="top:216px;color:#fff">Riders</div>
+        <div data-layout-allow-overlap class="f13-abs f13-nav" style="top:250px;color:#fff">Fares</div>
+        <div data-layout-allow-overlap class="f13-abs f13-nav" style="top:284px">Insights</div>
+        <div data-layout-allow-overlap class="f13-abs f13-nav" style="top:318px">Live map</div>
+        <div data-layout-allow-overlap class="f13-abs f13-nav" style="top:352px">Support</div>
+      </div>
+
+      <div data-layout-allow-overlap id="f13-content" class="f13-abs">
+
+        <!-- PAGE 1: RIDERS -->
+        <div data-layout-allow-overlap id="f13-page-riders" class="f13-page">
+          <div data-layout-allow-overlap class="f13-abs f13-page-title">Riders</div>
+          <div data-layout-allow-overlap class="f13-abs f13-page-sub">Review queue</div>
+
+          <div data-layout-allow-overlap id="f13-list" class="f13-abs f13-card" style="left:28px;top:70px;width:300px;height:240px;overflow:hidden">
+            <div data-layout-allow-overlap class="f13-abs f13-row" style="top:8px;background:#E6F4EC">
+              <div data-layout-allow-overlap class="f13-abs f13-row-name">Ram Bahadur Tharu</div>
+              <div data-layout-allow-overlap class="f13-abs f13-row-sub">E-rickshaw private</div>
+              <div data-layout-allow-overlap id="f13-rowbadge-pending" class="f13-abs f13-badge f13-badge-pending f13-row-badge">PENDING REVIEW</div>
+              <div data-layout-allow-overlap id="f13-rowbadge-approved" class="f13-abs f13-badge f13-badge-approved f13-row-badge" style="opacity:0">APPROVED</div>
+            </div>
+            <div data-layout-allow-overlap class="f13-abs f13-row" style="top:64px">
+              <div data-layout-allow-overlap class="f13-abs f13-row-name">Sita Chaudhary</div>
+              <div data-layout-allow-overlap class="f13-abs f13-row-sub">E-rickshaw shared</div>
+              <div data-layout-allow-overlap class="f13-abs f13-badge f13-badge-approved f13-row-badge">APPROVED</div>
+            </div>
+            <div data-layout-allow-overlap class="f13-abs f13-row" style="top:120px">
+              <div data-layout-allow-overlap class="f13-abs f13-row-name">Bikash Yadav</div>
+              <div data-layout-allow-overlap class="f13-abs f13-row-sub">E-rickshaw private</div>
+              <div data-layout-allow-overlap class="f13-abs f13-badge f13-badge-pending f13-row-badge">PENDING REVIEW</div>
+            </div>
+            <div data-layout-allow-overlap class="f13-abs f13-row" style="top:176px">
+              <div data-layout-allow-overlap class="f13-abs f13-row-name">Krishna Pun</div>
+              <div data-layout-allow-overlap class="f13-abs f13-row-sub">E-rickshaw shared</div>
+              <div data-layout-allow-overlap class="f13-abs f13-badge f13-badge-approved f13-row-badge">APPROVED</div>
+            </div>
+          </div>
+
+          <div data-layout-allow-overlap id="f13-detail" class="f13-abs f13-card" style="left:352px;top:70px;width:440px;height:294px">
+            <div data-layout-allow-overlap class="f13-abs" style="left:20px;top:18px;font-size:17px;font-weight:900;color:#101418;white-space:nowrap">Ram Bahadur Tharu</div>
+            <div data-layout-allow-overlap class="f13-abs" style="left:20px;top:42px;font-size:12px;font-weight:400;color:#8B939C;white-space:nowrap">Rider · E-rickshaw private · Nepalgunj</div>
+            <div data-layout-allow-overlap id="f13-badge-pending" class="f13-abs f13-badge f13-badge-pending" style="right:20px;top:22px">PENDING REVIEW</div>
+            <div data-layout-allow-overlap id="f13-badge-approved" class="f13-abs f13-badge f13-badge-approved" style="right:20px;top:22px;opacity:0">APPROVED</div>
+
+            <div data-layout-allow-overlap class="f13-abs f13-tile" style="left:20px;top:76px">
+              <div data-layout-allow-overlap class="f13-abs f13-thumb"><svg data-layout-allow-overlap viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#8B939C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></div>
+              <div data-layout-allow-overlap class="f13-abs f13-tile-label">Licence</div>
+              <div data-layout-allow-overlap class="f13-abs f13-tile-btn f13-tile-btn-off">Approve</div>
+              <div data-layout-allow-overlap id="f13-t1-on" class="f13-abs f13-tile-btn f13-tile-btn-on">Approved</div>
+              <div data-layout-allow-overlap id="f13-t1-ok" class="f13-abs f13-tile-ok"><div data-layout-allow-overlap class="f13-abs f13-tick"><svg data-layout-allow-overlap viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></div></div>
+            </div>
+            <div data-layout-allow-overlap class="f13-abs f13-tile" style="left:160px;top:76px">
+              <div data-layout-allow-overlap class="f13-abs f13-thumb"><svg data-layout-allow-overlap viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#8B939C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></div>
+              <div data-layout-allow-overlap class="f13-abs f13-tile-label">Bluebook</div>
+              <div data-layout-allow-overlap class="f13-abs f13-tile-btn f13-tile-btn-off">Approve</div>
+              <div data-layout-allow-overlap id="f13-t2-on" class="f13-abs f13-tile-btn f13-tile-btn-on">Approved</div>
+              <div data-layout-allow-overlap id="f13-t2-ok" class="f13-abs f13-tile-ok"><div data-layout-allow-overlap class="f13-abs f13-tick"><svg data-layout-allow-overlap viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></div></div>
+            </div>
+            <div data-layout-allow-overlap class="f13-abs f13-tile" style="left:300px;top:76px">
+              <div data-layout-allow-overlap class="f13-abs f13-thumb"><svg data-layout-allow-overlap viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#8B939C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></div>
+              <div data-layout-allow-overlap class="f13-abs f13-tile-label">Auto photo</div>
+              <div data-layout-allow-overlap class="f13-abs f13-tile-btn f13-tile-btn-off">Approve</div>
+              <div data-layout-allow-overlap id="f13-t3-on" class="f13-abs f13-tile-btn f13-tile-btn-on">Approved</div>
+              <div data-layout-allow-overlap id="f13-t3-ok" class="f13-abs f13-tile-ok"><div data-layout-allow-overlap class="f13-abs f13-tick"><svg data-layout-allow-overlap viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></div></div>
+            </div>
+
+            <div data-layout-allow-overlap id="f13-approve-btn" class="f13-abs">Approve rider</div>
+          </div>
+        </div>
+
+        <!-- PAGE 2: FARES -->
+        <div data-layout-allow-overlap id="f13-page-fares" class="f13-page" style="opacity:0">
+          <div data-layout-allow-overlap class="f13-abs f13-page-title">Fares</div>
+          <div data-layout-allow-overlap class="f13-abs f13-page-sub">Rules per ride type</div>
+
+          <div data-layout-allow-overlap id="f13-form" class="f13-abs f13-card" style="left:28px;top:70px;width:460px;height:334px">
+            <div data-layout-allow-overlap class="f13-abs" style="left:20px;top:18px;font-size:16px;font-weight:900;color:#101418;white-space:nowrap">E-rickshaw private</div>
+
+            <div data-layout-allow-overlap class="f13-abs f13-field" style="left:20px;top:56px">
+              <div data-layout-allow-overlap class="f13-abs f13-field-label">Base</div>
+              <div data-layout-allow-overlap class="f13-abs f13-field-box"><div data-layout-allow-overlap class="f13-abs f13-field-val">Rs 30</div></div>
+            </div>
+            <div data-layout-allow-overlap id="f13-perkm" class="f13-abs f13-field" style="left:238px;top:56px">
+              <div data-layout-allow-overlap class="f13-abs f13-field-label">Per km</div>
+              <div data-layout-allow-overlap class="f13-abs f13-field-box">
+                <div data-layout-allow-overlap id="f13-perkm-15" class="f13-abs f13-field-val">Rs 15</div>
+                <div data-layout-allow-overlap id="f13-perkm-16" class="f13-abs f13-field-val" style="opacity:0">Rs 16</div>
+              </div>
+              <div data-layout-allow-overlap id="f13-perkm-focus" class="f13-abs f13-field-focus"></div>
+            </div>
+            <div data-layout-allow-overlap class="f13-abs f13-field" style="left:20px;top:124px">
+              <div data-layout-allow-overlap class="f13-abs f13-field-label">Per minute</div>
+              <div data-layout-allow-overlap class="f13-abs f13-field-box"><div data-layout-allow-overlap class="f13-abs f13-field-val">Rs 1</div></div>
+            </div>
+            <div data-layout-allow-overlap class="f13-abs f13-field" style="left:238px;top:124px">
+              <div data-layout-allow-overlap class="f13-abs f13-field-label">Minimum</div>
+              <div data-layout-allow-overlap class="f13-abs f13-field-box"><div data-layout-allow-overlap class="f13-abs f13-field-val">Rs 40</div></div>
+            </div>
+            <div data-layout-allow-overlap class="f13-abs f13-field" style="left:20px;top:192px">
+              <div data-layout-allow-overlap class="f13-abs f13-field-label">Offer range</div>
+              <div data-layout-allow-overlap class="f13-abs f13-field-box"><div data-layout-allow-overlap class="f13-abs f13-field-val">70 % – 150 %</div></div>
+            </div>
+            <div data-layout-allow-overlap id="f13-commission" class="f13-abs f13-field" style="left:238px;top:192px">
+              <div data-layout-allow-overlap class="f13-abs f13-field-label">Commission</div>
+              <div data-layout-allow-overlap class="f13-abs f13-field-box"><div data-layout-allow-overlap class="f13-abs f13-field-val">10 %</div></div>
+              <div data-layout-allow-overlap id="f13-glow" class="f13-abs"></div>
+            </div>
+            <div data-layout-allow-overlap class="f13-abs f13-field" style="left:20px;top:260px">
+              <div data-layout-allow-overlap class="f13-abs f13-field-label">Status</div>
+              <div data-layout-allow-overlap class="f13-abs f13-field-box"><div data-layout-allow-overlap class="f13-abs f13-field-val" style="color:#0F7B3F">Active</div></div>
+            </div>
+            <div data-layout-allow-overlap id="f13-save-btn" class="f13-abs">Save rule</div>
+          </div>
+
+          <div data-layout-allow-overlap id="f13-example" class="f13-abs f13-card" style="left:512px;top:70px;width:280px;height:170px">
+            <div data-layout-allow-overlap id="f13-ex-label" class="f13-abs">LIVE EXAMPLE</div>
+            <div data-layout-allow-overlap id="f13-ex-input" class="f13-abs">2 km · 8 min</div>
+            <div data-layout-allow-overlap id="f13-ex-68" class="f13-abs f13-ex-price">Rs 68</div>
+            <div data-layout-allow-overlap id="f13-ex-70" class="f13-abs f13-ex-price" style="opacity:0">Rs 70</div>
+            <div data-layout-allow-overlap id="f13-exm-68" class="f13-abs f13-ex-math">30 + 2 × 15 + 8 × 1</div>
+            <div data-layout-allow-overlap id="f13-exm-70" class="f13-abs f13-ex-math" style="opacity:0">30 + 2 × 16 + 8 × 1</div>
+          </div>
+
+          <div data-layout-allow-overlap id="f13-rule2" class="f13-abs f13-card">
+            <div data-layout-allow-overlap class="f13-abs" style="left:20px;top:12px;font-size:15px;font-weight:900;color:#101418;white-space:nowrap">E-rickshaw shared</div>
+            <div data-layout-allow-overlap class="f13-abs" style="left:20px;top:36px;font-size:12px;font-weight:400;color:#8B939C;white-space:nowrap">Per-seat rule</div>
+            <div data-layout-allow-overlap id="f13-rule2-chip" class="f13-abs">Rs 25 per seat</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CURSOR -->
+    <div data-layout-allow-overlap id="f13-cursor" class="f13-abs">
+      <svg data-layout-allow-overlap viewBox="0 0 24 24" width="22" height="22"><path d="M3 2v17l4.6-4.1 3 7.1 2.6-1.1-3-7 6.3-0.4z" fill="#101418" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function () {
+  var tl = gsap.timeline({ paused: true });
+
+  // Cursor waypoints (canvas px; the tip sits to the lower-right of whatever it clicks)
+  var C = {
+    start: { x: 1540, y: 560 },
+    t1:    { x: 1494, y: 468 },
+    t2:    { x: 1634, y: 468 },
+    t3:    { x: 1774, y: 468 },
+    big:   { x: 1660, y: 524 },
+    perkm: { x: 1392, y: 366 },
+    rest:  { x: 1600, y: 470 }
+  };
+  function moveCursor(from, to, at, dur) {
+    tl.fromTo('#f13-cursor', { x: from.x, y: from.y }, { x: to.x, y: to.y, duration: dur, ease: 'power2.inOut' }, at);
+  }
+  function clickCursor(at) {
+    tl.fromTo('#f13-cursor', { scale: 1 }, { scale: 0.86, duration: 0.07, ease: 'power1.in' }, at);
+    tl.fromTo('#f13-cursor', { scale: 0.86 }, { scale: 1, duration: 0.11, ease: 'power1.out' }, at + 0.07);
+  }
+  function tileApprove(n, at) {
+    tl.fromTo('#f13-t' + n + '-ok', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(2)' }, at);
+    tl.fromTo('#f13-t' + n + '-on', { opacity: 0 }, { opacity: 1, duration: 0.18, ease: 'power1.out' }, at);
+  }
+
+  // ---- Scene 1 (0.0-0.8): ground, eyebrow + headline fade up, browser establishes on the Riders queue ----
+  tl.fromTo('#f13-eyebrow', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0);
+  tl.fromTo('#f13-headline', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.08);
+  tl.fromTo('#f13-browser', { opacity: 0, x: 56 }, { opacity: 1, x: 0, duration: 0.55, ease: 'power3.out' }, 0);
+
+  // ---- Scene 2 (0.8-2.2): bullet 1; cursor approves each document tile, then the rider; badge swaps ----
+  tl.fromTo('#f13-b1', { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out' }, 0.8);
+  tl.fromTo('#f13-cursor', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power1.out' }, 0.8);
+  moveCursor(C.start, C.t1, 0.8, 0.24);
+  clickCursor(1.04);   tileApprove(1, 1.08);
+  moveCursor(C.t1, C.t2, 1.16, 0.16);
+  clickCursor(1.34);   tileApprove(2, 1.38);
+  moveCursor(C.t2, C.t3, 1.46, 0.16);
+  clickCursor(1.64);   tileApprove(3, 1.68);
+  moveCursor(C.t3, C.big, 1.76, 0.2);
+  clickCursor(1.96);
+  tl.fromTo('#f13-approve-btn', { scale: 1 }, { scale: 0.96, duration: 0.08, ease: 'power1.in' }, 1.96);
+  tl.fromTo('#f13-approve-btn', { scale: 0.96 }, { scale: 1, duration: 0.16, ease: 'back.out(3)' }, 2.04);
+  tl.fromTo(['#f13-badge-pending', '#f13-rowbadge-pending'], { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: 0.18, ease: 'power2.in' }, 2.02);
+  tl.fromTo(['#f13-badge-approved', '#f13-rowbadge-approved'], { opacity: 0, y: 8, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'back.out(2)' }, 2.1);
+
+  // ---- Scene 3 (2.2-3.6): bullet 2; page cuts to Fares; cursor edits Per km 15 -> 16; example 68 -> 70 ----
+  tl.fromTo('#f13-b2', { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out' }, 2.2);
+  tl.fromTo('#f13-page-riders', { opacity: 1, scale: 1, filter: 'blur(0px)' }, { opacity: 0, scale: 0.98, filter: 'blur(6px)', duration: 0.32, ease: 'power2.in' }, 2.22);
+  tl.fromTo('#f13-page-fares', { opacity: 0, scale: 1.03, filter: 'blur(6px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.38, ease: 'power2.out' }, 2.34);
+  tl.fromTo('#f13-pill-riders', { opacity: 1 }, { opacity: 0, duration: 0.25, ease: 'power1.inOut' }, 2.26);
+  tl.fromTo('#f13-pill-fares', { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power1.inOut' }, 2.34);
+  moveCursor(C.big, C.perkm, 2.4, 0.4);
+  clickCursor(2.84);
+  tl.fromTo('#f13-perkm-focus', { opacity: 0 }, { opacity: 1, duration: 0.16, ease: 'power1.out' }, 2.86);
+  tl.fromTo('#f13-perkm-15', { opacity: 1, y: 0 }, { opacity: 0, y: -12, duration: 0.18, ease: 'power2.in' }, 3.0);
+  tl.fromTo('#f13-perkm-16', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out' }, 3.1);
+  tl.fromTo('#f13-ex-68', { opacity: 1, y: 0 }, { opacity: 0, y: -14, duration: 0.18, ease: 'power2.in' }, 3.18);
+  tl.fromTo('#f13-ex-70', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.26, ease: 'back.out(1.6)' }, 3.3);
+  tl.fromTo('#f13-exm-68', { opacity: 1 }, { opacity: 0, duration: 0.16, ease: 'power1.in' }, 3.18);
+  tl.fromTo('#f13-exm-70', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power1.out' }, 3.32);
+  tl.fromTo('#f13-example', { scale: 1 }, { scale: 1.04, duration: 0.14, ease: 'power2.out' }, 3.26);
+  tl.fromTo('#f13-example', { scale: 1.04 }, { scale: 1, duration: 0.24, ease: 'power2.inOut' }, 3.4);
+
+  // ---- Scene 4 (3.6-5.0): bullet 3; Commission field glows yellow; second rule row appears ----
+  tl.fromTo('#f13-b3', { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out' }, 3.6);
+  moveCursor(C.perkm, C.rest, 3.5, 0.35);
+  tl.fromTo('#f13-perkm-focus', { opacity: 1 }, { opacity: 0, duration: 0.2, ease: 'power1.in' }, 3.6);
+  tl.fromTo('#f13-glow', { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' }, 3.66);
+  tl.fromTo('#f13-rule2', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 4.2);
+
+  // ---- Scene 5 (5.0-6.0): hold ----
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines['13-admin-riders-fares'] = tl;
+})();
+</script>
+</template>

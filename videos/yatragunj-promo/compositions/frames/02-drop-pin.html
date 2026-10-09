@@ -1,0 +1,356 @@
+<template>
+  <style>
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: #101418;
+    }
+    #root .clip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #root .clip-02-drop-pin-bg { background: #F2F4F6; }
+
+    /* ---------- headline block (above the phone) ---------- */
+    .fr02-headline {
+      position: absolute;
+      left: 60px;
+      top: 190px;
+      width: 960px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 58px;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      color: #101418;
+    }
+    .fr02-word {
+      display: inline-block;
+      position: relative;
+      margin: 0 7px;
+      white-space: nowrap;
+    }
+    .fr02-underline {
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      bottom: -4px;
+      height: 6px;
+      border-radius: 3px;
+      background: #F5B400;
+    }
+    .fr02-subline {
+      position: absolute;
+      left: 60px;
+      top: 350px;
+      width: 960px;
+      text-align: center;
+      font-weight: 400;
+      font-size: 28px;
+      line-height: 40px;
+      color: #59616B;
+    }
+
+    /* ---------- phone mockup ---------- */
+    .fr02-phone {
+      position: absolute;
+      left: 280px;
+      top: 500px;
+      width: 520px;
+      height: 1040px;
+      border-radius: 48px;
+      background: #101418;
+      box-shadow: 0 24px 60px rgba(11, 31, 20, 0.18);
+    }
+    .fr02-screen {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      width: 496px;
+      height: 1016px;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #F7F7F4;
+    }
+    .fr02-map {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 496px;
+      height: 1016px;
+      display: block;
+    }
+    .fr02-logo {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: block;
+      box-shadow: 0 4px 12px rgba(11, 31, 20, 0.14);
+    }
+
+    /* pin + ripple at the map centre (screen coords 248, 430) */
+    .fr02-pin {
+      position: absolute;
+      left: 216px;
+      top: 366px;
+      width: 64px;
+      height: 76px;
+      display: block;
+    }
+    .fr02-ripple {
+      position: absolute;
+      left: 208px;
+      top: 390px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 3px solid #0F7B3F;
+      background: rgba(15, 123, 63, 0.18);
+    }
+
+    /* ---------- bottom sheet ---------- */
+    .fr02-sheet {
+      position: absolute;
+      left: 0;
+      top: 676px;
+      width: 496px;
+      height: 340px;
+      background: #FFFFFF;
+      border-radius: 28px 28px 0 0;
+      box-shadow: 0 -8px 24px rgba(11, 31, 20, 0.10);
+      padding: 26px 24px 0;
+    }
+    .fr02-grabber {
+      position: absolute;
+      left: 224px;
+      top: 10px;
+      width: 48px;
+      height: 5px;
+      border-radius: 3px;
+      background: #E3E7EB;
+    }
+    .fr02-sheet-title {
+      position: absolute;
+      left: 24px;
+      top: 30px;
+      width: 448px;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 34px;
+      color: #101418;
+    }
+    .fr02-input {
+      position: absolute;
+      left: 24px;
+      top: 118px;
+      width: 448px;
+      height: 60px;
+      border: 1.5px solid #E3E7EB;
+      border-radius: 14px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 12px;
+    }
+    .fr02-input-icon {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      display: block;
+    }
+    .fr02-input-text {
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 26px;
+      color: #8B939C;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .fr02-button {
+      position: absolute;
+      left: 24px;
+      top: 206px;
+      width: 448px;
+      height: 64px;
+      border-radius: 16px;
+      background: #0F7B3F;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 21px;
+      line-height: 64px;
+      text-align: center;
+    }
+    .fr02-tap {
+      position: absolute;
+      left: 234px;
+      top: 224px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.75);
+      border: 2px solid #0F7B3F;
+      box-shadow: 0 2px 8px rgba(11, 31, 20, 0.18);
+    }
+  </style>
+
+  <div data-hf-id="hf-fpjl" id="root" data-composition-id="02-drop-pin" data-width="1080" data-height="1920" data-duration="4.6">
+    <!-- full-bleed ground -->
+    <div data-hf-id="hf-8i8f" class="clip clip-02-drop-pin-bg" data-start="0" data-duration="4.6" data-track-index="0"></div>
+
+    <!-- content layer -->
+    <div data-hf-id="hf-jbh7" class="clip" data-start="0" data-duration="4.6" data-track-index="1">
+
+      <div data-hf-id="hf-myfc" class="fr02-headline" id="fr02-headline">
+        <span data-hf-id="hf-vsr9" class="fr02-word">पिन<span data-hf-id="hf-doon" class="fr02-underline" id="fr02-underline"></span></span><span data-hf-id="hf-8jrp" class="fr02-word">राख्नुहोस्,</span><span data-hf-id="hf-sb71" class="fr02-word">अटो</span><span data-hf-id="hf-hh2c" class="fr02-word">बोलाउनुहोस्</span>
+      </div>
+      <div data-hf-id="hf-h6y5" class="fr02-subline" id="fr02-subline">Drop a pin, call an auto</div>
+
+      <div data-hf-id="hf-qkxe" class="fr02-phone" id="fr02-phone">
+        <div data-hf-id="hf-49bi" class="fr02-screen" data-layout-allow-overflow="">
+
+          <svg data-hf-id="hf-2f63" class="fr02-map" viewBox="0 0 496 1016" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect data-hf-id="hf-hhps" x="0" y="0" width="496" height="1016" fill="#F7F7F4" />
+            <!-- park blobs -->
+            <path data-hf-id="hf-pnp3" d="M40 150 C 90 110, 170 120, 190 170 C 210 220, 160 270, 100 262 C 50 256, 10 200, 40 150 Z" fill="#E6F4EC" />
+            <path data-hf-id="hf-qn16" d="M330 560 C 380 520, 470 540, 480 600 C 490 660, 430 700, 370 690 C 320 682, 290 600, 330 560 Z" fill="#E6F4EC" />
+            <!-- road grid -->
+            <g data-hf-id="hf-lomq" stroke="#D9DEE3" stroke-width="14" stroke-linecap="round" fill="none">
+              <path data-hf-id="hf-ccmn" d="M0 120 H496" />
+              <path data-hf-id="hf-adjv" d="M0 300 H496" />
+              <path data-hf-id="hf-fgid" d="M0 500 H496" />
+              <path data-hf-id="hf-yaep" d="M0 720 H496" />
+              <path data-hf-id="hf-szr5" d="M0 900 H496" />
+              <path data-hf-id="hf-du2g" d="M90 0 V1016" />
+              <path data-hf-id="hf-5gp8" d="M250 0 V1016" />
+              <path data-hf-id="hf-tke5" d="M400 0 V1016" />
+            </g>
+            <g data-hf-id="hf-92mu" stroke="#D9DEE3" stroke-width="10" stroke-linecap="round" fill="none">
+              <path data-hf-id="hf-3vf8" d="M0 640 L496 220" />
+              <path data-hf-id="hf-azt0" d="M120 1016 L496 760" />
+            </g>
+            <!-- minor lanes -->
+            <g data-hf-id="hf-lw90" stroke="#E3E7EB" stroke-width="6" stroke-linecap="round" fill="none">
+              <path data-hf-id="hf-att1" d="M170 300 V500" />
+              <path data-hf-id="hf-nk4x" d="M330 120 V300" />
+              <path data-hf-id="hf-trca" d="M250 820 H400" />
+            </g>
+          </svg>
+
+          <img data-hf-id="hf-x9vv" class="fr02-logo" src="assets/logo.png" alt="">
+
+          <div data-hf-id="hf-h0v0" class="fr02-ripple" id="fr02-ripple"></div>
+
+          <svg data-hf-id="hf-dehs" class="fr02-pin" id="fr02-pin" viewBox="0 0 64 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse data-hf-id="hf-1vwe" cx="32" cy="70" rx="12" ry="4" fill="rgba(16,20,24,0.18)" />
+            <path data-hf-id="hf-k45r" d="M32 2 C 16 2, 4 14, 4 30 C 4 50, 32 70, 32 70 C 32 70, 60 50, 60 30 C 60 14, 48 2, 32 2 Z" fill="#0F7B3F" />
+            <circle data-hf-id="hf-ygdc" cx="32" cy="29" r="10" fill="#FFFFFF" />
+          </svg>
+
+          <div data-hf-id="hf-v77q" class="fr02-sheet" id="fr02-sheet">
+            <div data-hf-id="hf-k5q8" class="fr02-grabber"></div>
+            <div data-hf-id="hf-dzm5" class="fr02-sheet-title fr02-row">अटोले तपाईंलाई कहाँ लिन आओस्?</div>
+            <div data-hf-id="hf-4kii" class="fr02-input fr02-row">
+              <svg data-hf-id="hf-zn7y" class="fr02-input-icon" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path data-hf-id="hf-zuq1" d="M11 1.5 C 6.6 1.5, 3.2 4.9, 3.2 9.2 C 3.2 15, 11 20.5, 11 20.5 C 11 20.5, 18.8 15, 18.8 9.2 C 18.8 4.9, 15.4 1.5, 11 1.5 Z" fill="#0F7B3F" />
+                <circle data-hf-id="hf-w01x" cx="11" cy="9.2" r="3.2" fill="#FFFFFF" />
+              </svg>
+              <span data-hf-id="hf-dut2" class="fr02-input-text">चिनारी (जस्तै: धम्बोजी चोक नजिक)</span>
+            </div>
+            <div data-hf-id="hf-e2oz" class="fr02-button fr02-row" id="fr02-button">पिकअप पक्का गर्नुहोस्</div>
+            <div data-hf-id="hf-5wz6" class="fr02-tap" id="fr02-tap"></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+
+      // Scene 1 (0.0–0.7s): phone rises 40 px + fades in; map + logo already on screen
+      tl.fromTo('#fr02-phone',
+        { y: 40, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' },
+        0);
+
+      // Scene 2 (0.7–1.4s): headline per-word staggered reveal, accent underline draws under the first word
+      tl.fromTo('#fr02-headline .fr02-word',
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: 'power2.out', stagger: 0.1 },
+        0.7);
+      tl.fromTo('#fr02-underline',
+        { scaleX: 0, transformOrigin: '0% 50%' },
+        { scaleX: 1, duration: 0.35, ease: 'power2.out' },
+        1.0);
+
+      // Scene 3 (1.4–2.2s): green pin drops from above the map into the centre, bounce landing; ripple ring expands + fades
+      tl.fromTo('#fr02-pin',
+        { y: -460, opacity: 1 },
+        { y: 0, opacity: 1, duration: 0.75, ease: 'bounce.out' },
+        1.4);
+      // (from-state is invisible so immediateRender / rewinds never show a stray ring before the landing)
+      tl.fromTo('#fr02-ripple',
+        { scale: 0.2, opacity: 0, transformOrigin: '50% 50%' },
+        { scale: 0.6, opacity: 0.7, duration: 0.12, ease: 'power1.out' },
+        1.68);
+      tl.to('#fr02-ripple',
+        { scale: 1.6, opacity: 0, duration: 0.5, ease: 'power2.out' },
+        1.8);
+
+      // Scene 4 (2.2–3.0s): bottom sheet slides up; title / input / button stagger in
+      tl.fromTo('#fr02-sheet',
+        { y: 360 },
+        { y: 0, duration: 0.55, ease: 'power3.out' },
+        2.2);
+      tl.fromTo('#fr02-sheet .fr02-row',
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out', stagger: 0.12 },
+        2.42);
+
+      // Scene 5 (3.0–4.0s): English subline fades in; tap dot presses the button (1 → 0.8 → 1), button darkens; pin bobs once. Hold.
+      tl.fromTo('#fr02-subline',
+        { y: 10, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: 'power2.out' },
+        3.0);
+      tl.fromTo('#fr02-tap',
+        { scale: 1, opacity: 0, transformOrigin: '50% 50%' },
+        { opacity: 1, duration: 0.12, ease: 'power1.out' },
+        3.15);
+      tl.to('#fr02-tap', { scale: 0.8, duration: 0.12, ease: 'power2.in' }, 3.27);
+      tl.to('#fr02-tap', { scale: 1, duration: 0.18, ease: 'power2.out' }, 3.39);
+      // the finger lifts: fade the dot so the button label reads clean during the hold
+      tl.to('#fr02-tap', { opacity: 0, duration: 0.2, ease: 'power2.out' }, 3.6);
+      tl.to('#fr02-button', { backgroundColor: '#0A5A2D', duration: 0.15, ease: 'power1.out' }, 3.27);
+      tl.to('#fr02-pin', { y: -4, duration: 0.12, ease: 'power2.out' }, 3.4);
+      tl.to('#fr02-pin', { y: 0, duration: 0.16, ease: 'power2.in' }, 3.52);
+
+      // pad to the fixed 4s duration so the hold is explicit
+      tl.to({}, { duration: 0.01 }, 3.99);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['02-drop-pin'] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

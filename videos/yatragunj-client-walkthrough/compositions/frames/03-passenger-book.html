@@ -1,0 +1,293 @@
+<template>
+  <style>
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: #101418;
+    }
+    #root * { box-sizing: border-box; }
+    #root .clip { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+
+    #f03-bg { background: #F2F4F6; }
+
+    /* ---------- left text column ---------- */
+    #f03-chip {
+      position: absolute; left: 120px; top: 150px;
+      height: 40px; padding: 0 16px 0 6px; border-radius: 999px;
+      background: #0F7B3F; color: #FFFFFF;
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 18px; letter-spacing: 0.08em; line-height: 1;
+      white-space: nowrap;
+    }
+    #f03-chip img { width: 28px; height: 28px; border-radius: 7px; display: block; }
+
+    #f03-headline {
+      position: absolute; left: 120px; top: 210px; width: 680px;
+      font-weight: 900; font-size: 64px; line-height: 1.1; letter-spacing: -0.02em;
+      color: #101418;
+    }
+
+    .f03-bullet {
+      position: absolute; left: 120px; width: 680px;
+      display: flex; align-items: center; gap: 18px;
+    }
+    #f03-b1 { top: 400px; }
+    #f03-b2 { top: 492px; }
+    #f03-b3 { top: 584px; }
+    .f03-tile {
+      flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%;
+      background: #E6F4EC; display: flex; align-items: center; justify-content: center;
+    }
+    .f03-tile svg { width: 22px; height: 22px; display: block; }
+    .f03-btext { font-weight: 700; font-size: 30px; line-height: 1.15; color: #101418; width: 618px; }
+
+    /* ---------- phone ---------- */
+    #f03-phone {
+      position: absolute; left: 1185px; top: 90px; width: 430px; height: 800px;
+      background: #101418; border-radius: 48px; padding: 12px;
+      box-shadow: 0 24px 60px rgba(11, 31, 20, 0.22);
+    }
+    #f03-screen {
+      position: relative; width: 406px; height: 776px; border-radius: 36px;
+      overflow: hidden; background: #F7F7F4;
+    }
+    #f03-map { position: absolute; left: 0; top: 0; width: 406px; height: 776px; display: block; }
+    #f03-applogo {
+      position: absolute; left: 18px; top: 18px; width: 40px; height: 40px;
+      border-radius: 11px; display: block; box-shadow: 0 4px 12px rgba(11, 31, 20, 0.16);
+    }
+
+    #f03-pin {
+      position: absolute; left: 182px; top: 240px; width: 42px; height: 56px;
+      transform-origin: 50% 100%;
+    }
+    #f03-pin svg { width: 42px; height: 56px; display: block; }
+    .f03-ripple {
+      position: absolute; left: 173px; top: 266px; width: 60px; height: 60px;
+      border-radius: 50%; border: 3px solid #0F7B3F; opacity: 0;
+    }
+
+    /* home sheet */
+    #f03-sheet1 {
+      position: absolute; left: 0; top: 606px; width: 406px; height: 170px;
+      background: #FFFFFF; border-radius: 18px 18px 0 0;
+      box-shadow: 0 -6px 20px rgba(11, 31, 20, 0.10); padding: 22px 20px 0;
+    }
+    #f03-sheet1-q { font-weight: 700; font-size: 19px; line-height: 1.35; color: #101418; }
+    .f03-btn {
+      position: absolute; left: 20px; width: 366px; height: 52px; border-radius: 16px;
+      background: #0F7B3F; color: #FFFFFF; font-weight: 700; font-size: 18px;
+      display: flex; align-items: center; justify-content: center; white-space: nowrap;
+    }
+    #f03-sheet1-btn { top: 96px; }
+
+    /* price sheet */
+    #f03-sheet2 {
+      position: absolute; left: 0; top: 416px; width: 406px; height: 360px;
+      background: #FFFFFF; border-radius: 18px 18px 0 0;
+      box-shadow: 0 -6px 20px rgba(11, 31, 20, 0.10);
+    }
+    #f03-s2-title {
+      position: absolute; left: 20px; top: 20px; width: 366px;
+      font-weight: 700; font-size: 20px; line-height: 28px; color: #101418;
+    }
+    #f03-stepper {
+      position: absolute; left: 71px; top: 64px; width: 264px; height: 48px;
+    }
+    .f03-step {
+      position: absolute; top: 0; width: 48px; height: 48px; border-radius: 50%;
+      background: #E6F4EC; color: #0F7B3F; font-weight: 900; font-size: 28px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #f03-minus { left: 0; }
+    #f03-plus { left: 216px; }
+    #f03-price { position: absolute; left: 72px; top: 0; width: 120px; height: 48px; }
+    .f03-pval {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 34px; line-height: 1; color: #0F7B3F; white-space: nowrap;
+    }
+    .f03-opt {
+      position: absolute; top: 132px; width: 175px; height: 72px; border-radius: 12px;
+      border: 1.5px solid #E3E7EB; background: #FFFFFF; padding: 12px 14px;
+    }
+    #f03-opt-private { left: 20px; border-color: #0F7B3F; background: #E6F4EC; }
+    #f03-opt-shared { left: 211px; }
+    .f03-opt-l { font-weight: 700; font-size: 15px; line-height: 20px; color: #59616B; }
+    .f03-opt-v { font-weight: 900; font-size: 18px; line-height: 24px; color: #101418; white-space: nowrap; }
+    #f03-opt-private .f03-opt-l { color: #0F7B3F; }
+    .f03-chip {
+      position: absolute; top: 224px; height: 30px; padding: 0 12px; border-radius: 999px;
+      background: #E6F4EC; color: #0F7B3F; font-weight: 700; font-size: 13px; line-height: 30px;
+      white-space: nowrap;
+    }
+    #f03-c1 { left: 20px; }
+    #f03-c2 { left: 96px; }
+    #f03-c3 { left: 168px; }
+    #f03-find { top: 274px; }
+
+    .f03-tap {
+      position: absolute; width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.75); border: 2px solid #0F7B3F;
+      box-shadow: 0 2px 8px rgba(11, 31, 20, 0.25); opacity: 0;
+    }
+    #f03-tap1 { left: 189px; top: 714px; }
+    #f03-tap2 { left: 297px; top: 490px; }
+  </style>
+
+  <div id="root" data-composition-id="03-passenger-book" data-width="1920" data-height="1080" data-duration="6.5">
+    <div id="f03-bg" class="clip" data-start="0" data-duration="6.5" data-track-index="0"></div>
+
+    <div id="f03-content" class="clip" data-start="0" data-duration="6.5" data-track-index="1">
+      <!-- eyebrow chip -->
+      <div id="f03-chip"><img src="assets/logo.png" alt=""><span>PASSENGER APP</span></div>
+
+      <!-- headline -->
+      <div id="f03-headline">Book an auto in 3 taps</div>
+
+      <!-- bullets -->
+      <div id="f03-b1" class="f03-bullet">
+        <div class="f03-tile"><svg viewBox="0 0 24 24" fill="none" stroke="#0F7B3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
+        <div class="f03-btext">Drop a pin for pickup and destination</div>
+      </div>
+      <div id="f03-b2" class="f03-bullet">
+        <div class="f03-tile"><svg viewBox="0 0 24 24" fill="none" stroke="#0F7B3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5h.01M18 14.5h.01"/></svg></div>
+        <div class="f03-btext">Offer your price — or choose Shared, per seat</div>
+      </div>
+      <div id="f03-b3" class="f03-bullet">
+        <div class="f03-tile"><svg viewBox="0 0 24 24" fill="none" stroke="#0F7B3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div>
+        <div class="f03-btext">Distance, time and suggested fare before you book</div>
+      </div>
+
+      <!-- phone mockup -->
+      <div id="f03-phone">
+        <div id="f03-screen">
+          <svg id="f03-map" viewBox="0 0 406 776" xmlns="http://www.w3.org/2000/svg">
+            <rect width="406" height="776" fill="#F7F7F4"/>
+            <ellipse cx="70" cy="150" rx="78" ry="54" fill="#E6F4EC"/>
+            <ellipse cx="340" cy="420" rx="70" ry="46" fill="#E6F4EC"/>
+            <ellipse cx="120" cy="560" rx="60" ry="40" fill="#E6F4EC"/>
+            <g stroke="#D9DEE3" stroke-linecap="round" fill="none">
+              <path d="M-10 90 H420" stroke-width="10"/>
+              <path d="M-10 250 H420" stroke-width="14"/>
+              <path d="M-10 390 H420" stroke-width="10"/>
+              <path d="M-10 520 H420" stroke-width="12"/>
+              <path d="M-10 660 H420" stroke-width="10"/>
+              <path d="M90 -10 V790" stroke-width="10"/>
+              <path d="M203 -10 V790" stroke-width="16"/>
+              <path d="M310 -10 V790" stroke-width="10"/>
+              <path d="M-10 720 L420 160" stroke-width="8"/>
+              <path d="M150 -10 L420 300" stroke-width="8"/>
+            </g>
+          </svg>
+          <img id="f03-applogo" src="assets/logo.png" alt="">
+
+          <div id="f03-r1" class="f03-ripple"></div>
+          <div id="f03-r2" class="f03-ripple"></div>
+          <div id="f03-pin">
+            <svg viewBox="0 0 42 56" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="21" cy="53" rx="9" ry="3" fill="rgba(11,31,20,0.22)"/>
+              <path d="M21 52C21 52 4 33 4 20A17 17 0 0 1 38 20C38 33 21 52 21 52Z" fill="#0F7B3F"/>
+              <circle cx="21" cy="20" r="7" fill="#FFFFFF"/>
+            </svg>
+          </div>
+
+          <!-- home bottom sheet -->
+          <div id="f03-sheet1">
+            <div id="f03-sheet1-q">अटोले तपाईंलाई कहाँ लिन आओस्?</div>
+            <div id="f03-sheet1-btn" data-layout-allow-overlap class="f03-btn">पिकअप पक्का गर्नुहोस्</div>
+          </div>
+
+          <!-- price sheet -->
+          <div id="f03-sheet2">
+            <div id="f03-s2-title">Offer your price</div>
+            <div id="f03-stepper">
+              <div id="f03-minus" class="f03-step">−</div>
+              <div id="f03-price">
+                <div id="f03-p60" class="f03-pval">Rs 60</div>
+                <div id="f03-p70" class="f03-pval">Rs 70</div>
+              </div>
+              <div id="f03-plus" class="f03-step">+</div>
+            </div>
+            <div id="f03-opt-private" class="f03-opt"><div class="f03-opt-l">Private</div><div class="f03-opt-v">Rs 70</div></div>
+            <div id="f03-opt-shared" class="f03-opt"><div class="f03-opt-l">Shared</div><div class="f03-opt-v">Rs 25 per seat</div></div>
+            <div id="f03-c1" class="f03-chip">1.9 km</div>
+            <div id="f03-c2" class="f03-chip">9 min</div>
+            <div id="f03-c3" class="f03-chip">Suggested Rs 60</div>
+            <div id="f03-find" data-layout-allow-overlap class="f03-btn">Find auto for Rs 70</div>
+          </div>
+
+          <div id="f03-tap1" class="f03-tap"></div>
+          <div id="f03-tap2" class="f03-tap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      /* Scene 1 (0.0–0.8s): chip + headline fade up, phone rises in */
+      tl.fromTo('#f03-chip', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' }, 0);
+      tl.fromTo('#f03-headline', { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: 'power2.out' }, 0.1);
+      tl.fromTo('#f03-phone', { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 0);
+
+      /* price sheet parks below the screen; chips / find button / Rs 70 / pin hold their pre-reveal state */
+      tl.fromTo('#f03-sheet2', { y: 400, opacity: 0 }, { y: 400, opacity: 0, duration: 0.01 }, 0);
+      tl.fromTo('#f03-p70', { y: 10, opacity: 0 }, { y: 10, opacity: 0, duration: 0.01 }, 0);
+      tl.fromTo('.f03-chip', { scale: 0.6, opacity: 0 }, { scale: 0.6, opacity: 0, duration: 0.01 }, 0);
+      tl.fromTo('#f03-find', { y: 44, opacity: 0 }, { y: 44, opacity: 0, duration: 0.01 }, 0);
+      tl.fromTo('#f03-pin', { y: -160, opacity: 0 }, { y: -160, opacity: 0, duration: 0.01 }, 0);
+
+      /* Scene 2 (0.8–1.8s): bullet 1, pin drops with a bounce, tap presses the confirm button */
+      tl.fromTo('#f03-b1', { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power2.out' }, 0.85);
+      tl.fromTo('#f03-pin', { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'none' }, 0.95);
+      tl.fromTo('#f03-pin', { y: -160 }, { y: 0, duration: 0.7, ease: 'bounce.out' }, 0.95);
+      tl.fromTo('#f03-tap1', { opacity: 0, scale: 1 }, { opacity: 1, scale: 1, duration: 0.12, ease: 'power1.out' }, 1.3);
+      tl.fromTo('#f03-tap1', { scale: 1 }, { scale: 0.8, duration: 0.1, ease: 'power2.in' }, 1.45);
+      tl.fromTo('#f03-tap1', { scale: 0.8 }, { scale: 1, duration: 0.18, ease: 'back.out(2)' }, 1.55);
+      tl.fromTo('#f03-sheet1-btn', { scale: 1 }, { scale: 0.95, duration: 0.1, ease: 'power2.in' }, 1.45);
+      tl.fromTo('#f03-sheet1-btn', { scale: 0.95 }, { scale: 1, duration: 0.22, ease: 'back.out(2.5)' }, 1.55);
+      tl.fromTo('#f03-tap1', { opacity: 1 }, { opacity: 0, duration: 0.15, ease: 'none' }, 1.75);
+
+      /* Scene 3 (1.8–3.4s): bullet 2, the sheet grows into the price step, tap on "+" swaps Rs 60 to Rs 70 */
+      tl.fromTo('#f03-b2', { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power2.out' }, 1.85);
+      tl.fromTo('#f03-sheet2', { y: 400, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, 1.8);
+      tl.fromTo(['#f03-s2-title', '#f03-stepper', '#f03-opt-private', '#f03-opt-shared'],
+        { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power2.out', stagger: 0.1 }, 2.0);
+      tl.fromTo('#f03-tap2', { opacity: 0, scale: 1 }, { opacity: 1, scale: 1, duration: 0.12, ease: 'power1.out' }, 2.5);
+      tl.fromTo('#f03-tap2', { scale: 1 }, { scale: 0.8, duration: 0.1, ease: 'power2.in' }, 2.65);
+      tl.fromTo('#f03-tap2', { scale: 0.8 }, { scale: 1, duration: 0.18, ease: 'back.out(2)' }, 2.75);
+      tl.fromTo('#f03-plus', { scale: 1 }, { scale: 0.88, duration: 0.1, ease: 'power2.in' }, 2.65);
+      tl.fromTo('#f03-plus', { scale: 0.88 }, { scale: 1, duration: 0.22, ease: 'back.out(2.5)' }, 2.75);
+      tl.fromTo('#f03-p60', { y: 0, opacity: 1 }, { y: -10, opacity: 0, duration: 0.25, ease: 'power2.in' }, 2.72);
+      tl.fromTo('#f03-p70', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out' }, 2.8);
+      tl.fromTo('#f03-tap2', { opacity: 1 }, { opacity: 0, duration: 0.15, ease: 'none' }, 2.95);
+
+      /* Scene 4 (3.4–4.8s): bullet 3, chips pop in, find button slides up */
+      tl.fromTo('#f03-b3', { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power2.out' }, 3.45);
+      tl.fromTo('#f03-c1', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(2)' }, 3.5);
+      tl.fromTo('#f03-c2', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(2)' }, 3.65);
+      tl.fromTo('#f03-c3', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(2)' }, 3.8);
+      tl.fromTo('#f03-find', { y: 44, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 4.2);
+
+      /* Scene 5 (4.8–6.0s): hold with a subtle green ripple around the pin */
+      tl.fromTo('#f03-r1', { scale: 0.3, opacity: 0.7 }, { scale: 2.4, opacity: 0, duration: 1.0, ease: 'power1.out' }, 4.85);
+      tl.fromTo('#f03-r2', { scale: 0.3, opacity: 0.6 }, { scale: 2.2, opacity: 0, duration: 0.8, ease: 'power1.out' }, 5.2);
+
+      window.__timelines['03-passenger-book'] = tl;
+    })();
+  </script>
+</template>

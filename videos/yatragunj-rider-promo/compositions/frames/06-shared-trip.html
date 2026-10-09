@@ -1,0 +1,406 @@
+<template>
+  <style>
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: 'Noto Sans Devanagari';
+      color: #101418;
+    }
+    .clip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #f06-bg { background: #F2F4F6; }
+
+    /* ---------- headline block (above the phone) ---------- */
+    #f06-headline {
+      position: absolute;
+      left: 0;
+      top: 196px;
+      width: 1080px;
+      text-align: center;
+      font-size: 58px;
+      font-weight: 900;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      color: #101418;
+      white-space: nowrap;
+    }
+    .f06-word {
+      display: inline-block;
+      position: relative;
+      margin: 0 9px;
+      will-change: transform, opacity;
+    }
+    #f06-underline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 6px;
+      border-radius: 3px;
+      background: #F5B400;
+      transform-origin: left center;
+    }
+    #f06-subline {
+      position: absolute;
+      left: 0;
+      top: 346px;
+      width: 1080px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: #59616B;
+      will-change: transform, opacity;
+    }
+
+    /* ---------- phone mockup ---------- */
+    #f06-phone {
+      position: absolute;
+      left: 280px;
+      top: 500px;
+      width: 520px;
+      height: 1040px;
+      border-radius: 48px;
+      background: #101418;
+      padding: 12px;
+      box-sizing: border-box;
+      box-shadow: 0 24px 60px rgba(11, 31, 20, 0.18);
+      will-change: transform, opacity;
+    }
+    #f06-screen {
+      position: relative;
+      width: 496px;
+      height: 1016px;
+      border-radius: 36px;
+      background: #F2F4F6;
+      overflow: hidden;
+    }
+    #f06-header {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 496px;
+      height: 132px;
+      background: #0F7B3F;
+      border-radius: 0 0 28px 28px;
+    }
+    #f06-avatar {
+      position: absolute;
+      left: 24px;
+      top: 64px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: #0A5A2D;
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #f06-online {
+      position: absolute;
+      right: 24px;
+      top: 66px;
+      height: 40px;
+      padding: 0 16px 0 12px;
+      border-radius: 100px;
+      background: #101418;
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #f06-online i {
+      display: block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #F5B400;
+    }
+
+    /* ---------- shared-trip card ---------- */
+    #f06-card {
+      position: absolute;
+      left: 20px;
+      top: 152px;
+      width: 456px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(11, 31, 20, 0.10);
+      overflow: hidden;
+    }
+    #f06-cardhead {
+      height: 92px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      will-change: transform, opacity;
+    }
+    #f06-title {
+      font-size: 30px;
+      font-weight: 900;
+      color: #101418;
+      line-height: 1.3;
+    }
+    #f06-chip {
+      position: relative;
+      width: 134px;
+      height: 42px;
+      border-radius: 100px;
+      background: #E6F4EC;
+      overflow: hidden;
+      will-change: transform;
+    }
+    .f06-chiplabel {
+      position: absolute;
+      inset: 0;
+      border-radius: 100px;
+      background: #E6F4EC;
+      color: #0A5A2D;
+      font-size: 19px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    #f06-chip-a { z-index: 1; opacity: 1; }
+    #f06-chip-b { z-index: 2; opacity: 0; }
+    #f06-chip-c { z-index: 3; opacity: 0; }
+    #f06-divider {
+      height: 1px;
+      margin: 0 24px;
+      background: #E3E7EB;
+    }
+    .f06-row {
+      height: 118px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-bottom: 1px solid #E3E7EB;
+      box-sizing: border-box;
+      will-change: transform, opacity;
+    }
+    #f06-row3 { border-bottom: none; }
+    .f06-rowavatar {
+      flex: 0 0 58px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #E6F4EC;
+      color: #0A5A2D;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .f06-rowtext { flex: 1; min-width: 0; }
+    .f06-name {
+      font-size: 26px;
+      font-weight: 700;
+      color: #101418;
+      line-height: 1.3;
+    }
+    .f06-meta {
+      font-size: 21px;
+      font-weight: 400;
+      color: #59616B;
+      line-height: 1.35;
+    }
+    .f06-seatpill {
+      flex: 0 0 auto;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 100px;
+      background: #F2F4F6;
+      color: #59616B;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 34px;
+    }
+    #f06-collect {
+      margin: 16px 20px 20px;
+      height: 86px;
+      padding: 0 18px;
+      border-radius: 14px;
+      background: #E6F4EC;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-sizing: border-box;
+      will-change: transform, opacity;
+    }
+    #f06-cash { flex: 0 0 36px; width: 36px; height: 36px; }
+    #f06-collecttext {
+      flex: 1;
+      font-size: 23px;
+      font-weight: 700;
+      color: #0A5A2D;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    #f06-checkpill {
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #0F7B3F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform, opacity;
+    }
+    #f06-checkpill svg { width: 20px; height: 20px; display: block; }
+  </style>
+
+  <div id="root" data-composition-id="06-shared-trip" data-width="1080" data-height="1920" data-duration="4.6">
+    <div class="clip" id="f06-bg" data-start="0" data-duration="4.6" data-track-index="0"></div>
+
+    <div class="clip" id="f06-stage" data-start="0" data-duration="4.6" data-track-index="1">
+      <div id="f06-headline" aria-label="एकै यात्रामा धेरै यात्रु"><span class="f06-word" id="f06-w1">एकै</span><span class="f06-word" id="f06-w2">यात्रामा</span><span class="f06-word" id="f06-w3">धेरै<span id="f06-underline"></span></span><span class="f06-word" id="f06-w4">यात्रु</span></div>
+      <div id="f06-subline">More passengers, one trip</div>
+
+      <div id="f06-phone">
+        <div id="f06-screen">
+          <div id="f06-header">
+            <div id="f06-avatar">RB</div>
+            <div id="f06-online"><i></i>Online</div>
+          </div>
+
+          <div id="f06-card">
+            <div id="f06-cardhead">
+              <div id="f06-title">Shared trip</div>
+              <div id="f06-chip">
+                <span class="f06-chiplabel" id="f06-chip-a" data-layout-allow-overlap>1/4 seats</span>
+                <span class="f06-chiplabel" id="f06-chip-b" data-layout-allow-overlap>3/4 seats</span>
+                <span class="f06-chiplabel" id="f06-chip-c" data-layout-allow-overlap>4/4 seats</span>
+              </div>
+            </div>
+            <div id="f06-divider"></div>
+
+            <div class="f06-row" id="f06-row1">
+              <div class="f06-rowavatar">SS</div>
+              <div class="f06-rowtext">
+                <div class="f06-name">Sita Sharma</div>
+                <div class="f06-meta">1 seat · Rs 25</div>
+              </div>
+              <div class="f06-seatpill">1</div>
+            </div>
+            <div class="f06-row" id="f06-row2">
+              <div class="f06-rowavatar">BT</div>
+              <div class="f06-rowtext">
+                <div class="f06-name">Bikash Thapa</div>
+                <div class="f06-meta">2 seats · Rs 50</div>
+              </div>
+              <div class="f06-seatpill">2</div>
+            </div>
+            <div class="f06-row" id="f06-row3">
+              <div class="f06-rowavatar">AK</div>
+              <div class="f06-rowtext">
+                <div class="f06-name">Anita K.C.</div>
+                <div class="f06-meta">1 seat · Rs 25</div>
+              </div>
+              <div class="f06-seatpill">1</div>
+            </div>
+
+            <div id="f06-collect">
+              <svg id="f06-cash" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="9" width="30" height="18" rx="4" stroke="#0A5A2D" stroke-width="2.4"/>
+                <circle cx="18" cy="18" r="4.5" stroke="#0A5A2D" stroke-width="2.4"/>
+                <path d="M8 14h2M26 22h2" stroke="#0A5A2D" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+              <div id="f06-collecttext">Collect Rs 25 from Sita</div>
+              <div id="f06-checkpill">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path id="f06-checkpath" d="M4.5 10.5 L8.5 14.5 L15.5 6.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      window.__timelines["06-shared-trip"] = tl;
+
+      /* Scene 1 (0.0–0.6s): phone in place with header + card head + "1/4 seats" chip */
+      tl.fromTo("#f06-phone",
+        { y: 36, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0);
+      tl.fromTo("#f06-cardhead",
+        { y: 10, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.18);
+
+      /* Scene 2 (0.6–1.3s): headline per-word staggers, accent underline under "धेरै" */
+      var words = ["#f06-w1", "#f06-w2", "#f06-w3", "#f06-w4"];
+      for (var i = 0; i < words.length; i++) {
+        tl.fromTo(words[i],
+          { y: 34, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.46, ease: "power3.out" }, 0.6 + i * 0.11);
+      }
+      tl.fromTo("#f06-underline",
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.34, ease: "power2.out" }, 1.0);
+
+      /* Scene 3 (1.3–2.6s): three passenger rows slide in from the right, ~0.4s apart;
+         the seats chip hard-swaps 1/4 → 3/4 → 4/4 as the rows land (stacked labels, fromTo crossfades) */
+      var rows = ["#f06-row1", "#f06-row2", "#f06-row3"];
+      for (var r = 0; r < rows.length; r++) {
+        tl.fromTo(rows[r],
+          { x: 300, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 1.3 + r * 0.4);
+      }
+      tl.fromTo("#f06-chip-b", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, 1.98);
+      tl.to("#f06-chip", { keyframes: [{ scale: 1.12, duration: 0.1, ease: "power2.out" }, { scale: 1, duration: 0.2, ease: "power2.inOut" }] }, 1.98);
+      tl.fromTo("#f06-chip-c", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, 2.38);
+      tl.to("#f06-chip", { keyframes: [{ scale: 1.12, duration: 0.1, ease: "power2.out" }, { scale: 1, duration: 0.2, ease: "power2.inOut" }] }, 2.38);
+
+      /* Scene 4 (2.6–3.3s): highlighted collect line slides up at the card bottom; check pill pops + draws */
+      tl.fromTo("#f06-collect",
+        { y: 52, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 2.6);
+      tl.fromTo("#f06-checkpill",
+        { scale: 0, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(2.2)" }, 2.85);
+      tl.fromTo("#f06-checkpath",
+        { strokeDashoffset: 1 },
+        { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 2.98);
+
+      /* Scene 5 (3.3–4.0s): subline fades in, then hold */
+      tl.fromTo("#f06-subline",
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 3.3);
+
+      /* pin the timeline to the frame's 4s duration (no tween past 4.0) */
+      tl.set({}, {}, 4.0);
+    })();
+  </script>
+</template>

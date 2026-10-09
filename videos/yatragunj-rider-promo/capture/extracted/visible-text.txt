@@ -1,0 +1,45 @@
+YATRAGUNJ RIDER (यात्रागञ्ज राइडर) — the driver app of the Yatragunj auto-booking service, Nepalgunj, Nepal.
+Brand: green #0F7B3F / dark green #0A5A2D / light green #E6F4EC, accent yellow #F5B400, ink #101418, muted #59616B,
+background #F2F4F6, white cards radius 18px, green buttons radius 16px. Rider variant: yellow (#F5B400) brand ground.
+
+SCENES (Nepali headline / English subline — use exactly):
+
+1. LOGO INTRO (0–3 s) — solid yellow background, the rider logo scales in, then:
+   यात्रागञ्ज राइडर
+   Earn with your auto in Nepalgunj
+
+2. GO ONLINE (3–7 s) — rider home: green header with avatar "RB", greeting "नमस्ते, Ram", chips "LU 1 PA 1001" (yellow) and "Approved ✓";
+   below it a big white card with a large round power button "GO ONLINE" (green); a tap turns it into a dark "Online" chip
+   and the card text becomes "Waiting for requests…" with a soft pulsing ring.
+   Headline: अनलाइन हुनुहोस्, सवारी पाउनुहोस्
+   Subline:  Go online, get rides
+
+3. NEW REQUEST (7–11 s) — a request card slides up: "New ride request", pickup "Dhamboji Chowk · 400 m away",
+   drop "Bheri Hospital · 1.9 km", passenger "Sita Sharma ★ 4.9", price "Rs 70" (big), a circular 15-second countdown ring,
+   two buttons: green "Accept Rs 70" and white "Counter offer". A tap lands on Accept.
+   Headline: नजिकैको अनुरोध, तपाईंको छनोट
+   Subline:  Requests near you, your call
+
+4. COUNTER OFFER (11–15 s) — the counter-offer sheet: label "Your price", round "−" / "+" with "Rs 70" → tap "+" → "Rs 80",
+   grey hint "Passenger offered Rs 70", green button "Send offer Rs 80"; after the tap a small green chip "Offer sent" appears.
+   Headline: आफ्नो मूल्य भन्नुहोस्
+   Subline:  Name your price
+
+5. TRIP CODE (15–19 s) — active ride: top card "Sita Sharma · Dhamboji Chowk", steps row "Arrived → Code → Start → End";
+   a 4-box code input fills 4 · 8 · 2 · 1 one digit at a time from a keypad, then the green button "Start trip" is tapped
+   and the steps row advances to "On trip".
+   Headline: कोड हाल्नुहोस्, यात्रा सुरु
+   Subline:  Enter the code, start the trip
+
+6. SHARED TRIP (19–23 s) — shared-trip screen: three passenger rows "Sita Sharma · 1 seat · Rs 25", "Bikash Thapa · 2 seats · Rs 50",
+   "Anita K.C. · 1 seat · Rs 25", a chip "3/4 seats" and a highlighted line "Collect Rs 25 from Sita" with a small cash icon.
+   Headline: एकै यात्रामा धेरै यात्रु
+   Subline:  More passengers, one trip
+
+7. EARNINGS + WALLET (23–27 s) — earnings screen: three tiles "Today Rs 1,250", "7 days Rs 7,840", "Rides 46";
+   a 7-bar chart growing up; below, a wallet card "Balance +Rs 560" with chips "eSewa" "Khalti" and a line "Pay dues online".
+   Headline: हरेक रुपैयाँ स्पष्ट
+   Subline:  Every rupee, clear
+
+8. END CARD (27–30.5 s) — yellow background, rider logo, "यात्रागञ्ज राइडर", then "आजै दर्ता गर्नुहोस् · Register today",
+   subline "आफ्नो अटोबाट कमाउनुहोस्" / "Earn with your own auto".

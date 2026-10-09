@@ -18,3 +18,13 @@ coverage/
 apps/*/android/
 apps/*/ios/
 expo-env.d.ts
+
+# Video projects: keep the sources, not the generated output
+videos/*/renders/
+videos/*/snapshots/
+videos/*/.hyperframes/
+videos/*/node_modules/
+# HyperFrames agent skills (downloaded tooling; reinstall with `npx skills add heygen-com/hyperframes`)
+.agents/
+.claude/skills/
+skills-lock.json

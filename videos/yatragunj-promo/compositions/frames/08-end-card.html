@@ -1,0 +1,199 @@
+<template data-composition-id="08-end-card">
+  <style>
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: #FFFFFF;
+    }
+
+    /* full-bleed brand-green ground — its own clip layer, never on #root */
+    [id="08-end-card-ground"] {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #0F7B3F;
+      container-type: size;
+    }
+
+    /* content group — everything that fades in the final 0.3 s */
+    [id="08-end-card-content"] {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    /* faint darker-green radial bloom behind the tile (centre y 700) */
+    [id="08-end-card-bloom"] {
+      position: absolute;
+      left: 140px;
+      top: 300px;
+      width: 800px;
+      height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, rgba(10, 90, 45, 0.85) 0%, rgba(10, 90, 45, 0.45) 38%, rgba(15, 123, 63, 0) 70%);
+    }
+
+    /* logo tile — 260 px, 58 px corners, centre (540, 700) */
+    [id="08-end-card-logo"] {
+      position: absolute;
+      left: 410px;
+      top: 570px;
+      width: 260px;
+      height: 260px;
+      border-radius: 58px;
+      overflow: hidden;
+    }
+    [id="08-end-card-logo"] img {
+      display: block;
+      width: 260px;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    /* app name — 900, white, ~9 % of width, centre ~y 940 */
+    [id="08-end-card-name"] {
+      position: absolute;
+      left: 0;
+      top: 866px;
+      width: 1080px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 97px;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    /* pill button — white fill, green text, 100 px radius, ~70 % width, centre ~y 1130 */
+    [id="08-end-card-pill"] {
+      position: absolute;
+      left: 162px;
+      top: 1070px;
+      width: 756px;
+      height: 120px;
+      border-radius: 100px;
+      background: #FFFFFF;
+      color: #0F7B3F;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 120px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* tap dot — 28 px translucent white, 2 px brand-green ring, resting on the pill */
+    [id="08-end-card-dot"] {
+      position: absolute;
+      left: 652px;
+      top: 1114px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      border: 2px solid #0F7B3F;
+      box-sizing: border-box;
+    }
+
+    /* promise lines — centre ~y 1290 / 1350 */
+    [id="08-end-card-promise-ne"] {
+      position: absolute;
+      left: 0;
+      top: 1250px;
+      width: 1080px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 54px;
+      line-height: 80px;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+    [id="08-end-card-promise-en"] {
+      position: absolute;
+      left: 0;
+      top: 1324px;
+      width: 1080px;
+      text-align: center;
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 52px;
+      color: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
+    }
+  </style>
+
+  <div data-hf-id="hf-ks88" id="root" data-composition-id="08-end-card" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-lpm1" id="08-end-card-ground" class="clip" data-start="0" data-duration="3.5" data-track-index="0"></div>
+
+    <div data-hf-id="hf-ohs0" id="08-end-card-content" class="clip" data-start="0" data-duration="3.5" data-track-index="1">
+      <div data-hf-id="hf-7q7e" id="08-end-card-bloom"></div>
+
+      <div data-hf-id="hf-aa2w" id="08-end-card-logo">
+        <img data-hf-id="hf-x77r" src="assets/logo.png" alt="" width="260" height="260">
+      </div>
+
+      <div data-hf-id="hf-2r7s" id="08-end-card-name">यात्रागञ्ज</div>
+
+      <div data-hf-id="hf-511l" id="08-end-card-pill">डाउनलोड गर्नुहोस् · Download now</div>
+      <div data-hf-id="hf-ukyu" id="08-end-card-dot"></div>
+
+      <div data-hf-id="hf-g9sl" id="08-end-card-promise-ne">नेपालगञ्जको आफ्नै अटो एप</div>
+      <div data-hf-id="hf-5skw" id="08-end-card-promise-en">Nepalgunj's own auto app</div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      var bloom = '[id="08-end-card-bloom"]';
+      var logo = '[id="08-end-card-logo"]';
+      var name = '[id="08-end-card-name"]';
+      var pill = '[id="08-end-card-pill"]';
+      var dot = '[id="08-end-card-dot"]';
+      var promiseNe = '[id="08-end-card-promise-ne"]';
+      var promiseEn = '[id="08-end-card-promise-en"]';
+      var content = '[id="08-end-card-content"]';
+
+      // Scene 1 (0.0–0.5s): logo tile fades in + settles 0.94 → 1; bloom breathes in behind it.
+      tl.fromTo(bloom, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, 0);
+      tl.fromTo(logo, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, 0);
+
+      // Scene 2 (0.5–1.2s): the name fades up under the tile.
+      tl.fromTo(name, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 0.5);
+
+      // Scene 3 (1.2–2.0s): pill slides up + fades in; the tap dot presses it once (1 → 0.96 → 1).
+      tl.fromTo(pill, { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.2);
+      tl.fromTo(dot, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out" }, 1.62);
+      tl.to(pill, { scale: 0.96, duration: 0.1, ease: "power2.in" }, 1.78);
+      tl.to(dot, { scale: 0.96, duration: 0.1, ease: "power2.in" }, 1.78);
+      tl.to(pill, { scale: 1, duration: 0.14, ease: "power2.out" }, 1.88);
+      tl.to(dot, { scale: 1, duration: 0.14, ease: "power2.out" }, 1.88);
+      // the finger lifts: the dot fades away so it never covers the pill text during the hold
+      tl.to(dot, { opacity: 0, duration: 0.2, ease: "power2.out" }, 2.05);
+
+      // Scene 4 (2.0–2.7s): promise lines fade in.
+      tl.fromTo(promiseNe, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 2.0);
+      tl.fromTo(promiseEn, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 2.2);
+
+      // Scene 5 (2.7–3.5s): held read; final frame — gentle 0.3 s fade of the content group (ground stays green).
+      tl.to(content, { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 3.2);
+
+      window.__timelines["08-end-card"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,417 @@
+<template>
+<style>
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+#root {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  color: #101418;
+}
+.clip {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+}
+.f04-bg { background: #F2F4F6; }
+
+/* ---------- headline block ---------- */
+.f04-headline {
+  position: absolute;
+  left: 0;
+  width: 1080px;
+  top: 200px;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.5;
+  color: #101418;
+  white-space: nowrap;
+}
+.f04-word {
+  position: relative;
+  display: inline-block;
+  will-change: transform, opacity;
+}
+.f04-underline {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: -2px;
+  height: 6px;
+  border-radius: 3px;
+  background: #F5B400;
+  transform-origin: 0% 50%;
+}
+.f04-subline {
+  position: absolute;
+  left: 0;
+  width: 1080px;
+  top: 350px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #59616B;
+}
+
+/* ---------- phone mockup ---------- */
+.f04-phone {
+  position: absolute;
+  left: 280px;
+  top: 500px;
+  width: 520px;
+  height: 1040px;
+  border-radius: 48px;
+  background: #101418;
+  box-shadow: 0 30px 60px rgba(11, 31, 20, 0.22);
+}
+.f04-screen {
+  position: absolute;
+  inset: 12px;
+  border-radius: 36px;
+  background: #F2F4F6;
+  overflow: hidden;
+}
+.f04-header {
+  position: absolute;
+  left: 0; top: 0;
+  width: 496px;
+  height: 100px;
+  background: #0F7B3F;
+  border-radius: 0 0 28px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  box-sizing: border-box;
+  color: #FFFFFF;
+}
+.f04-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700;
+  box-sizing: border-box;
+}
+.f04-online {
+  height: 40px;
+  padding: 0 16px 0 12px;
+  border-radius: 100px;
+  background: #0A5A2D;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 18px; font-weight: 700;
+}
+.f04-online-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #E6F4EC;
+}
+
+/* route card (context above the sheet) */
+.f04-route {
+  position: absolute;
+  left: 16px; top: 124px;
+  width: 464px;
+  height: 170px;
+  background: #FFFFFF;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(11, 31, 20, 0.10);
+  padding: 22px 24px;
+  box-sizing: border-box;
+}
+.f04-stop {
+  display: flex; align-items: center; gap: 14px;
+  height: 40px;
+  font-size: 20px; font-weight: 700; color: #101418;
+}
+.f04-stop-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #0F7B3F;
+  flex: none;
+}
+.f04-stop-dot.f04-dark { background: #101418; }
+.f04-stop-line {
+  width: 2px; height: 34px;
+  margin-left: 6px;
+  border-left: 2px dashed #C9D0D6;
+}
+.f04-stop-sub { font-size: 16px; font-weight: 400; color: #8B939C; margin-left: auto; }
+
+/* counter-offer sheet */
+.f04-sheet {
+  position: absolute;
+  left: 16px;
+  bottom: 20px;
+  width: 464px;
+  height: 440px;
+  background: #FFFFFF;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(11, 31, 20, 0.10);
+  padding: 26px 28px;
+  box-sizing: border-box;
+}
+.f04-label {
+  font-size: 22px; font-weight: 700; color: #59616B;
+  line-height: 1.4;
+  text-align: center;
+}
+.f04-row {
+  margin-top: 14px;
+  height: 100px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 18px;
+}
+.f04-round {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #E3E7EB;
+  box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34px; font-weight: 700; color: #101418;
+  line-height: 1;
+  flex: none;
+  will-change: transform;
+}
+.f04-price {
+  position: relative;
+  width: 232px;
+  height: 100px;
+  flex: none;
+}
+.f04-price-val {
+  position: absolute;
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 68px; font-weight: 900; color: #101418;
+  line-height: 1;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+.f04-hint {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 20px; font-weight: 400; color: #8B939C;
+  line-height: 1.4;
+}
+.f04-chip {
+  position: absolute;
+  left: 50%;
+  bottom: 118px;
+  margin-left: -108px;
+  width: 216px;
+  height: 52px;
+  border-radius: 100px;
+  background: #E6F4EC;
+  color: #0F7B3F;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 22px; font-weight: 700;
+  line-height: 1;
+  will-change: transform, opacity;
+}
+.f04-chip svg { width: 22px; height: 22px; flex: none; }
+.f04-btn {
+  position: absolute;
+  left: 28px; right: 28px;
+  bottom: 28px;
+  height: 68px;
+  border-radius: 16px;
+  background: #0F7B3F;
+  box-shadow: 0 8px 18px rgba(15, 123, 63, 0.28);
+  will-change: transform, opacity;
+}
+.f04-btn-label {
+  position: absolute;
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: 700; color: #FFFFFF;
+  line-height: 1;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+/* tap dot */
+.f04-tap {
+  position: absolute;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  border: 2px solid #0F7B3F;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(15, 123, 63, 0.35);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.f04-tap1 { left: 382px; top: 107px; }
+.f04-tap2 { left: 218px; top: 364px; }
+</style>
+
+<div id="root" data-composition-id="04-counter-offer" data-width="1080" data-height="1920" data-duration="4.6">
+
+  <!-- full-bleed ground -->
+  <div class="clip f04-bg" data-start="0" data-duration="4.6" data-track-index="0"></div>
+
+  <!-- content layer -->
+  <div class="clip" data-start="0" data-duration="4.6" data-track-index="1">
+
+    <!-- headline block (Scene 2) -->
+    <div class="f04-headline" id="f04-headline">
+      <span class="f04-word" id="f04-w1">आफ्नो</span>
+      <span class="f04-word" id="f04-w2">मूल्य<span class="f04-underline" id="f04-underline"></span></span>
+      <span class="f04-word" id="f04-w3">भन्नुहोस्</span>
+    </div>
+    <div class="f04-subline" id="f04-subline">Name your price</div>
+
+    <!-- phone mockup (hero) -->
+    <div class="f04-phone" id="f04-phone">
+      <div class="f04-screen">
+
+        <div class="f04-header">
+          <div class="f04-avatar">RB</div>
+          <div class="f04-online"><span class="f04-online-dot"></span>Online</div>
+        </div>
+
+        <div class="f04-route">
+          <div class="f04-stop"><span class="f04-stop-dot"></span>Pickup<span class="f04-stop-sub">2 min</span></div>
+          <div class="f04-stop-line"></div>
+          <div class="f04-stop"><span class="f04-stop-dot f04-dark"></span>Drop<span class="f04-stop-sub">3.4 km</span></div>
+        </div>
+
+        <!-- counter-offer sheet (Scene 1) -->
+        <div class="f04-sheet" id="f04-sheet">
+          <div class="f04-label" id="f04-label">Your price</div>
+
+          <div class="f04-row" id="f04-row">
+            <div class="f04-round" id="f04-minus">&minus;</div>
+            <div class="f04-price">
+              <div class="f04-price-val" id="f04-price70">Rs 70</div>
+              <div class="f04-price-val" id="f04-price80">Rs 80</div>
+            </div>
+            <div class="f04-round" id="f04-plus">+</div>
+          </div>
+
+          <div class="f04-hint" id="f04-hint">Passenger offered Rs 70</div>
+
+          <!-- "Offer sent" chip (Scene 5) -->
+          <div class="f04-chip" id="f04-chip">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 7" stroke="#0F7B3F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Offer sent</span>
+          </div>
+
+          <!-- send button (Scene 3) -->
+          <div class="f04-btn" id="f04-btn">
+            <div class="f04-btn-label" id="f04-btnl70">Send offer Rs 70</div>
+            <div class="f04-btn-label" id="f04-btnl80">Send offer Rs 80</div>
+          </div>
+
+          <!-- tap dots: on "+" and on the Send button -->
+          <div class="f04-tap f04-tap1" id="f04-tap1"></div>
+          <div class="f04-tap f04-tap2" id="f04-tap2"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function () {
+  window.__timelines = window.__timelines || {};
+  var tl = gsap.timeline({ paused: true });
+  window.__timelines["04-counter-offer"] = tl;
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- Scene 1 (0.0–0.6s): phone in place, sheet fades in ---------- */
+  tl.fromTo($("f04-phone"), { y: 18, scale: 0.985, opacity: 1 }, { y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power3.out" }, 0);
+  tl.fromTo($("f04-sheet"), { y: 44, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.05);
+  tl.fromTo($("f04-label"), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.18);
+  tl.fromTo($("f04-row"),   { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4,  ease: "power3.out" }, 0.26);
+  tl.fromTo($("f04-hint"),  { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.36);
+
+  /* price tokens: Rs 70 rests, Rs 80 hidden until the swap */
+  tl.fromTo($("f04-price70"), { opacity: 1, scale: 1 }, { opacity: 1, scale: 1, duration: 0.01 }, 0);
+  tl.fromTo($("f04-price80"), { opacity: 0, scale: 0.6 }, { opacity: 0, scale: 0.6, duration: 0.01 }, 0);
+  /* button + labels + chip + taps + subline: hidden until their beats */
+  tl.fromTo($("f04-btn"),    { opacity: 0, y: 90 },  { opacity: 0, y: 90,  duration: 0.01 }, 0);
+  tl.fromTo($("f04-btnl70"), { opacity: 1, scale: 1 }, { opacity: 1, scale: 1, duration: 0.01 }, 0);
+  tl.fromTo($("f04-btnl80"), { opacity: 0, scale: 0.7 }, { opacity: 0, scale: 0.7, duration: 0.01 }, 0);
+  tl.fromTo($("f04-chip"),   { opacity: 0, scale: 0 }, { opacity: 0, scale: 0, duration: 0.01 }, 0);
+  tl.fromTo($("f04-tap1"),   { opacity: 0, scale: 1 }, { opacity: 0, scale: 1, duration: 0.01 }, 0);
+  tl.fromTo($("f04-tap2"),   { opacity: 0, scale: 1 }, { opacity: 0, scale: 1, duration: 0.01 }, 0);
+  tl.fromTo($("f04-subline"),{ opacity: 0, y: 12 },  { opacity: 0, y: 12,  duration: 0.01 }, 0);
+
+  /* ---------- Scene 2 (0.6–1.3s): headline per-word stagger + accent underline ---------- */
+  var words = [$("f04-w1"), $("f04-w2"), $("f04-w3")];
+  words.forEach(function (w, i) {
+    tl.fromTo(w, { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.6 + i * 0.14);
+  });
+  tl.fromTo($("f04-underline"), { scaleX: 0, opacity: 1 }, { scaleX: 1, opacity: 1, duration: 0.32, ease: "power3.out" }, 1.0);
+
+  /* ---------- Scene 3 (1.3–2.0s): Send button slides up at the sheet bottom ---------- */
+  tl.to($("f04-btn"), { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.3);
+
+  /* ---------- Scene 4 (2.0–2.8s): tap "+" -> press/spring, price token swap 70 -> 80 ---------- */
+  var T1 = 2.0;             // tap dot appears on "+"
+  var P1 = 2.15;            // press begins
+  var PRESS1 = 0.1;
+  var R1 = P1 + PRESS1;     // release (adjacent to press — state continuity)
+
+  tl.to($("f04-tap1"), { opacity: 1, duration: 0.12, ease: "power2.out" }, T1);
+  tl.to($("f04-tap1"), { scale: 0.8, duration: PRESS1, ease: "power1.in" }, P1);
+  tl.to($("f04-tap1"), { scale: 1, duration: 0.2, ease: "back.out(1.6)" }, R1);
+  tl.to($("f04-tap1"), { opacity: 0, duration: 0.2, ease: "power2.in" }, R1 + 0.2);
+
+  // "+" press: linear compression, then spring release (press-release-spring)
+  tl.to($("f04-plus"), { scale: 0.88, backgroundColor: "#E6F4EC", borderColor: "#0F7B3F", duration: PRESS1, ease: "power1.in" }, P1);
+  tl.to($("f04-plus"), { scale: 1, backgroundColor: "#FFFFFF", borderColor: "#E3E7EB", duration: 0.4, ease: "back.out(2.2)" }, R1);
+
+  // price hard-swap with scale-pop (scale-swap-transition): 70 rushes out, 80 pops in
+  tl.to($("f04-price70"), { scale: 0.7, opacity: 0, duration: 0.12, ease: "power2.in" }, R1);
+  tl.to($("f04-price80"), { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(2)" }, R1 + 0.06);
+
+  // button label swaps to Rs 80
+  tl.to($("f04-btnl70"), { scale: 0.8, opacity: 0, duration: 0.12, ease: "power2.in" }, R1 + 0.08);
+  tl.to($("f04-btnl80"), { scale: 1, opacity: 1, duration: 0.36, ease: "back.out(1.7)" }, R1 + 0.16);
+
+  /* ---------- Scene 5 (2.8–4.0s): tap Send at ~2.9s, chip spring-pops, subline fades in. Hold. ---------- */
+  var T2 = 2.78;            // tap dot appears on the button
+  var P2 = 2.9;             // press begins
+  var PRESS2 = 0.1;
+  var R2 = P2 + PRESS2;     // release
+
+  tl.to($("f04-tap2"), { opacity: 1, duration: 0.12, ease: "power2.out" }, T2);
+  tl.to($("f04-tap2"), { scale: 0.8, duration: PRESS2, ease: "power1.in" }, P2);
+  tl.to($("f04-tap2"), { scale: 1, duration: 0.2, ease: "back.out(1.6)" }, R2);
+  tl.to($("f04-tap2"), { opacity: 0, duration: 0.2, ease: "power2.in" }, R2 + 0.2);
+
+  // button press: compress + darken to pressed green, then spring back
+  tl.to($("f04-btn"), { scale: 0.96, backgroundColor: "#0A5A2D", duration: PRESS2, ease: "power1.in" }, P2);
+  tl.to($("f04-btn"), { scale: 1, backgroundColor: "#0F7B3F", duration: 0.4, ease: "back.out(1.4)" }, R2);
+
+  // "Offer sent" chip spring-pops above the button at release
+  tl.to($("f04-chip"), { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, R2);
+
+  // English subline fades in under the headline
+  tl.to($("f04-subline"), { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.1);
+
+  // hold to the end of the 4s window (no exit — the root transition owns it)
+  tl.to({}, { duration: 0.01 }, 3.99);
+})();
+</script>
+</template>

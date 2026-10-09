@@ -1,0 +1,298 @@
+<template>
+<style>
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: 'Noto Sans Devanagari'; color: #101418; }
+#root * { box-sizing: border-box; }
+.clip { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#f04-bg { background: #F2F4F6; }
+
+/* ---------- left column ---------- */
+#f04-eyebrow { position: absolute; left: 120px; top: 150px; height: 40px; border-radius: 999px; background: #0F7B3F; color: #fff; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 6px; font-weight: 700; font-size: 18px; letter-spacing: 0.08em; line-height: 40px; white-space: nowrap; }
+#f04-eyebrow img { width: 28px; height: 28px; border-radius: 7px; display: block; }
+#f04-headline { position: absolute; left: 120px; top: 210px; width: 680px; font-weight: 900; font-size: 64px; line-height: 1.08; letter-spacing: -0.02em; color: #101418; }
+.f04-bullet { position: absolute; left: 120px; width: 680px; display: flex; align-items: center; gap: 16px; }
+.f04-tile { width: 44px; height: 44px; border-radius: 50%; background: #E6F4EC; flex: 0 0 44px; display: flex; align-items: center; justify-content: center; }
+.f04-tile svg { width: 22px; height: 22px; display: block; }
+.f04-btext { font-weight: 700; font-size: 30px; line-height: 1.15; color: #101418; width: 620px; }
+#f04-b1 { top: 400px; }
+#f04-b2 { top: 492px; }
+#f04-b3 { top: 584px; }
+
+/* ---------- right: phone ---------- */
+#f04-blob { position: absolute; left: 1090px; top: 180px; width: 620px; height: 620px; border-radius: 50%; background: #E6F4EC; }
+#f04-phone { position: absolute; left: 1185px; top: 90px; width: 430px; height: 800px; background: #101418; border-radius: 48px; padding: 12px; box-shadow: 0 24px 60px rgba(11,31,20,0.22); }
+#f04-screen { position: relative; width: 406px; height: 776px; border-radius: 36px; overflow: hidden; background: #F7F7F4; }
+#f04-map { position: absolute; left: 0; top: 0; width: 406px; height: 776px; display: block; }
+#f04-island { position: absolute; left: 153px; top: 10px; width: 100px; height: 26px; border-radius: 999px; background: #101418; }
+.f04-layer { position: absolute; left: 0; top: 0; width: 406px; height: 776px; }
+.f04-card { position: absolute; left: 16px; width: 374px; background: #fff; border-radius: 18px; box-shadow: 0 6px 20px rgba(11,31,20,0.10); }
+
+/* screen A: finding + offers */
+#f04-finding { top: 676px; height: 84px; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 700; font-size: 17px; color: #101418; }
+.f04-dot { width: 7px; height: 7px; border-radius: 50%; background: #0F7B3F; }
+#f04-dots { display: flex; gap: 5px; margin-left: 6px; }
+#f04-ring { position: absolute; left: 190px; top: 430px; width: 80px; height: 80px; border-radius: 50%; border: 3px solid #0F7B3F; background: rgba(15,123,63,0.16); }
+.f04-offer { height: 104px; padding: 14px; }
+#f04-o1 { top: 528px; }
+#f04-o2 { top: 650px; }
+.f04-avatar { position: absolute; left: 14px; top: 14px; width: 44px; height: 44px; border-radius: 50%; background: #E6F4EC; color: #0F7B3F; font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+.f04-oname { position: absolute; left: 70px; top: 12px; font-weight: 900; font-size: 17px; line-height: 24px; color: #101418; white-space: nowrap; }
+.f04-osub { position: absolute; left: 70px; top: 38px; font-weight: 400; font-size: 14px; line-height: 20px; color: #59616B; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.f04-osub svg { width: 15px; height: 15px; display: block; }
+.f04-oprice { position: absolute; right: 14px; top: 12px; font-weight: 900; font-size: 20px; line-height: 24px; color: #0F7B3F; white-space: nowrap; }
+.f04-accept { position: absolute; right: 14px; bottom: 14px; width: 84px; height: 36px; border-radius: 16px; background: #0F7B3F; color: #fff; font-weight: 700; font-size: 15px; line-height: 36px; text-align: center; }
+.f04-meta { position: absolute; left: 70px; top: 66px; font-weight: 700; font-size: 13px; line-height: 20px; color: #8B939C; white-space: nowrap; }
+#f04-tap { position: absolute; left: 320px; top: 586px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.75); border: 2px solid #0F7B3F; }
+
+/* screen B: ride view */
+#f04-top { top: 16px; height: 118px; padding: 16px; }
+#f04-top-title { font-weight: 900; font-size: 18px; line-height: 24px; color: #101418; white-space: nowrap; }
+#f04-steps { position: absolute; left: 16px; top: 58px; display: flex; align-items: center; gap: 6px; }
+.f04-step { height: 30px; padding: 0 12px; border-radius: 999px; background: #F2F4F6; color: #8B939C; font-weight: 700; font-size: 13px; line-height: 30px; white-space: nowrap; }
+.f04-step.on { background: #0F7B3F; color: #fff; }
+.f04-sline { width: 16px; height: 2px; background: #E3E7EB; }
+#f04-driver { top: 150px; height: 96px; padding: 14px; }
+#f04-dav { position: absolute; left: 14px; top: 24px; width: 48px; height: 48px; border-radius: 50%; background: #E6F4EC; color: #0F7B3F; font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+#f04-dname { position: absolute; left: 74px; top: 18px; display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 17px; line-height: 24px; color: #101418; white-space: nowrap; }
+#f04-dname svg { width: 18px; height: 18px; display: block; }
+#f04-drole { position: absolute; left: 74px; top: 46px; font-weight: 400; font-size: 13px; line-height: 20px; color: #59616B; white-space: nowrap; }
+#f04-plate { position: absolute; right: 14px; top: 28px; height: 40px; padding: 0 10px 0 22px; border: 2px solid #101418; border-radius: 6px; background: #fff; font-weight: 900; font-size: 15px; line-height: 36px; letter-spacing: 0.06em; color: #101418; white-space: nowrap; }
+#f04-plate::before { content: ""; position: absolute; left: 6px; top: 6px; width: 8px; height: 24px; border-radius: 2px; background: #0F7B3F; }
+#f04-code { top: 652px; height: 108px; background: #F5B400; box-shadow: 0 6px 20px rgba(11,31,20,0.10); text-align: center; padding-top: 14px; }
+#f04-code-num { font-weight: 900; font-size: 36px; line-height: 44px; letter-spacing: 0.32em; color: #0A5A2D; padding-left: 0.32em; white-space: nowrap; }
+#f04-code-sub { font-weight: 700; font-size: 14px; line-height: 20px; color: #0A5A2D; white-space: nowrap; }
+</style>
+
+<div id="root" data-composition-id="04-passenger-offers" data-width="1920" data-height="1080" data-duration="6.6">
+  <div id="f04-bg" class="clip" data-start="0" data-duration="6.6" data-track-index="0"></div>
+
+  <div id="f04-stage" class="clip" data-start="0" data-duration="6.6" data-track-index="1">
+    <!-- left column -->
+    <div id="f04-eyebrow"><img src="assets/logo.png" alt=""><span>PASSENGER APP</span></div>
+    <div id="f04-headline">Offers from nearby riders</div>
+
+    <div id="f04-b1" class="f04-bullet">
+      <div class="f04-tile"><svg viewBox="0 0 24 24" fill="none" stroke="#0F7B3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="16.5" cy="8.5" r="3"/><path d="M16 13.2c3.2.3 5.5 2.6 5.5 5.8"/></svg></div>
+      <div class="f04-btext">Riders send offers: price, rating, minutes away</div>
+    </div>
+    <div id="f04-b2" class="f04-bullet">
+      <div class="f04-tile"><svg viewBox="0 0 24 24"><polygon points="12.00,1.40 15.29,4.05 19.50,4.50 19.95,8.71 22.60,12.00 19.95,15.29 19.50,19.50 15.29,19.95 12.00,22.60 8.71,19.95 4.50,19.50 4.05,15.29 1.40,12.00 4.05,8.71 4.50,4.50 8.71,4.05" fill="#0F7B3F"/><path d="M8 12.3l2.7 2.7 5.5-5.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="f04-btext">Verified rider and plate shown</div>
+    </div>
+    <div id="f04-b3" class="f04-bullet">
+      <div class="f04-tile"><svg viewBox="0 0 24 24" fill="none" stroke="#0F7B3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M18.5 12v3.2M15.5 12v2.4"/></svg></div>
+      <div class="f04-btext">Live map and a 4-digit trip code</div>
+    </div>
+
+    <!-- right: device -->
+    <div id="f04-blob"></div>
+    <div id="f04-phone">
+      <div id="f04-screen">
+        <!-- shared map (persistent chrome) -->
+        <svg id="f04-map" viewBox="0 0 406 776" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="406" height="776" fill="#F7F7F4"/>
+          <rect x="140" y="90" width="70" height="190" rx="18" fill="#E6F4EC"/>
+          <rect x="250" y="420" width="60" height="120" rx="16" fill="#E6F4EC"/>
+          <rect x="20" y="590" width="80" height="70" rx="16" fill="#E6F4EC"/>
+          <rect x="140" y="700" width="70" height="60" rx="16" fill="#E6F4EC"/>
+          <g stroke="#D9DEE3" stroke-width="14" stroke-linecap="round" fill="none">
+            <path d="M-10 300H416M-10 400H416M-10 560H416M-10 680H416"/>
+            <path d="M120 -10V786M230 -10V786M330 -10V786"/>
+          </g>
+          <path id="f04-route" d="M20 300L120 300L120 400L230 400L230 470" fill="none" stroke="#0F7B3F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="230" cy="470" r="9" fill="#0F7B3F" stroke="#fff" stroke-width="3"/>
+          <g id="f04-auto">
+            <g id="f04-auto-rot">
+              <circle cx="0" cy="0" r="14" fill="#fff" stroke="#E3E7EB" stroke-width="1.5"/>
+              <rect x="-7" y="-9" width="14" height="18" rx="4" fill="#0F7B3F"/>
+              <rect x="-5" y="-5" width="10" height="8" rx="2" fill="#F5B400"/>
+              <rect x="-6" y="-10" width="3.5" height="2.5" rx="1" fill="#fff"/>
+              <rect x="2.5" y="-10" width="3.5" height="2.5" rx="1" fill="#fff"/>
+            </g>
+          </g>
+        </svg>
+
+        <!-- screen A: finding + offers -->
+        <div id="f04-screenA" class="f04-layer" data-layout-allow-overflow>
+          <div id="f04-ring"></div>
+          <div id="f04-finding" class="f04-card"><span>Finding autos near you</span><div id="f04-dots"><div class="f04-dot"></div><div class="f04-dot"></div><div class="f04-dot"></div></div></div>
+
+          <div id="f04-o1" class="f04-card f04-offer" data-layout-allow-overflow>
+            <div class="f04-avatar">RB</div>
+            <div class="f04-oname">Ram Bahadur</div>
+            <div class="f04-osub"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#F5B400"/></svg><span>4.8 · 3 min away</span></div>
+            <div class="f04-meta">Offer</div>
+            <div class="f04-oprice">Rs 70</div>
+            <div id="f04-accept1" class="f04-accept">Accept</div>
+          </div>
+          <div id="f04-o2" class="f04-card f04-offer" data-layout-allow-overflow>
+            <div class="f04-avatar">SK</div>
+            <div class="f04-oname">Sita Kumari</div>
+            <div class="f04-osub"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#F5B400"/></svg><span>4.9 · 5 min away</span></div>
+            <div class="f04-meta">Offer</div>
+            <div class="f04-oprice">Rs 65</div>
+            <div class="f04-accept">Accept</div>
+          </div>
+        </div>
+
+        <!-- screen B: live ride -->
+        <div id="f04-screenB" class="f04-layer" data-layout-allow-overflow>
+          <div id="f04-top" class="f04-card">
+            <div id="f04-top-title">Your auto is on the way</div>
+            <div id="f04-steps"><div class="f04-step on">Coming</div><div class="f04-sline"></div><div class="f04-step">Arrived</div><div class="f04-sline"></div><div class="f04-step">On trip</div></div>
+          </div>
+          <div id="f04-driver" class="f04-card">
+            <div id="f04-dav">RB</div>
+            <div id="f04-dname"><span>Ram Bahadur</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#0F7B3F"/><path d="M7.5 12.4l2.8 2.8 6.2-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div id="f04-drole">Verified rider</div>
+            <div id="f04-plate">LU 1 PA 1001</div>
+          </div>
+          <div id="f04-code" class="f04-card">
+            <div id="f04-code-num">4821</div>
+            <div id="f04-code-sub">Tell this code to the rider</div>
+          </div>
+        </div>
+
+        <div id="f04-tap"></div>
+        <div id="f04-island"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function () {
+  var ID = "04-passenger-offers";
+  var q = function (s) { return document.querySelector(s); };
+  var tl = gsap.timeline({ paused: true });
+  window.__timelines = window.__timelines || {};
+  window.__timelines[ID] = tl;
+
+  // helper: fromTo without immediateRender so later tweens never pre-paint their "from" state
+  function ft(target, from, to, at) {
+    to.immediateRender = false;
+    tl.fromTo(target, from, to, at);
+  }
+
+  // ---------- initial states (seek-safe: every animated prop has an explicit resting value) ----------
+  gsap.set(["#f04-eyebrow", "#f04-headline"], { opacity: 0, y: 18 });
+  gsap.set(".f04-bullet", { opacity: 0, x: -24 });
+  gsap.set("#f04-blob", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" });
+  gsap.set("#f04-phone", { opacity: 0, x: 70 });
+  gsap.set("#f04-ring", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" });
+  gsap.set(".f04-dot", { opacity: 0.3 });
+  gsap.set("#f04-finding", { opacity: 1 });
+  gsap.set(["#f04-o1", "#f04-o2"], { opacity: 0, x: 420 });
+  gsap.set("#f04-tap", { opacity: 0, scale: 1, transformOrigin: "50% 50%" });
+  gsap.set("#f04-accept1", { scale: 1, transformOrigin: "50% 50%" });
+  gsap.set("#f04-screenA", { x: 0 });
+  gsap.set("#f04-screenB", { x: 406 });
+  gsap.set("#f04-code", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" });
+
+  // ---------- Scene 1 (0.0–0.8): establish ----------
+  ft("#f04-eyebrow", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0);
+  ft("#f04-headline", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.08);
+  ft("#f04-blob", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.4)" }, 0.05);
+  ft("#f04-phone", { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0);
+
+  // pulsing ring around the passenger pin: three explicit pulses (no repeat)
+  var pulseStarts = [0, 0.9, 1.8];
+  for (var p = 0; p < pulseStarts.length; p++) {
+    ft("#f04-ring", { opacity: 0.85, scale: 0.4 }, { opacity: 0, scale: 1.5, duration: 0.9, ease: "power1.out" }, pulseStarts[p]);
+  }
+  // trailing dots stepping (two passes, explicit tweens)
+  var dots = document.querySelectorAll(".f04-dot");
+  var passes = [0.1, 0.55];
+  for (var ps = 0; ps < passes.length; ps++) {
+    for (var d = 0; d < dots.length; d++) {
+      var t0 = passes[ps] + d * 0.14;
+      ft(dots[d], { opacity: 0.3 }, { opacity: 1, duration: 0.1, ease: "none" }, t0);
+      ft(dots[d], { opacity: 1 }, { opacity: 0.3, duration: 0.12, ease: "none" }, t0 + 0.12);
+    }
+  }
+
+  // ---------- Scene 2 (0.8–2.2): bullet 1 + two offer cards slide into the screen ----------
+  ft("#f04-b1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.8);
+  ft("#f04-finding", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out" }, 0.8);
+  ft("#f04-o1", { opacity: 0, x: 420 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 0.9);
+  ft("#f04-o2", { opacity: 0, x: 420 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 1.1);
+
+  // ---------- Scene 3 (2.2–3.6): bullet 2, tap Accept, advance to the ride view ----------
+  ft("#f04-b2", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 2.2);
+  ft("#f04-tap", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 2.25);
+  ft("#f04-tap", { scale: 1 }, { scale: 0.8, duration: 0.1, ease: "power2.in" }, 2.45);
+  ft("#f04-tap", { scale: 0.8 }, { scale: 1, duration: 0.1, ease: "power2.out" }, 2.55);
+  ft("#f04-accept1", { scale: 1 }, { scale: 0.94, duration: 0.1, ease: "power2.in" }, 2.45);
+  ft("#f04-accept1", { scale: 0.94 }, { scale: 1, duration: 0.12, ease: "power2.out" }, 2.55);
+  ft("#f04-tap", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "power2.out" }, 2.85);
+  // lateral screen slide, map chrome persists underneath
+  ft("#f04-screenA", { x: 0 }, { x: -406, duration: 0.5, ease: "power3.inOut" }, 2.8);
+  ft("#f04-screenB", { x: 406 }, { x: 0, duration: 0.5, ease: "power3.inOut" }, 2.8);
+
+  // ---------- Scene 4 (3.6–5.0): bullet 3, route draws, auto travels, trip code pops ----------
+  ft("#f04-b3", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 3.6);
+
+  var route = q("#f04-route");
+  var verts = [[20, 300], [120, 300], [120, 400], [230, 400], [230, 470]];
+  var L = 380;
+  try { var m = route.getTotalLength(); if (m > 0) L = m; } catch (e) {}
+  route.setAttribute("stroke-dasharray", L);
+  gsap.set(route, { strokeDashoffset: L });
+  ft(route, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 3.65);
+
+  // fallback sampler along the polyline (used only if getPointAtLength is unavailable)
+  function polyAt(t) {
+    var segs = [], total = 0;
+    for (var i = 1; i < verts.length; i++) {
+      var dx = verts[i][0] - verts[i - 1][0], dy = verts[i][1] - verts[i - 1][1];
+      var len = Math.sqrt(dx * dx + dy * dy);
+      segs.push(len); total += len;
+    }
+    var dist = t * total;
+    for (var j = 0; j < segs.length; j++) {
+      if (dist <= segs[j] || j === segs.length - 1) {
+        var f = segs[j] ? Math.min(1, dist / segs[j]) : 0;
+        return { x: verts[j][0] + (verts[j + 1][0] - verts[j][0]) * f, y: verts[j][1] + (verts[j + 1][1] - verts[j][1]) * f };
+      }
+      dist -= segs[j];
+    }
+    return { x: verts[verts.length - 1][0], y: verts[verts.length - 1][1] };
+  }
+
+  // precompute stepped points with getPointAtLength, then one fromTo per step
+  var N = 44, pts = [], angs = [];
+  for (var k = 0; k <= N; k++) {
+    var pt = null;
+    try { var gp = route.getPointAtLength(L * k / N); if (gp && isFinite(gp.x)) pt = { x: gp.x, y: gp.y }; } catch (e2) {}
+    pts.push(pt || polyAt(k / N));
+  }
+  for (var a = 0; a <= N; a++) {
+    var prev = a === 0 ? pts[0] : pts[a - 1];
+    var cur = a === 0 ? pts[1] : pts[a];
+    var ddx = cur.x - prev.x, ddy = cur.y - prev.y;
+    if (Math.abs(ddx) < 1e-6 && Math.abs(ddy) < 1e-6) { angs.push(a > 0 ? angs[a - 1] : 90); }
+    else { angs.push(Math.atan2(ddy, ddx) * 180 / Math.PI + 90); }
+  }
+  var auto = q("#f04-auto"), autoRot = q("#f04-auto-rot");
+  gsap.set(auto, { x: pts[0].x, y: pts[0].y, opacity: 0 });
+  gsap.set(autoRot, { rotation: angs[0], transformOrigin: "50% 50%" });
+  ft(auto, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 3.75);
+  var T0 = 3.8, T1 = 6.0, step = (T1 - T0) / N;
+  for (var s = 1; s <= N; s++) {
+    ft(auto, { x: pts[s - 1].x, y: pts[s - 1].y }, { x: pts[s].x, y: pts[s].y, duration: step, ease: "none" }, T0 + (s - 1) * step);
+    ft(autoRot, { rotation: angs[s - 1] }, { rotation: angs[s], duration: step, ease: "none" }, T0 + (s - 1) * step);
+  }
+
+  ft("#f04-code", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 4.3);
+
+  // ---------- Scene 5 (5.0–6.0): hold; only the auto keeps moving (stepped tweens above run to 6.0) ----------
+})();
+</script>
+</template>

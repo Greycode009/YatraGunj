@@ -1,0 +1,209 @@
+<template>
+  <style>
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+    }
+
+    .clip {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    /* Full-bleed brand ground: the accent yellow, on its own clip (never on #root). */
+    .f08-ground {
+      background: #F5B400;
+      container-type: size;
+    }
+
+    .f08-content {
+      overflow: hidden;
+    }
+
+    /* Faint darker-yellow radial bloom behind the logo tile. */
+    .f08-bloom {
+      position: absolute;
+      left: 140px;
+      top: 300px;
+      width: 800px;
+      height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, rgba(201, 141, 0, 0.42) 0%, rgba(201, 141, 0, 0.18) 38%, rgba(201, 141, 0, 0) 70%);
+    }
+
+    /* Logo tile: 260 px, rounded 58 px, centred at (540, 700). */
+    .f08-logo {
+      position: absolute;
+      left: 410px;
+      top: 570px;
+      width: 260px;
+      height: 260px;
+      border-radius: 58px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(10, 90, 45, 0.18);
+    }
+    .f08-logo img {
+      display: block;
+      width: 260px;
+      height: 260px;
+    }
+
+    /* Brand name: weight 900, primary-dark, ~8 % of width, centred at y = 940. */
+    .f08-name {
+      position: absolute;
+      left: 0;
+      top: 876px;
+      width: 1080px;
+      height: 130px;
+      line-height: 130px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 86px;
+      letter-spacing: -0.01em;
+      color: #0A5A2D;
+      white-space: nowrap;
+    }
+
+    /* The one solid CTA: primary green pill, white text, 72 % width, centred at y = 1130. */
+    .f08-pill {
+      position: absolute;
+      left: 151px;
+      top: 1072px;
+      width: 778px;
+      height: 116px;
+      border-radius: 100px;
+      background: #0F7B3F;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 116px;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 14px 32px rgba(10, 90, 45, 0.22);
+    }
+
+    /* Tap dot: 28 px translucent white with a 2 px primary ring, sitting on the pill. */
+    .f08-tap {
+      position: absolute;
+      left: 686px;
+      top: 1116px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      border: 2px solid #0F7B3F;
+      box-sizing: border-box;
+    }
+
+    /* Promise line (Devanagari, weight 700) at y = 1290 and its English line (weight 400, 85 %) at y = 1350. */
+    .f08-promise {
+      position: absolute;
+      left: 0;
+      top: 1252px;
+      width: 1080px;
+      height: 76px;
+      line-height: 76px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 50px;
+      color: #0A5A2D;
+      white-space: nowrap;
+    }
+    .f08-promise-en {
+      position: absolute;
+      left: 0;
+      top: 1322px;
+      width: 1080px;
+      height: 56px;
+      line-height: 56px;
+      text-align: center;
+      font-weight: 400;
+      font-size: 36px;
+      color: #0A5A2D;
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="08-end-card" data-width="1080" data-height="1920">
+    <!-- Track 0: full-duration yellow ground (stays through the final fade). -->
+    <div class="clip f08-ground" data-start="0" data-duration="3.5" data-track-index="0"></div>
+
+    <!-- Track 1: the content group (fades 0.3 s at the very end; the ground stays). -->
+    <div class="clip f08-content" id="f08-content" data-start="0" data-duration="3.5" data-track-index="1">
+      <div class="f08-bloom" id="f08-bloom"></div>
+
+      <div class="f08-logo" id="f08-logo">
+        <img src="assets/logo-rider.png" alt="" />
+      </div>
+
+      <div class="f08-name" id="f08-name">यात्रागञ्ज राइडर</div>
+
+      <div class="f08-pill" id="f08-pill">आजै दर्ता गर्नुहोस् · Register today</div>
+      <div class="f08-tap" id="f08-tap"></div>
+
+      <div class="f08-promise" id="f08-promise">आफ्नो अटोबाट कमाउनुहोस्</div>
+      <div class="f08-promise-en" id="f08-promise-en">Earn with your own auto</div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      // Scene 1 (0.0-0.5s): the logo tile fades in and settles 0.94 -> 1 over the bloom.
+      tl.fromTo('#f08-bloom', { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'power1.out' }, 0);
+      tl.fromTo('#f08-logo',
+        { opacity: 0, scale: 0.94, transformOrigin: '50% 50%' },
+        { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out' }, 0);
+
+      // Scene 2 (0.5-1.2s): the name fades up under the tile.
+      tl.fromTo('#f08-name',
+        { opacity: 0, y: 26 },
+        { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.5);
+
+      // Scene 3 (1.2-2.0s): the green pill slides up + fades in; the tap dot presses it once and fades.
+      tl.fromTo('#f08-pill',
+        { opacity: 0, y: 44, transformOrigin: '50% 50%' },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 1.2);
+      tl.fromTo('#f08-tap',
+        { opacity: 0, scale: 0.6, transformOrigin: '50% 50%' },
+        { opacity: 1, scale: 1, duration: 0.15, ease: 'power2.out' }, 1.5);
+      // press down
+      tl.to('#f08-pill', { scale: 0.96, duration: 0.1, ease: 'power2.in' }, 1.66);
+      tl.to('#f08-tap', { scale: 0.8, duration: 0.1, ease: 'power2.in' }, 1.66);
+      // release
+      tl.to('#f08-pill', { scale: 1, duration: 0.16, ease: 'power2.out' }, 1.76);
+      tl.to('#f08-tap', { scale: 1, duration: 0.16, ease: 'power2.out' }, 1.76);
+      // the dot fades out 0.2 s after the press
+      tl.to('#f08-tap', { opacity: 0, duration: 0.2, ease: 'power1.out' }, 2.12);
+
+      // Scene 4 (2.0-2.7s): the promise line, then its English line, fade in.
+      tl.fromTo('#f08-promise',
+        { opacity: 0, y: 22 },
+        { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 2.0);
+      tl.fromTo('#f08-promise-en',
+        { opacity: 0, y: 18 },
+        { opacity: 0.85, y: 0, duration: 0.45, ease: 'power2.out' }, 2.2);
+
+      // Scene 5 (2.7-3.5s): held read; final frame, so the content group fades 0.3 s at the very end while the ground stays.
+      tl.to('#f08-content', { opacity: 0, duration: 0.3, ease: 'power1.in' }, 3.2);
+
+      window.__timelines['08-end-card'] = tl;
+    })();
+  </script>
+</template>

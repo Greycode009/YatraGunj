@@ -1,0 +1,292 @@
+<template>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: #101418;
+    }
+    #root * { box-sizing: border-box; }
+
+    .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .nearby-riders-04-bg { background: #F2F4F6; }
+
+    /* ---------- headline block ---------- */
+    .nearby-riders-04-headline {
+      position: absolute; left: 60px; right: 60px; top: 196px;
+      text-align: center;
+      font-size: 58px; font-weight: 900; line-height: 1.35;
+      letter-spacing: -0.01em; color: #101418;
+      white-space: nowrap;
+    }
+    .nearby-riders-04-word { position: relative; display: inline-block; margin: 0 9px; }
+    .nearby-riders-04-ul {
+      position: absolute; left: 2px; right: 2px; bottom: -2px;
+      height: 6px; border-radius: 3px; background: #F5B400;
+      transform-origin: left center;
+    }
+    .nearby-riders-04-subline {
+      position: absolute; left: 60px; right: 60px; top: 348px;
+      text-align: center; font-size: 28px; font-weight: 400; line-height: 1.5;
+      color: #59616B;
+    }
+
+    /* ---------- phone ---------- */
+    .nearby-riders-04-phone {
+      position: absolute; left: 280px; top: 500px;
+      width: 520px; height: 1040px;
+      background: #101418; border-radius: 48px; padding: 12px;
+    }
+    .nearby-riders-04-screen {
+      position: relative; width: 496px; height: 1016px;
+      border-radius: 36px; overflow: hidden; background: #F7F7F4;
+    }
+    .nearby-riders-04-notch {
+      position: absolute; left: 50%; top: 14px; margin-left: -60px;
+      width: 120px; height: 30px; border-radius: 15px; background: #101418; z-index: 5;
+    }
+
+    /* map (top of screen) */
+    .nearby-riders-04-map { position: absolute; left: 0; top: 0; width: 496px; height: 420px; background: #F7F7F4; }
+    .nearby-riders-04-road { position: absolute; background: #D9DEE3; border-radius: 6px; }
+    .nearby-riders-04-park { position: absolute; background: #E6F4EC; border-radius: 40% 60% 55% 45%; }
+    .nearby-riders-04-pin {
+      position: absolute; left: 232px; top: 236px; width: 32px; height: 32px;
+      border-radius: 50%; background: #0F7B3F; border: 5px solid #fff;
+      box-shadow: 0 4px 12px rgba(11, 31, 20, 0.25);
+    }
+    .nearby-riders-04-dim { position: absolute; inset: 0; background: rgba(16, 20, 24, 0.38); }
+
+    /* sheet */
+    .nearby-riders-04-sheet {
+      position: absolute; left: 0; right: 0; top: 360px; bottom: 0;
+      background: #FFFFFF; border-radius: 28px 28px 0 0;
+      padding: 24px 24px 0;
+      box-shadow: 0 -8px 24px rgba(11, 31, 20, 0.12);
+    }
+    .nearby-riders-04-grab {
+      width: 48px; height: 5px; border-radius: 3px; background: #E3E7EB; margin: 0 auto 18px;
+    }
+    .nearby-riders-04-head { display: flex; align-items: center; gap: 12px; }
+    .nearby-riders-04-ringwrap { position: relative; width: 24px; height: 24px; flex: 0 0 24px; }
+    .nearby-riders-04-dot {
+      position: absolute; left: 6px; top: 6px; width: 12px; height: 12px;
+      border-radius: 50%; background: #0F7B3F;
+    }
+    .nearby-riders-04-ring {
+      position: absolute; left: 0; top: 0; width: 24px; height: 24px;
+      border-radius: 50%; border: 2px solid #0F7B3F;
+    }
+    .nearby-riders-04-title { font-size: 24px; font-weight: 700; line-height: 1.3; color: #101418; }
+    .nearby-riders-04-sub { margin: 6px 0 0 36px; font-size: 17px; font-weight: 400; line-height: 1.4; color: #59616B; }
+
+    .nearby-riders-04-list { position: absolute; left: 24px; right: 24px; top: 134px; }
+
+    /* ---------- offer card ---------- */
+    .nearby-riders-04-card {
+      position: relative; width: 448px; height: 172px;
+      background: #FFFFFF; border-radius: 18px;
+      border: 2px solid rgba(15, 123, 63, 0);
+      box-shadow: 0 6px 20px rgba(11, 31, 20, 0.10);
+      padding: 18px; margin-bottom: 18px;
+    }
+    .nearby-riders-04-row1 { display: flex; align-items: center; gap: 14px; }
+    .nearby-riders-04-avatar {
+      flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%;
+      background: #0F7B3F; color: #FFFFFF; font-size: 20px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; letter-spacing: 0.02em;
+    }
+    .nearby-riders-04-info { flex: 1 1 auto; min-width: 0; }
+    .nearby-riders-04-name { font-size: 22px; font-weight: 900; line-height: 1.25; color: #101418; white-space: nowrap; }
+    .nearby-riders-04-chips { display: flex; gap: 8px; margin-top: 6px; }
+    .nearby-riders-04-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 26px; padding: 0 10px; border-radius: 100px;
+      font-size: 14px; font-weight: 700; line-height: 1;
+    }
+    .nearby-riders-04-chip-star { background: #F5B400; color: #101418; }
+    .nearby-riders-04-chip-min { background: #F2F4F6; color: #59616B; }
+    .nearby-riders-04-chip svg { width: 13px; height: 13px; display: block; }
+    .nearby-riders-04-price { flex: 0 0 auto; font-size: 28px; font-weight: 900; line-height: 1; color: #101418; text-align: right; white-space: nowrap; }
+
+    .nearby-riders-04-row2 { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+    .nearby-riders-04-plate {
+      flex: 0 0 auto; height: 40px; padding: 0 12px;
+      display: inline-flex; align-items: center;
+      border: 1.5px solid #E3E7EB; border-radius: 10px;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: #101418; white-space: nowrap;
+    }
+    .nearby-riders-04-btn {
+      position: relative; flex: 1 1 auto; height: 52px; border-radius: 16px;
+      background: #0F7B3F; color: #FFFFFF; font-size: 20px; font-weight: 700;
+      overflow: hidden;
+    }
+    .nearby-riders-04-lbl {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      line-height: 1; white-space: nowrap;
+    }
+    .nearby-riders-04-lbl svg { width: 20px; height: 20px; display: block; }
+    .nearby-riders-04-lbl-b { opacity: 0; }
+
+    /* tap dot */
+    .nearby-riders-04-tap {
+      position: absolute; width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.75); border: 2px solid #0F7B3F;
+      left: 614px; top: 1124px; z-index: 9;
+    }
+  </style>
+
+  <div data-hf-id="hf-4mmf" id="root" data-composition-id="04-nearby-riders" data-width="1080" data-height="1920" data-duration="4.6">
+    <div data-hf-id="hf-lc6o" class="clip nearby-riders-04-bg" data-start="0" data-duration="4.6" data-track-index="0"></div>
+
+    <div data-hf-id="hf-jbh7" class="clip" data-start="0" data-duration="4.6" data-track-index="1">
+
+      <div data-hf-id="hf-2nh7" class="nearby-riders-04-headline">
+        <span data-hf-id="hf-fg4b" class="nearby-riders-04-word">नजिकैका</span><span data-hf-id="hf-hn9m" class="nearby-riders-04-word">राइडर,</span><span data-hf-id="hf-x1qh" class="nearby-riders-04-word nearby-riders-04-word-last">मिनेटमै<i data-hf-id="hf-n4mg" class="nearby-riders-04-ul"></i></span>
+      </div>
+      <div data-hf-id="hf-egqb" class="nearby-riders-04-subline">Nearby riders in minutes</div>
+
+      <div data-hf-id="hf-ig3h" class="nearby-riders-04-phone">
+        <div data-hf-id="hf-hs4z" class="nearby-riders-04-screen">
+          <div data-hf-id="hf-rr6r" class="nearby-riders-04-notch"></div>
+
+          <div data-hf-id="hf-i7u3" class="nearby-riders-04-map">
+            <div data-hf-id="hf-fez7" class="nearby-riders-04-park" style="left:-30px; top:40px; width:170px; height:120px;"></div>
+            <div data-hf-id="hf-cz56" class="nearby-riders-04-park" style="left:340px; top:250px; width:200px; height:150px;"></div>
+            <div data-hf-id="hf-zir4" class="nearby-riders-04-road" style="left:0; top:150px; width:496px; height:14px;"></div>
+            <div data-hf-id="hf-2uqn" class="nearby-riders-04-road" style="left:0; top:300px; width:496px; height:10px;"></div>
+            <div data-hf-id="hf-sieg" class="nearby-riders-04-road" style="left:120px; top:0; width:12px; height:420px;"></div>
+            <div data-hf-id="hf-czo7" class="nearby-riders-04-road" style="left:330px; top:0; width:10px; height:420px;"></div>
+            <div data-hf-id="hf-4k3s" class="nearby-riders-04-road" style="left:200px; top:60px; width:10px; height:300px; transform:rotate(18deg);"></div>
+            <div data-hf-id="hf-n8to" class="nearby-riders-04-pin"></div>
+            <div data-hf-id="hf-16xn" class="nearby-riders-04-dim"></div>
+          </div>
+
+          <div data-hf-id="hf-7pkw" class="nearby-riders-04-sheet">
+            <div data-hf-id="hf-9let" class="nearby-riders-04-grab"></div>
+            <div data-hf-id="hf-uvjl" class="nearby-riders-04-head">
+              <div data-hf-id="hf-v7e9" class="nearby-riders-04-ringwrap">
+                <div data-hf-id="hf-9l8p" class="nearby-riders-04-ring"></div>
+                <div data-hf-id="hf-q3zc" class="nearby-riders-04-dot"></div>
+              </div>
+              <div data-hf-id="hf-6q5d" class="nearby-riders-04-title">Finding autos near you…</div>
+            </div>
+            <div data-hf-id="hf-ymk6" class="nearby-riders-04-sub">Nearby riders can see your request</div>
+
+            <div data-hf-id="hf-9gzf" class="nearby-riders-04-list">
+              <div data-hf-id="hf-c3t1" class="nearby-riders-04-card nearby-riders-04-card1">
+                <div data-hf-id="hf-pwiy" class="nearby-riders-04-row1">
+                  <div data-hf-id="hf-yd7c" class="nearby-riders-04-avatar">RB</div>
+                  <div data-hf-id="hf-3rs7" class="nearby-riders-04-info">
+                    <div data-hf-id="hf-htef" class="nearby-riders-04-name">Ram Bahadur</div>
+                    <div data-hf-id="hf-wrvo" class="nearby-riders-04-chips">
+                      <span data-hf-id="hf-dmee" class="nearby-riders-04-chip nearby-riders-04-chip-star"><svg data-hf-id="hf-35ls" viewBox="0 0 24 24" aria-hidden="true"><path data-hf-id="hf-lm56" fill="#101418" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.5l-6 3.3 1.3-6.7-5-4.6 6.8-.8z" /></svg>4.8</span>
+                      <span data-hf-id="hf-ja6h" class="nearby-riders-04-chip nearby-riders-04-chip-min">3 min away</span>
+                    </div>
+                  </div>
+                  <div data-hf-id="hf-k140" class="nearby-riders-04-price">Rs 70</div>
+                </div>
+                <div data-hf-id="hf-lyex" class="nearby-riders-04-row2">
+                  <div data-hf-id="hf-062m" class="nearby-riders-04-plate">LU 1 PA 1001</div>
+                  <div data-hf-id="hf-qfpv" class="nearby-riders-04-btn nearby-riders-04-btn1">
+                    <span data-hf-id="hf-nian" class="nearby-riders-04-lbl nearby-riders-04-lbl-a">Accept</span>
+                    <span data-hf-id="hf-ug89" class="nearby-riders-04-lbl nearby-riders-04-lbl-b">Accepted<svg data-hf-id="hf-46qg" viewBox="0 0 24 24" aria-hidden="true"><path data-hf-id="hf-0de5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.5l5 5L19.5 7" /></svg></span>
+                  </div>
+                </div>
+              </div>
+
+              <div data-hf-id="hf-g1x2" class="nearby-riders-04-card nearby-riders-04-card2">
+                <div data-hf-id="hf-b9ny" class="nearby-riders-04-row1">
+                  <div data-hf-id="hf-oele" class="nearby-riders-04-avatar">SK</div>
+                  <div data-hf-id="hf-ppmv" class="nearby-riders-04-info">
+                    <div data-hf-id="hf-vnug" class="nearby-riders-04-name">Sita Kumari</div>
+                    <div data-hf-id="hf-jw7w" class="nearby-riders-04-chips">
+                      <span data-hf-id="hf-d83d" class="nearby-riders-04-chip nearby-riders-04-chip-star"><svg data-hf-id="hf-2ztd" viewBox="0 0 24 24" aria-hidden="true"><path data-hf-id="hf-miri" fill="#101418" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.5l-6 3.3 1.3-6.7-5-4.6 6.8-.8z" /></svg>4.9</span>
+                      <span data-hf-id="hf-klhv" class="nearby-riders-04-chip nearby-riders-04-chip-min">5 min away</span>
+                    </div>
+                  </div>
+                  <div data-hf-id="hf-jluq" class="nearby-riders-04-price">Rs 65</div>
+                </div>
+                <div data-hf-id="hf-vpe5" class="nearby-riders-04-row2">
+                  <div data-hf-id="hf-0kdn" class="nearby-riders-04-plate">LU 1 PA 1002</div>
+                  <div data-hf-id="hf-l5dp" class="nearby-riders-04-btn">
+                    <span data-hf-id="hf-aqfm" class="nearby-riders-04-lbl">Accept</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div data-hf-id="hf-8l0e" class="nearby-riders-04-tap"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var scope = document.querySelector('[data-composition-id="04-nearby-riders"]');
+      var q = gsap.utils.selector(scope);
+      var tl = gsap.timeline({ paused: true });
+
+      /* ---- Scene 1 (0.0–0.6s): phone in place, sheet settles, header ring pulses ---- */
+      tl.fromTo(q('.nearby-riders-04-phone'), { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power2.out' }, 0);
+      tl.fromTo(q('.nearby-riders-04-sheet'), { y: 70 }, { y: 0, duration: 0.55, ease: 'power3.out' }, 0.05);
+      tl.fromTo(q('.nearby-riders-04-head, .nearby-riders-04-sub'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', stagger: 0.06 }, 0.25);
+
+      // bounded, explicit pulses (no repeat) — the ring stops by 2.8s
+      tl.set(q('.nearby-riders-04-ring'), { scale: 0.5, opacity: 0 }, 0);
+      var pulseStarts = [0.2, 0.85, 1.5, 2.15];
+      for (var i = 0; i < pulseStarts.length; i++) {
+        tl.fromTo(q('.nearby-riders-04-ring'), { scale: 0.5, opacity: 0.9 }, { scale: 2.6, opacity: 0, duration: 0.6, ease: 'power2.out', immediateRender: false }, pulseStarts[i]);
+      }
+      tl.set(q('.nearby-riders-04-ring'), { scale: 1, opacity: 1 }, 2.8);
+
+      /* ---- Scene 2 (0.6–1.3s): headline per-word stagger + accent underline ---- */
+      tl.fromTo(q('.nearby-riders-04-word'), { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', stagger: 0.12 }, 0.6);
+      tl.fromTo(q('.nearby-riders-04-ul'), { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: 'power2.out' }, 1.0);
+
+      /* ---- Scene 3 (1.3–2.1s): offer card 1 slides in from the right + fades ---- */
+      tl.fromTo(q('.nearby-riders-04-card1'), { opacity: 0, x: 140 }, { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out' }, 1.3);
+
+      /* ---- Scene 4 (2.1–2.8s): offer card 2 slides in below, the same way ---- */
+      tl.fromTo(q('.nearby-riders-04-card2'), { opacity: 0, x: 140 }, { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out' }, 2.1);
+
+      /* ---- Scene 5 (2.8–4.0s): subline, tap on card 1's Accept, accepted state, hold ---- */
+      tl.fromTo(q('.nearby-riders-04-subline'), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 2.8);
+
+      // tap dot: appear, press (1 → 0.8 → 1), then clear
+      tl.fromTo(q('.nearby-riders-04-tap'), { opacity: 0, scale: 0.4, xPercent: -50, yPercent: -50 }, { opacity: 1, scale: 1, xPercent: -50, yPercent: -50, duration: 0.15, ease: 'power2.out' }, 3.0);
+      tl.to(q('.nearby-riders-04-tap'), { scale: 0.8, xPercent: -50, yPercent: -50, duration: 0.1, ease: 'power2.in' }, 3.15);
+      tl.to(q('.nearby-riders-04-tap'), { scale: 1, xPercent: -50, yPercent: -50, duration: 0.15, ease: 'power2.out' }, 3.25);
+      tl.to(q('.nearby-riders-04-tap'), { opacity: 0, duration: 0.2, ease: 'power1.out' }, 3.4);
+
+      // button compresses / springs, turns primary-dark, label hard-swaps
+      tl.to(q('.nearby-riders-04-btn1'), { scale: 0.94, duration: 0.1, ease: 'power2.in' }, 3.15);
+      tl.to(q('.nearby-riders-04-btn1'), { scale: 1, duration: 0.35, ease: 'back.out(2.2)' }, 3.25);
+      tl.set(q('.nearby-riders-04-btn1'), { backgroundColor: '#0A5A2D' }, 3.25);
+      tl.set(q('.nearby-riders-04-lbl-a'), { opacity: 0 }, 3.25);
+      tl.set(q('.nearby-riders-04-lbl-b'), { opacity: 1 }, 3.25);
+
+      // card 1 gets its 2 px green border
+      tl.to(q('.nearby-riders-04-card1'), { borderColor: '#0F7B3F', duration: 0.2, ease: 'power1.out' }, 3.25);
+
+      // hold to the end of the shot
+      tl.set({}, {}, 4.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['04-nearby-riders'] = tl;
+    })();
+  </script>
+</template>

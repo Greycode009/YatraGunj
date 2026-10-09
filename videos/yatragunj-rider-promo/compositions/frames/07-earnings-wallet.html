@@ -1,0 +1,453 @@
+<template>
+  <style>
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: #101418;
+    }
+    #root * { box-sizing: border-box; }
+
+    .f07-ground {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #F2F4F6;
+    }
+    .f07-stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    /* ---------- headline block (above the phone) ---------- */
+    .f07-headline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 196px;
+      text-align: center;
+      font-size: 58px;
+      font-weight: 900;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: #101418;
+    }
+    .f07-word {
+      position: relative;
+      display: inline-block;
+    }
+    .f07-underline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 6px;
+      border-radius: 3px;
+      background: #F5B400;
+      transform-origin: left center;
+    }
+    .f07-subline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 352px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: #59616B;
+    }
+
+    /* ---------- phone mockup ---------- */
+    .f07-phone {
+      position: absolute;
+      left: 280px;
+      top: 500px;
+      width: 520px;
+      height: 1040px;
+      border-radius: 48px;
+      background: #101418;
+      padding: 12px;
+      box-shadow: 0 30px 60px rgba(11, 31, 20, 0.18);
+    }
+    .f07-screen {
+      position: relative;
+      width: 496px;
+      height: 1016px;
+      border-radius: 36px;
+      background: #F2F4F6;
+      overflow: hidden;
+    }
+    .f07-island {
+      position: absolute;
+      top: 14px;
+      left: 193px;
+      width: 110px;
+      height: 30px;
+      border-radius: 15px;
+      background: #101418;
+      z-index: 3;
+    }
+    .f07-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 496px;
+      height: 136px;
+      background: #0F7B3F;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+    }
+    .f07-header-title {
+      position: absolute;
+      left: 24px;
+      top: 70px;
+      font-size: 30px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+    .f07-header-avatar {
+      position: absolute;
+      right: 24px;
+      top: 70px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .f07-card {
+      position: absolute;
+      background: #FFFFFF;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(11, 31, 20, 0.10);
+    }
+
+    /* stat tiles */
+    .f07-tile {
+      top: 152px;
+      width: 144px;
+      height: 128px;
+      padding: 18px 8px 0;
+      text-align: center;
+    }
+    .f07-tile-1 { left: 20px; }
+    .f07-tile-2 { left: 176px; }
+    .f07-tile-3 { left: 332px; }
+    .f07-tile-label {
+      font-size: 15px;
+      font-weight: 400;
+      color: #59616B;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .f07-tile-value {
+      display: inline-block;
+      font-size: 26px;
+      font-weight: 900;
+      color: #0F7B3F;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      transform-origin: center center;
+    }
+    .f07-tile-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 400;
+      color: #8B939C;
+      line-height: 1.2;
+    }
+
+    /* chart card */
+    .f07-chart {
+      top: 304px;
+      left: 20px;
+      width: 456px;
+      height: 332px;
+      padding: 22px 22px 0;
+    }
+    .f07-chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 34px;
+    }
+    .f07-chart-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #101418;
+      line-height: 1.2;
+    }
+    .f07-chip {
+      display: inline-flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 14px;
+      border-radius: 100px;
+      background: #E6F4EC;
+      color: #0F7B3F;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .f07-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 190px;
+      margin-top: 22px;
+      padding: 0 4px;
+      border-bottom: 1.5px solid #E3E7EB;
+    }
+    .f07-bar {
+      width: 44px;
+      border-radius: 8px 8px 3px 3px;
+      background: #9CCDB0;
+      transform: scaleY(0);
+      transform-origin: bottom center;
+    }
+    .f07-bar-today { background: #0F7B3F; }
+    .f07-days {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 4px 0;
+    }
+    .f07-day {
+      width: 44px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 400;
+      color: #59616B;
+      line-height: 1.2;
+    }
+    .f07-day-today { color: #0F7B3F; font-weight: 700; }
+
+    /* wallet card */
+    .f07-wallet {
+      top: 660px;
+      left: 20px;
+      width: 456px;
+      height: 250px;
+      padding: 22px 22px 0;
+    }
+    .f07-wallet-label {
+      font-size: 16px;
+      font-weight: 400;
+      color: #59616B;
+      line-height: 1.2;
+    }
+    .f07-wallet-value {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 40px;
+      font-weight: 900;
+      color: #0F7B3F;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      transform-origin: left center;
+    }
+    .f07-wallet-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .f07-pay-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 18px 0 8px;
+      border-radius: 100px;
+      background: #E6F4EC;
+      color: #101418;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1;
+      transform-origin: center center;
+    }
+    .f07-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .f07-mark-esewa { background: #60BB46; }
+    .f07-mark-khalti { background: #5C2D91; }
+    .f07-wallet-note {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1.5px solid #E3E7EB;
+      font-size: 16px;
+      font-weight: 400;
+      color: #59616B;
+      line-height: 1.2;
+    }
+  </style>
+
+  <div id="root" data-composition-id="07-earnings-wallet" data-width="1080" data-height="1920" data-duration="4.5">
+    <div class="clip f07-ground" data-start="0" data-duration="4.5" data-track-index="0"></div>
+
+    <div class="clip f07-stage" data-start="0" data-duration="4.5" data-track-index="1">
+      <div class="f07-headline" id="f07-headline">हरेक रुपैयाँ <span class="f07-word">स्पष्ट<span class="f07-underline" id="f07-underline"></span></span></div>
+      <div class="f07-subline" id="f07-subline">Every rupee, clear</div>
+
+      <div class="f07-phone" id="f07-phone">
+        <div class="f07-screen">
+          <div class="f07-island"></div>
+          <div class="f07-header">
+            <div class="f07-header-title">Earnings</div>
+            <div class="f07-header-avatar"></div>
+          </div>
+
+          <div class="f07-card f07-tile f07-tile-1" id="f07-tile-1">
+            <div class="f07-tile-label">Today</div>
+            <div class="f07-tile-value" id="f07-val-today">Rs 0</div>
+            <div class="f07-tile-sub">cash + online</div>
+          </div>
+          <div class="f07-card f07-tile f07-tile-2" id="f07-tile-2">
+            <div class="f07-tile-label">7 days</div>
+            <div class="f07-tile-value" id="f07-val-week">Rs 0</div>
+            <div class="f07-tile-sub">this week</div>
+          </div>
+          <div class="f07-card f07-tile f07-tile-3" id="f07-tile-3">
+            <div class="f07-tile-label">Rides</div>
+            <div class="f07-tile-value" id="f07-val-rides">0</div>
+            <div class="f07-tile-sub">completed</div>
+          </div>
+
+          <div class="f07-card f07-chart" id="f07-chart">
+            <div class="f07-chart-head">
+              <div class="f07-chart-title">This week</div>
+              <div class="f07-chip">Today</div>
+            </div>
+            <div class="f07-bars">
+              <div class="f07-bar" style="height: 118px"></div>
+              <div class="f07-bar" style="height: 88px"></div>
+              <div class="f07-bar" style="height: 156px"></div>
+              <div class="f07-bar" style="height: 102px"></div>
+              <div class="f07-bar" style="height: 134px"></div>
+              <div class="f07-bar" style="height: 170px"></div>
+              <div class="f07-bar f07-bar-today" style="height: 146px"></div>
+            </div>
+            <div class="f07-days" id="f07-days">
+              <div class="f07-day">Mon</div>
+              <div class="f07-day">Tue</div>
+              <div class="f07-day">Wed</div>
+              <div class="f07-day">Thu</div>
+              <div class="f07-day">Fri</div>
+              <div class="f07-day">Sat</div>
+              <div class="f07-day f07-day-today">Sun</div>
+            </div>
+          </div>
+
+          <div class="f07-card f07-wallet" id="f07-wallet">
+            <div class="f07-wallet-label">Balance</div>
+            <div class="f07-wallet-value" id="f07-wallet-value">+Rs 560</div>
+            <div class="f07-wallet-row">
+              <div class="f07-pay-chip" id="f07-chip-esewa"><span class="f07-mark f07-mark-esewa">e</span>eSewa</div>
+              <div class="f07-pay-chip" id="f07-chip-khalti"><span class="f07-mark f07-mark-khalti">K</span>Khalti</div>
+            </div>
+            <div class="f07-wallet-note" id="f07-wallet-note">Pay dues online</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    (function () {
+      var ID = "07-earnings-wallet";
+      var tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+
+      var q = function (sel) { return document.querySelector(sel); };
+      var fmt = function (n) { return Math.round(n).toLocaleString("en-US"); };
+
+      /* ---- Scene 1 (0.0-0.6s): phone settles in place, header "Earnings" visible ---- */
+      tl.fromTo("#f07-phone",
+        { opacity: 0, y: 36 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0);
+
+      /* ---- Scene 2 (0.6-1.3s): headline fades up, accent underline under the named word ---- */
+      tl.fromTo("#f07-headline",
+        { opacity: 0, y: 28 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.6);
+      tl.fromTo("#f07-underline",
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.35, ease: "power2.out" }, 0.95);
+
+      /* ---- Scene 3 (1.3-2.3s): three stat tiles pop in staggered, values count up as one chord ---- */
+      tl.fromTo(["#f07-tile-1", "#f07-tile-2", "#f07-tile-3"],
+        { opacity: 0, y: 26, scale: 0.9 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)", stagger: 0.12 }, 1.3);
+
+      var COUNT_AT = 1.3, COUNT_DUR = 1.0, COUNT_EASE = "power3.out";
+      var vToday = q("#f07-val-today"), vWeek = q("#f07-val-week"), vRides = q("#f07-val-rides");
+      var sToday = { v: 0 }, sWeek = { v: 0 }, sRides = { v: 0 };
+
+      // seek-safe count-ups: numeric proxies tweened with fromTo, text written in onUpdate (O(1))
+      tl.fromTo(sToday, { v: 0 }, { v: 1250, duration: COUNT_DUR, ease: COUNT_EASE,
+        onUpdate: function () { vToday.textContent = "Rs " + fmt(sToday.v); } }, COUNT_AT);
+      tl.fromTo(sWeek, { v: 0 }, { v: 7840, duration: COUNT_DUR, ease: COUNT_EASE,
+        onUpdate: function () { vWeek.textContent = "Rs " + fmt(sWeek.v); } }, COUNT_AT);
+      tl.fromTo(sRides, { v: 0 }, { v: 46, duration: COUNT_DUR, ease: COUNT_EASE,
+        onUpdate: function () { vRides.textContent = fmt(sRides.v); } }, COUNT_AT);
+
+      // counting-dynamic-scale: the value grows in place with the same ease + duration as the count
+      tl.fromTo([vToday, vWeek, vRides],
+        { scale: 0.6 },
+        { scale: 1, duration: COUNT_DUR, ease: COUNT_EASE }, COUNT_AT);
+
+      /* ---- Scene 4 (2.3-3.1s): chart card slides up, seven bars grow from the baseline (scaleY stagger) ---- */
+      tl.fromTo("#f07-chart",
+        { opacity: 0, y: 60 },
+        { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.3);
+      tl.fromTo(".f07-bar",
+        { scaleY: 0 },
+        { scaleY: 1, duration: 0.55, ease: "power3.out", stagger: 0.07 }, 2.4);
+      tl.fromTo(".f07-day",
+        { opacity: 0, y: 6 },
+        { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", stagger: 0.05 }, 2.5);
+
+      /* ---- Scene 5 (3.1-4.0s): wallet card slides up; balance, chips, note; subline fades in. Hold. ---- */
+      tl.fromTo("#f07-wallet",
+        { opacity: 0, y: 70 },
+        { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.1);
+      tl.fromTo("#f07-wallet-value",
+        { opacity: 0, scale: 0.7 },
+        { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" }, 3.25);
+      tl.fromTo(["#f07-chip-esewa", "#f07-chip-khalti"],
+        { opacity: 0, scale: 0.7, y: 10 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.7)", stagger: 0.1 }, 3.4);
+      tl.fromTo("#f07-wallet-note",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.3, ease: "power2.out" }, 3.6);
+      tl.fromTo("#f07-subline",
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 3.5);
+    })();
+  </script>
+</template>

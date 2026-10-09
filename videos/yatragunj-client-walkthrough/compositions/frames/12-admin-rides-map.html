@@ -1,0 +1,402 @@
+<template>
+<style>
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: 'Noto Sans Devanagari', sans-serif; color: #101418; }
+#root .clip { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#root * { box-sizing: border-box; }
+#f12-bg { background: #F2F4F6; }
+
+/* ---------- left text column ---------- */
+#f12-chip { position: absolute; left: 120px; top: 150px; height: 40px; padding: 0 16px; border-radius: 999px; background: #101418; color: #fff; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: 0.08em; white-space: nowrap; }
+#f12-chip svg { width: 22px; height: 22px; }
+#f12-headline { position: absolute; left: 120px; top: 210px; width: 680px; font-size: 64px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; color: #101418; white-space: nowrap; }
+.f12-bullet { position: absolute; left: 120px; height: 44px; display: flex; align-items: center; gap: 16px; white-space: nowrap; }
+#f12-b1 { top: 400px; } #f12-b2 { top: 492px; } #f12-b3 { top: 584px; }
+.f12-tile { width: 44px; height: 44px; border-radius: 50%; background: #E6F4EC; display: flex; align-items: center; justify-content: center; flex: 0 0 44px; }
+.f12-tile svg { width: 22px; height: 22px; fill: none; stroke: #0F7B3F; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.f12-btxt { font-size: 30px; font-weight: 700; color: #101418; line-height: 44px; letter-spacing: -0.01em; }
+
+/* ---------- browser window ---------- */
+#f12-win { position: absolute; left: 860px; top: 150px; width: 1000px; height: 640px; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 6px 20px rgba(11,31,20,0.10); }
+.f12-titlebar { position: absolute; left: 0; top: 0; width: 1000px; height: 44px; background: #101418; }
+.f12-dot { position: absolute; top: 17px; width: 10px; height: 10px; border-radius: 50%; }
+.f12-url { position: absolute; left: 340px; top: 9px; width: 320px; height: 26px; border-radius: 8px; background: #2A2F35; color: #C9CED4; font-size: 13px; line-height: 26px; text-align: center; white-space: nowrap; }
+.f12-body { position: absolute; left: 0; top: 44px; width: 1000px; height: 596px; overflow: hidden; }
+.f12-sidebar { position: absolute; left: 0; top: 0; width: 180px; height: 596px; background: #0A5A2D; }
+.f12-brand { position: absolute; left: 14px; top: 18px; display: flex; align-items: center; gap: 9px; color: #fff; font-weight: 900; font-size: 15px; white-space: nowrap; }
+.f12-brand img { width: 28px; height: 28px; border-radius: 7px; display: block; }
+.f12-nav { position: absolute; left: 10px; width: 160px; height: 32px; line-height: 32px; padding: 0 12px; color: rgba(255,255,255,0.8); font-size: 14px; font-weight: 700; white-space: nowrap; }
+.f12-navpill { position: absolute; left: 10px; width: 160px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.2); }
+.f12-page { position: absolute; left: 180px; top: 0; width: 820px; height: 596px; background: #F2F4F6; overflow: hidden; }
+.f12-state { position: absolute; left: 0; top: 0; width: 820px; height: 596px; padding: 24px; }
+.f12-phead { position: relative; height: 36px; display: flex; align-items: center; justify-content: space-between; }
+.f12-ptitle { font-size: 20px; font-weight: 900; color: #101418; white-space: nowrap; }
+.f12-ptitle span { font-weight: 400; color: #59616B; font-size: 13px; margin-right: 8px; }
+.f12-date { height: 30px; padding: 0 12px; border-radius: 8px; border: 1.5px solid #E3E7EB; background: #fff; color: #59616B; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.f12-date svg { width: 14px; height: 14px; fill: none; stroke: #59616B; stroke-width: 2; }
+.f12-tabs { position: relative; margin-top: 16px; height: 30px; display: flex; gap: 8px; }
+.f12-tab { height: 30px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1.5px solid #E3E7EB; color: #59616B; font-size: 13px; font-weight: 700; line-height: 27px; white-space: nowrap; }
+.f12-tab.f12-on { background: #0F7B3F; border-color: #0F7B3F; color: #fff; }
+.f12-table { position: relative; margin-top: 18px; background: #fff; border-radius: 14px; box-shadow: 0 6px 20px rgba(11,31,20,0.10); overflow: hidden; }
+.f12-tr { position: relative; display: flex; align-items: center; height: 52px; padding: 0 14px; border-top: 1px solid #E3E7EB; font-size: 13px; color: #101418; }
+.f12-tr.f12-th { height: 36px; border-top: none; background: #F7F8F9; color: #8B939C; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.f12-td { position: relative; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 8px; }
+.f12-td.f12-m { color: #59616B; }
+.f12-c1 { width: 60px; } .f12-c2 { width: 140px; } .f12-c3 { width: 150px; } .f12-c4 { width: 200px; } .f12-c5 { width: 70px; } .f12-c6 { width: 124px; }
+.f12-k2 { width: 130px; } .f12-k3 { width: 130px; } .f12-k4 { width: 150px; } .f12-k5 { width: 160px; overflow: visible; } .f12-k6 { width: 114px; display: flex; justify-content: flex-end; padding-right: 0; overflow: visible; }
+.f12-badge { display: inline-block; height: 22px; line-height: 22px; padding: 0 9px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; }
+.f12-bg-live { background: #E6F4EC; color: #0F7B3F; }
+.f12-bg-done { background: #ECEFF2; color: #59616B; }
+.f12-bg-can { background: #FDECEC; color: #D32F2F; }
+.f12-bg-noauto { background: #FFF4D6; color: #8A6100; }
+#f12-rowHl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #E6F4EC; opacity: 0; }
+.f12-endbtn { height: 28px; padding: 0 10px; border-radius: 8px; border: 1.5px solid #D32F2F; color: #D32F2F; background: #fff; font-size: 11px; font-weight: 700; line-height: 25px; white-space: nowrap; }
+.f12-badgewrap { position: relative; height: 22px; width: 150px; }
+#f12-bCan { font-size: 10px; }
+.f12-badgewrap .f12-badge { position: absolute; left: 0; top: 0; }
+
+/* detail state */
+.f12-card { position: absolute; background: #fff; border-radius: 14px; box-shadow: 0 6px 20px rgba(11,31,20,0.10); padding: 16px; }
+.f12-ctitle { font-size: 13px; font-weight: 700; color: #8B939C; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+#f12-mapcard { left: 24px; top: 76px; width: 380px; height: 230px; padding: 0; overflow: hidden; background: #F7F7F4; }
+#f12-mapcard svg { position: absolute; left: 0; top: 0; width: 380px; height: 230px; }
+#f12-route { stroke-dasharray: 420; stroke-dashoffset: 420; }
+.f12-pin { position: absolute; width: 16px; height: 16px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(11,31,20,0.25); }
+#f12-pickup { left: 52px; top: 150px; background: #0F7B3F; }
+#f12-drop { left: 300px; top: 48px; background: #D32F2F; }
+.f12-pinlabel { position: absolute; font-size: 11px; font-weight: 700; color: #101418; background: #fff; padding: 2px 7px; border-radius: 6px; box-shadow: 0 2px 6px rgba(11,31,20,0.15); white-space: nowrap; }
+#f12-tlcard { left: 428px; top: 76px; width: 368px; height: 230px; }
+.f12-tl { position: absolute; left: 16px; top: 44px; width: 336px; }
+.f12-tlrow { position: relative; height: 36px; display: flex; align-items: center; gap: 12px; font-size: 13px; color: #101418; white-space: nowrap; }
+.f12-tlrow i { display: block; width: 12px; height: 12px; border-radius: 50%; background: #0F7B3F; border: 2px solid #E6F4EC; flex: 0 0 12px; }
+.f12-tlrow b { font-weight: 700; }
+.f12-tlrow span { color: #59616B; }
+#f12-tlline { position: absolute; left: 21px; top: 62px; width: 2px; height: 144px; background: #E6F4EC; }
+#f12-offcard { left: 24px; top: 322px; width: 380px; height: 226px; }
+.f12-off { height: 44px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #E3E7EB; font-size: 13px; white-space: nowrap; }
+.f12-off:first-child { border-top: none; }
+.f12-off b { font-weight: 700; }
+.f12-off em { font-style: normal; color: #59616B; margin-left: 8px; }
+#f12-ratecard { left: 428px; top: 322px; width: 368px; height: 226px; }
+.f12-rate { height: 64px; display: flex; flex-direction: column; justify-content: center; gap: 6px; border-top: 1px solid #E3E7EB; font-size: 13px; color: #59616B; white-space: nowrap; }
+.f12-rate:first-child { border-top: none; }
+.f12-stars { display: flex; gap: 3px; }
+.f12-stars svg { width: 18px; height: 18px; }
+.f12-rate b { color: #101418; font-weight: 700; }
+
+/* dialog */
+#f12-dialog { position: absolute; left: 0; top: 0; width: 820px; height: 596px; background: rgba(16,20,24,0.25); opacity: 0; }
+#f12-dlg { position: absolute; left: 250px; top: 210px; width: 320px; height: 176px; background: #fff; border-radius: 14px; box-shadow: 0 6px 20px rgba(11,31,20,0.18); padding: 18px; }
+#f12-dlg .f12-dt { font-size: 16px; font-weight: 900; color: #101418; white-space: nowrap; }
+#f12-dlg .f12-din { margin-top: 12px; height: 36px; border: 1.5px solid #E3E7EB; border-radius: 8px; padding: 0 12px; line-height: 33px; font-size: 13px; color: #8B939C; white-space: nowrap; }
+.f12-dbtns { position: absolute; right: 18px; bottom: 18px; display: flex; gap: 8px; }
+.f12-dbtn { height: 32px; padding: 0 14px; border-radius: 8px; font-size: 13px; font-weight: 700; line-height: 29px; white-space: nowrap; border: 1.5px solid #E3E7EB; color: #59616B; background: #fff; }
+.f12-dbtn.f12-red { background: #D32F2F; border-color: #D32F2F; color: #fff; }
+
+/* live map */
+#f12-lmap { position: absolute; left: 24px; top: 76px; width: 772px; height: 496px; border-radius: 14px; overflow: hidden; background: #F7F7F4; box-shadow: 0 6px 20px rgba(11,31,20,0.10); }
+#f12-lmap svg.f12-ground { position: absolute; left: 0; top: 0; width: 772px; height: 496px; }
+.f12-auto { position: absolute; width: 24px; height: 24px; }
+.f12-auto svg { width: 24px; height: 24px; display: block; }
+#f12-tip { position: absolute; left: -84px; top: -46px; width: 192px; height: 34px; background: #fff; border-radius: 8px; box-shadow: 0 4px 14px rgba(11,31,20,0.18); font-size: 12px; font-weight: 700; color: #101418; line-height: 34px; text-align: center; white-space: nowrap; opacity: 0; }
+.f12-chipgreen { height: 28px; padding: 0 12px; border-radius: 999px; background: #E6F4EC; color: #0F7B3F; font-size: 12px; font-weight: 700; line-height: 28px; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.f12-chipgreen i { display: block; width: 8px; height: 8px; border-radius: 50%; background: #0F7B3F; }
+
+/* cursor */
+#f12-cursor { position: absolute; left: 0; top: 0; width: 22px; height: 22px; opacity: 0; }
+</style>
+
+<div id="root" data-composition-id="12-admin-rides-map" data-width="1920" data-height="1080" data-duration="6.6">
+  <div id="f12-bg" class="clip" data-start="0" data-duration="6.6" data-track-index="0"></div>
+
+  <div id="f12-content" class="clip" data-start="0" data-duration="6.6" data-track-index="1">
+
+    <!-- eyebrow + headline -->
+    <div id="f12-chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r="0.6" fill="#fff"/><circle cx="9.5" cy="6.5" r="0.6" fill="#fff"/></svg>
+      <span>ADMIN PANEL</span>
+    </div>
+    <div id="f12-headline">Rides and live map</div>
+
+    <!-- bullets -->
+    <div id="f12-b1" class="f12-bullet">
+      <div class="f12-tile"><svg viewBox="0 0 24 24"><path d="M3 6l5.5-2 6 2 6-2v10.5"/><path d="M3 6v13l5.5-2 3.5 1.2"/><path d="M8.5 4v13"/><path d="M14.5 6v4"/><circle cx="17" cy="16" r="3.2"/><path d="M19.4 18.4L22 21"/></svg></div>
+      <div class="f12-btxt">Every ride: map, timeline, offers, ratings</div>
+    </div>
+    <div id="f12-b2" class="f12-bullet">
+      <div class="f12-tile"><svg viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M7 12h10"/><path d="M10 18h4"/></svg></div>
+      <div class="f12-btxt">Filter live, completed, cancelled</div>
+    </div>
+    <div id="f12-b3" class="f12-bullet">
+      <div class="f12-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.2"/></svg></div>
+      <div class="f12-btxt">End a stuck ride in one click</div>
+    </div>
+
+    <!-- browser window -->
+    <div id="f12-win">
+      <div class="f12-titlebar">
+        <div class="f12-dot" style="left:16px;background:#FF5F57"></div>
+        <div class="f12-dot" style="left:32px;background:#FEBC2E"></div>
+        <div class="f12-dot" style="left:48px;background:#28C840"></div>
+        <div class="f12-url">admin.yatragunj.app</div>
+      </div>
+      <div class="f12-body">
+        <div class="f12-sidebar">
+          <div class="f12-brand"><img src="assets/logo.png" alt=""><span>Yatragunj Admin</span></div>
+          <div id="f12-navRides" class="f12-navpill" style="top:138px"></div>
+          <div id="f12-navLive" class="f12-navpill" style="top:308px;opacity:0"></div>
+          <div class="f12-nav" style="top:70px">Dashboard</div>
+          <div class="f12-nav" style="top:104px">SOS</div>
+          <div class="f12-nav" style="top:138px;color:#fff">Rides</div>
+          <div class="f12-nav" style="top:172px">People</div>
+          <div class="f12-nav" style="top:206px">Riders</div>
+          <div class="f12-nav" style="top:240px">Fares</div>
+          <div class="f12-nav" style="top:274px">Insights</div>
+          <div class="f12-nav" style="top:308px">Live map</div>
+          <div class="f12-nav" style="top:342px">Support</div>
+        </div>
+
+        <div class="f12-page">
+
+          <!-- STATE A: rides list -->
+          <div id="f12-stA" class="f12-state">
+            <div class="f12-phead">
+              <div class="f12-ptitle">Rides</div>
+              <div class="f12-date"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Today · 8 Oct 2026</div>
+            </div>
+            <div class="f12-tabs">
+              <div id="f12-tabLive" class="f12-tab">Live</div>
+              <div class="f12-tab">Completed</div>
+              <div class="f12-tab">Cancelled</div>
+              <div class="f12-tab">No auto</div>
+            </div>
+            <div class="f12-table">
+              <div class="f12-tr f12-th"><div class="f12-td f12-c1">Time</div><div class="f12-td f12-c2">Passenger</div><div class="f12-td f12-c3">Rider</div><div class="f12-td f12-c4">Route</div><div class="f12-td f12-c5">Fare</div><div class="f12-td f12-c6">Status</div></div>
+              <div class="f12-tr"><div class="f12-td f12-c1 f12-m">10:24</div><div class="f12-td f12-c2">Mina Karki</div><div class="f12-td f12-c3">Suresh Chaudhary</div><div class="f12-td f12-c4 f12-m">Bus Park › Kohalpur</div><div class="f12-td f12-c5">Rs 100</div><div class="f12-td f12-c6"><span class="f12-badge f12-bg-live">COMING</span></div></div>
+              <div class="f12-tr"><div class="f12-td f12-c1 f12-m">10:21</div><div class="f12-td f12-c2">Hari Shrestha</div><div class="f12-td f12-c3">Gopal Yadav</div><div class="f12-td f12-c4 f12-m">Dhamboji › Bageshwori</div><div class="f12-td f12-c5">Rs 120</div><div class="f12-td f12-c6"><span class="f12-badge f12-bg-live">ON TRIP</span></div></div>
+              <div class="f12-tr"><div id="f12-rowHl"></div><div class="f12-td f12-c1 f12-m">10:02</div><div class="f12-td f12-c2">Sita Thapa</div><div class="f12-td f12-c3">Ram Bahadur</div><div class="f12-td f12-c4 f12-m">Tribhuvan Chowk › BP Chowk</div><div class="f12-td f12-c5">Rs 80</div><div class="f12-td f12-c6"><span class="f12-badge f12-bg-done">COMPLETED</span></div></div>
+              <div class="f12-tr"><div class="f12-td f12-c1 f12-m">09:58</div><div class="f12-td f12-c2">Bikash Rana</div><div class="f12-td f12-c3 f12-m">—</div><div class="f12-td f12-c4 f12-m">Surkhet Rd › Bheri Hospital</div><div class="f12-td f12-c5 f12-m">—</div><div class="f12-td f12-c6"><span class="f12-badge f12-bg-noauto">NO AUTO</span></div></div>
+            </div>
+          </div>
+
+          <!-- STATE B: ride detail -->
+          <div id="f12-stB" class="f12-state" style="opacity:0">
+            <div id="f12-bhead" class="f12-phead">
+              <div class="f12-ptitle"><span>‹ Rides</span>Ride #1042 · Sita Thapa</div>
+              <span class="f12-badge f12-bg-done">COMPLETED</span>
+            </div>
+            <div id="f12-mapcard" class="f12-card">
+              <svg viewBox="0 0 380 230">
+                <ellipse cx="300" cy="190" rx="70" ry="38" fill="#E6F4EC"/>
+                <ellipse cx="70" cy="40" rx="48" ry="28" fill="#E6F4EC"/>
+                <g stroke="#D9DEE3" stroke-width="8" stroke-linecap="round" fill="none">
+                  <path d="M0 158 L380 110"/><path d="M60 0 L60 230"/><path d="M200 0 L220 230"/><path d="M0 70 L380 50"/><path d="M310 0 L300 230"/>
+                </g>
+                <g stroke="#D9DEE3" stroke-width="4" stroke-linecap="round" fill="none">
+                  <path d="M120 0 L130 230"/><path d="M0 200 L380 180"/>
+                </g>
+                <path id="f12-route" d="M60 158 L130 149 L130 111 L220 100 L221 60 L308 56" fill="none" stroke="#0F7B3F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div id="f12-pickup" class="f12-pin"></div>
+              <div id="f12-pickupL" class="f12-pinlabel" style="left:66px;top:168px">Tribhuvan Chowk</div>
+              <div id="f12-drop" class="f12-pin"></div>
+              <div id="f12-dropL" class="f12-pinlabel" style="left:238px;top:20px">BP Chowk</div>
+            </div>
+            <div id="f12-tlcard" class="f12-card">
+              <div class="f12-ctitle">Timeline</div>
+              <div id="f12-tlline"></div>
+              <div class="f12-tl">
+                <div class="f12-tlrow"><i></i><b>Requested</b><span>10:02</span></div>
+                <div class="f12-tlrow"><i></i><b>Accepted</b><span>10:03</span></div>
+                <div class="f12-tlrow"><i></i><b>Arrived</b><span>10:08</span></div>
+                <div class="f12-tlrow"><i></i><b>Started</b><span>10:09</span></div>
+                <div class="f12-tlrow"><i></i><b>Completed</b><span>10:18</span></div>
+              </div>
+            </div>
+            <div id="f12-offcard" class="f12-card">
+              <div class="f12-ctitle">Offers · 3</div>
+              <div style="margin-top:10px">
+                <div class="f12-off"><div><b>Ram Bahadur</b><em>Rs 80</em></div><span class="f12-badge f12-bg-live">ACCEPTED</span></div>
+                <div class="f12-off"><div><b>Gopal Yadav</b><em>Rs 90</em></div><span class="f12-badge f12-bg-done">OFFERED</span></div>
+                <div class="f12-off"><div><b>Suresh Chaudhary</b><em>Rs 100</em></div><span class="f12-badge f12-bg-done">OFFERED</span></div>
+              </div>
+            </div>
+            <div id="f12-ratecard" class="f12-card">
+              <div class="f12-ctitle">Ratings</div>
+              <div style="margin-top:10px">
+                <div class="f12-rate"><div>Passenger rated <b>Ram Bahadur</b></div>
+                  <div class="f12-stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#F5B400"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#F5B400"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#F5B400"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#F5B400"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#F5B400"/></svg></div>
+                </div>
+                <div class="f12-rate"><div>Rider rated <b>Sita Thapa</b></div>
+                  <div class="f12-stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#F5B400"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#F5B400"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#F5B400"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#F5B400"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#E3E7EB"/></svg></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STATE C: filtered list (Live) -->
+          <div id="f12-stC" class="f12-state" style="opacity:0">
+            <div class="f12-phead">
+              <div class="f12-ptitle">Rides</div>
+              <div class="f12-date"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Today · 8 Oct 2026</div>
+            </div>
+            <div class="f12-tabs">
+              <div class="f12-tab f12-on">Live</div>
+              <div class="f12-tab">Completed</div>
+              <div class="f12-tab">Cancelled</div>
+              <div class="f12-tab">No auto</div>
+            </div>
+            <div class="f12-table">
+              <div class="f12-tr f12-th"><div class="f12-td f12-c1">Time</div><div class="f12-td f12-k2">Passenger</div><div class="f12-td f12-k3">Rider</div><div class="f12-td f12-k4">Route</div><div class="f12-td f12-k5">Status</div><div class="f12-td f12-k6"></div></div>
+              <div id="f12-cr1" class="f12-tr"><div class="f12-td f12-c1 f12-m">10:24</div><div class="f12-td f12-k2">Mina Karki</div><div class="f12-td f12-k3">Suresh Chaudhary</div><div class="f12-td f12-k4 f12-m">Bus Park › Kohalpur</div><div class="f12-td f12-k5"><span class="f12-badge f12-bg-live">COMING</span></div><div class="f12-td f12-k6"><div class="f12-endbtn">End this ride</div></div></div>
+              <div id="f12-cr2" class="f12-tr"><div class="f12-td f12-c1 f12-m">10:21</div><div class="f12-td f12-k2">Hari Shrestha</div><div class="f12-td f12-k3">Gopal Yadav</div><div class="f12-td f12-k4 f12-m">Dhamboji › Bageshwori</div><div class="f12-td f12-k5"><div class="f12-badgewrap"><span id="f12-bOn" class="f12-badge f12-bg-live">ON TRIP</span><span id="f12-bCan" class="f12-badge f12-bg-can" style="opacity:0">CANCELLED BY ADMIN</span></div></div><div class="f12-td f12-k6"><div id="f12-endBtn" class="f12-endbtn">End this ride</div></div></div>
+            </div>
+          </div>
+
+          <!-- STATE D: live map -->
+          <div id="f12-stD" class="f12-state" style="opacity:0">
+            <div class="f12-phead">
+              <div class="f12-ptitle">Live map</div>
+              <div class="f12-chipgreen"><i></i>8 autos online</div>
+            </div>
+            <div id="f12-lmap">
+              <svg class="f12-ground" viewBox="0 0 772 496">
+                <ellipse cx="640" cy="400" rx="110" ry="60" fill="#E6F4EC"/>
+                <ellipse cx="120" cy="90" rx="80" ry="48" fill="#E6F4EC"/>
+                <ellipse cx="420" cy="250" rx="50" ry="30" fill="#E6F4EC"/>
+                <g stroke="#D9DEE3" stroke-width="10" stroke-linecap="round" fill="none">
+                  <path d="M0 160 L772 120"/><path d="M0 330 L772 360"/><path d="M250 0 L270 496"/><path d="M560 0 L540 496"/>
+                </g>
+                <g stroke="#D9DEE3" stroke-width="5" stroke-linecap="round" fill="none">
+                  <path d="M0 60 L772 40"/><path d="M0 240 L772 250"/><path d="M0 440 L772 430"/><path d="M120 0 L110 496"/><path d="M400 0 L410 496"/><path d="M680 0 L690 496"/>
+                  <path d="M0 400 L300 300"/><path d="M540 100 L772 260"/>
+                </g>
+              </svg>
+              <div id="f12-m1" class="f12-auto f12-mk" style="left:78px;top:58px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0F7B3F"/><path d="M5.5 15V10.5L8 7h7l3.5 4v4z" fill="#fff"/><rect x="8.5" y="8.5" width="4" height="2.6" rx=".6" fill="#0F7B3F"/><circle cx="8.5" cy="16" r="1.6" fill="#0F7B3F" stroke="#fff" stroke-width=".8"/><circle cx="15.5" cy="16" r="1.6" fill="#0F7B3F" stroke="#fff" stroke-width=".8"/></svg></div>
+              <div id="f12-m2" class="f12-auto f12-mk" style="left:218px;top:138px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0F7B3F"/><path d="M5.5 15V10.5L8 7h7l3.5 4v4z" fill="#fff"/><rect x="8.5" y="8.5" width="4" height="2.6" rx=".6" fill="#0F7B3F"/><circle cx="8.5" cy="16" r="1.6" fill="#0F7B3F" stroke="#fff" stroke-width=".8"/><circle cx="15.5" cy="16" r="1.6" fill="#0F7B3F" stroke="#fff" stroke-width=".8"/></svg></div>
+              <div id="f12-m3" class="f12-auto f12-mk" style="left:368px;top:98px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0F7B3F"/><path d="M5.5 15V10.5L8 7h7l3.5 4v4z" fill="#fff"/><rect x="8.5" y="8.5" width="4" height="2.6" rx=".6" fill="#0F7B3F"/><circle cx="8.5" cy="16" r="1.6" fill="#0F7B3F" stroke="#fff" stroke-width=".8"/><circle cx="15.5" cy="16" r="1.6" fill="#0F7B3F" stroke="#fff" stroke-width=".8"/></svg></div>
+              <div id="f12-m4" class="f12-auto f12-mk" style="left:508px;top:208px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0F7B3F"/><path d="M5.5 15V10.5L8 7h7l3.5 4v4z" fill="#fff"/><rect x="8.5" y="8.5" width="4" height="2.6" rx=".6" fill="#0F7B3F"/><circle cx="8.5" cy="16" r="1.6" fill="#0F7B3F" stroke="#fff" stroke-width=".8"/><circle cx="15.5" cy="16" r="1.6" fill="#0F7B3F" stroke="#fff" stroke-width=".8"/></svg><div id="f12-tip">Ram Bahadur · LU 1 PA 1001</div></div>
+              <div id="f12-m5" class="f12-auto f12-mk" style="left:158px;top:308px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0F7B3F"/><path d="M5.5 15V10.5L8 7h7l3.5 4v4z" fill="#fff"/><rect x="8.5" y="8.5" width="4" height="2.6" rx=".6" fill="#0F7B3F"/><circle cx="8.5" cy="16" r="1.6" fill="#0F7B3F" stroke="#fff" stroke-width=".8"/><circle cx="15.5" cy="16" r="1.6" fill="#0F7B3F" stroke="#fff" stroke-width=".8"/></svg></div>
+              <div id="f12-m6" class="f12-auto f12-mk" style="left:628px;top:318px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0F7B3F"/><path d="M5.5 15V10.5L8 7h7l3.5 4v4z" fill="#fff"/><rect x="8.5" y="8.5" width="4" height="2.6" rx=".6" fill="#0F7B3F"/><circle cx="8.5" cy="16" r="1.6" fill="#0F7B3F" stroke="#fff" stroke-width=".8"/><circle cx="15.5" cy="16" r="1.6" fill="#0F7B3F" stroke="#fff" stroke-width=".8"/></svg></div>
+              <div id="f12-m7" class="f12-auto f12-mk" style="left:318px;top:388px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0F7B3F"/><path d="M5.5 15V10.5L8 7h7l3.5 4v4z" fill="#fff"/><rect x="8.5" y="8.5" width="4" height="2.6" rx=".6" fill="#0F7B3F"/><circle cx="8.5" cy="16" r="1.6" fill="#0F7B3F" stroke="#fff" stroke-width=".8"/><circle cx="15.5" cy="16" r="1.6" fill="#0F7B3F" stroke="#fff" stroke-width=".8"/></svg></div>
+              <div id="f12-m8" class="f12-auto f12-mk" style="left:688px;top:78px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0F7B3F"/><path d="M5.5 15V10.5L8 7h7l3.5 4v4z" fill="#fff"/><rect x="8.5" y="8.5" width="4" height="2.6" rx=".6" fill="#0F7B3F"/><circle cx="8.5" cy="16" r="1.6" fill="#0F7B3F" stroke="#fff" stroke-width=".8"/><circle cx="15.5" cy="16" r="1.6" fill="#0F7B3F" stroke="#fff" stroke-width=".8"/></svg></div>
+            </div>
+          </div>
+
+          <!-- confirm dialog (over state C) -->
+          <div id="f12-dialog">
+            <div id="f12-dlg">
+              <div class="f12-dt">End this ride?</div>
+              <div class="f12-din">Reason…</div>
+              <div class="f12-dbtns"><div class="f12-dbtn">Cancel</div><div id="f12-dlgOk" class="f12-dbtn f12-red">End ride</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- cursor (body-local coordinates) -->
+        <svg id="f12-cursor" viewBox="0 0 24 24"><path d="M4 2l16 12-7 1.2 4.2 7.3-2.6 1.5-4.2-7.3L5 21z" fill="#101418" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function () {
+  var tl = gsap.timeline({ paused: true });
+  var E = 'power2.out', IO = 'power2.inOut';
+  var TIP = '4px 2px';
+
+  // cursor helpers: the arrow tip lands at (tx, ty) in browser-body coordinates
+  function moveTo(t, tx, ty, d, fx, fy) {
+    tl.fromTo('#f12-cursor', { x: fx - 4, y: fy - 2 }, { x: tx - 4, y: ty - 2, duration: d, ease: IO, immediateRender: false }, t);
+  }
+  function click(t) {
+    tl.fromTo('#f12-cursor', { scale: 1, transformOrigin: TIP }, { scale: 0.88, duration: 0.07, ease: 'power1.in', immediateRender: false }, t);
+    tl.fromTo('#f12-cursor', { scale: 0.88, transformOrigin: TIP }, { scale: 1, duration: 0.11, ease: 'power1.out', immediateRender: false }, t + 0.07);
+  }
+  function press(sel, t) {
+    tl.fromTo(sel, { scale: 1, transformOrigin: '50% 50%' }, { scale: 0.94, duration: 0.07, ease: 'power1.in' }, t);
+    tl.fromTo(sel, { scale: 0.94, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.1, ease: 'power1.out', immediateRender: false }, t + 0.07);
+  }
+  function swap(t, outSel, inSel, d) {
+    tl.fromTo(outSel, { opacity: 1 }, { opacity: 0, duration: d, ease: 'power1.inOut', immediateRender: false }, t);
+    tl.fromTo(inSel, { opacity: 0 }, { opacity: 1, duration: d, ease: 'power1.inOut', immediateRender: false }, t);
+  }
+
+  /* ---- Scene 1 (0.0-0.8): establish ---- */
+  tl.fromTo('#f12-chip', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 0.05);
+  tl.fromTo('#f12-headline', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 0.15);
+  tl.fromTo('#f12-win', { opacity: 0, x: 48 }, { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out' }, 0.1);
+
+  /* ---- Scene 2 (0.8-2.2): bullet 1, click a row, ride detail ---- */
+  tl.fromTo('#f12-b1', { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: E }, 0.8);
+  tl.fromTo('#f12-cursor', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.9);
+  moveTo(0.9, 416, 298, 0.45, 700, 500);           // onto the Sita Thapa row (row 3)
+  tl.fromTo('#f12-rowHl', { opacity: 0 }, { opacity: 1, duration: 0.08 }, 1.33);
+  click(1.35);
+  swap(1.42, '#f12-stA', '#f12-stB', 0.25);
+  tl.fromTo('#f12-bhead', { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 1.48);
+  tl.fromTo('#f12-mapcard', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 1.52);
+  tl.fromTo('#f12-route', { strokeDashoffset: 420 }, { strokeDashoffset: 0, duration: 0.5, ease: 'power1.inOut' }, 1.62);
+  tl.fromTo('#f12-pickup', { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: 'back.out(2)' }, 1.6);
+  tl.fromTo('#f12-pickupL', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.68);
+  tl.fromTo('#f12-drop', { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: 'back.out(2)' }, 2.05);
+  tl.fromTo('#f12-dropL', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.1);
+  tl.fromTo('#f12-tlcard', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 1.58);
+  tl.fromTo('#f12-tlline', { scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, duration: 0.45, ease: 'power1.inOut' }, 1.68);
+  tl.fromTo('.f12-tlrow', { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.25, ease: E, stagger: 0.08 }, 1.66);
+  tl.fromTo('#f12-offcard', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 1.78);
+  tl.fromTo('.f12-off', { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.25, ease: E, stagger: 0.07 }, 1.86);
+  tl.fromTo('#f12-ratecard', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 1.9);
+  tl.fromTo('.f12-stars svg', { opacity: 0, scale: 0.6, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2)', stagger: 0.03 }, 2.0);
+  moveTo(1.5, 760, 540, 0.4, 416, 298);            // cursor drifts clear of the detail
+
+  /* ---- Scene 3 (2.2-3.6): bullet 2, back to the list, filter Live ---- */
+  tl.fromTo('#f12-b2', { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: E }, 2.2);
+  tl.fromTo('#f12-rowHl', { opacity: 1 }, { opacity: 0, duration: 0.1, immediateRender: false }, 2.35);
+  swap(2.38, '#f12-stB', '#f12-stA', 0.25);
+  moveTo(2.5, 258, 104, 0.4, 760, 540);            // onto the "Live" tab
+  click(2.92);
+  press('#f12-tabLive', 2.92);
+  swap(3.0, '#f12-stA', '#f12-stC', 0.25);
+  tl.fromTo('#f12-cr1', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 3.08);
+  tl.fromTo('#f12-cr2', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 3.16);
+  moveTo(3.15, 700, 430, 0.35, 258, 104);          // cursor drifts off the tabs
+
+  /* ---- Scene 4 (3.6-5.0): bullet 3, end a stuck ride, swap to Live map ---- */
+  tl.fromTo('#f12-b3', { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: E }, 3.6);
+  moveTo(3.62, 958, 254, 0.38, 700, 430);          // onto "End this ride" on the ON TRIP row
+  click(4.02);
+  press('#f12-endBtn', 4.02);
+  tl.fromTo('#f12-dialog', { opacity: 0 }, { opacity: 1, duration: 0.18 }, 4.08);
+  tl.fromTo('#f12-dlg', { scale: 0.9, opacity: 0, transformOrigin: '50% 50%' }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(1.7)' }, 4.08);
+  moveTo(4.16, 726, 366, 0.28, 958, 254);          // onto the red "End ride" confirm
+  click(4.46);
+  press('#f12-dlgOk', 4.46);
+  tl.fromTo('#f12-dialog', { opacity: 1 }, { opacity: 0, duration: 0.16, immediateRender: false }, 4.56);
+  tl.fromTo('#f12-bOn', { opacity: 1 }, { opacity: 0, duration: 0.18 }, 4.56);
+  tl.fromTo('#f12-bCan', { opacity: 0 }, { opacity: 1, duration: 0.22 }, 4.58);
+  swap(4.78, '#f12-stC', '#f12-stD', 0.28);
+  swap(4.78, '#f12-navRides', '#f12-navLive', 0.28);
+  tl.fromTo('.f12-mk', { opacity: 0, scale: 0.5, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.25, ease: 'back.out(2)', stagger: 0.035 }, 4.88);
+  moveTo(4.9, 738, 310, 0.35, 726, 366);           // hover an auto marker
+  tl.fromTo('#f12-tip', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.25, ease: E }, 5.22);
+
+  /* ---- Scene 5 (5.0-6.0): hold; autos nudge slightly ---- */
+  var nudge = [[4, -3], [-3, 4], [5, 2], [2, 3], [-4, -2], [3, -4], [-2, 5], [-5, 1]];
+  for (var i = 0; i < 8; i++) {
+    tl.fromTo('#f12-m' + (i + 1), { x: 0, y: 0 }, { x: nudge[i][0], y: nudge[i][1], duration: 0.9, ease: 'power1.inOut', immediateRender: false }, 5.05 + i * 0.04);
+  }
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines['12-admin-rides-map'] = tl;
+})();
+</script>
+</template>

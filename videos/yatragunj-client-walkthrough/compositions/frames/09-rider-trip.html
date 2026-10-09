@@ -1,0 +1,300 @@
+<template>
+<style>
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: 'Noto Sans Devanagari', sans-serif; color: #101418; }
+#root * { box-sizing: border-box; }
+#f09-bg { position: absolute; inset: 0; background: #F2F4F6; }
+#f09-stage { position: absolute; inset: 0; }
+
+/* ---------- left column ---------- */
+#f09-eyebrow { position: absolute; left: 120px; top: 150px; height: 40px; padding: 0 16px 0 8px; border-radius: 999px; background: #F5B400; color: #0A5A2D; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: 0.08em; line-height: 1; }
+#f09-eyebrow img { width: 28px; height: 28px; border-radius: 7px; display: block; }
+#f09-headline { position: absolute; left: 120px; top: 210px; width: 680px; font-weight: 900; font-size: 64px; line-height: 1.1; letter-spacing: -0.02em; color: #101418; }
+.f09-bullet { position: absolute; left: 120px; width: 660px; height: 44px; display: flex; align-items: center; gap: 18px; font-weight: 700; font-size: 30px; line-height: 1; color: #101418; white-space: nowrap; }
+.f09-bullet .f09-tile { width: 44px; height: 44px; border-radius: 50%; background: #E6F4EC; display: flex; align-items: center; justify-content: center; flex: 0 0 44px; }
+.f09-bullet .f09-tile svg { width: 24px; height: 24px; stroke: #0F7B3F; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.f09-bullet .f09-arrow { width: 24px; height: 24px; margin: 0 -4px; stroke: #0F7B3F; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 24px; }
+#f09-b1 { top: 400px; } #f09-b2 { top: 492px; } #f09-b3 { top: 584px; }
+
+/* ---------- phone ---------- */
+#f09-phone { position: absolute; left: 1185px; top: 90px; width: 430px; height: 800px; border-radius: 48px; background: #101418; box-shadow: 0 24px 60px rgba(11,31,20,0.22); }
+#f09-screen { position: absolute; left: 12px; top: 12px; width: 406px; height: 776px; border-radius: 36px; overflow: hidden; background: #F2F4F6; }
+.f09-scr { position: absolute; inset: 0; background: #F2F4F6; }
+.f09-head { position: absolute; left: 0; top: 0; width: 406px; height: 150px; background: #0F7B3F; border-radius: 0 0 28px 28px; color: #fff; padding: 34px 22px 0 22px; }
+.f09-head .f09-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; opacity: 0.85; line-height: 1; }
+.f09-head .f09-title { font-size: 24px; font-weight: 900; line-height: 1.2; margin-top: 8px; white-space: nowrap; }
+.f09-head .f09-sub { font-size: 15px; font-weight: 400; line-height: 1; margin-top: 8px; display: flex; align-items: center; gap: 6px; opacity: 0.95; }
+.f09-head .f09-sub svg { width: 15px; height: 15px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.f09-head .f09-avatar { position: absolute; right: 22px; top: 48px; width: 46px; height: 46px; border-radius: 50%; background: #F5B400; color: #0A5A2D; font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.f09-steps { position: absolute; left: 16px; top: 168px; width: 374px; height: 32px; display: flex; gap: 6px; }
+.f09-step { flex: 1 1 0; height: 32px; border-radius: 999px; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 4px; border: 1.5px solid #E3E7EB; color: #8B939C; background: #fff; white-space: nowrap; }
+.f09-step svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.f09-step.done { background: #0F7B3F; border-color: #0F7B3F; color: #fff; }
+.f09-step.active { background: #101418; border-color: #101418; color: #fff; }
+.f09-card { position: absolute; left: 16px; width: 374px; background: #fff; border-radius: 18px; box-shadow: 0 6px 20px rgba(11,31,20,0.10); }
+.f09-label { font-size: 13px; font-weight: 700; color: #59616B; letter-spacing: 0.04em; line-height: 1; }
+.f09-btn { position: absolute; left: 16px; top: 690px; width: 374px; height: 56px; border-radius: 16px; background: #0F7B3F; color: #fff; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; line-height: 1; }
+
+/* screen A: code entry */
+#f09-codecard { top: 216px; height: 160px; padding: 18px 16px 0 16px; }
+#f09-boxes { position: absolute; left: 22px; top: 50px; display: flex; gap: 14px; }
+.f09-box { width: 64px; height: 72px; border-radius: 14px; border: 2px solid #E3E7EB; background: #F7F8F9; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 900; color: #101418; line-height: 1; }
+.f09-box span { display: block; }
+#f09-keys { position: absolute; left: 25px; top: 396px; width: 324px; display: grid; grid-template-columns: repeat(3, 100px); grid-auto-rows: 54px; gap: 12px; }
+.f09-key { border-radius: 12px; background: #fff; box-shadow: 0 2px 6px rgba(11,31,20,0.08); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: #101418; line-height: 1; position: relative; }
+.f09-key.blank { background: transparent; box-shadow: none; }
+.f09-key svg { width: 24px; height: 24px; stroke: #59616B; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* tap dot */
+.f09-tap { position: absolute; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.75); border: 2px solid #0F7B3F; box-shadow: 0 2px 8px rgba(11,31,20,0.25); pointer-events: none; }
+
+/* screen B: on trip */
+#f09-map { position: absolute; left: 16px; top: 216px; width: 374px; height: 300px; border-radius: 18px; overflow: hidden; background: #F7F7F4; box-shadow: 0 6px 20px rgba(11,31,20,0.10); }
+#f09-map svg { display: block; width: 374px; height: 300px; }
+#f09-tripcard { top: 536px; height: 128px; padding: 16px; }
+#f09-tripcard .f09-row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+#f09-tripcard .f09-big { font-size: 22px; font-weight: 900; color: #101418; line-height: 1.2; }
+#f09-tripcard .f09-small { font-size: 14px; color: #59616B; margin-top: 4px; line-height: 1.2; }
+#f09-tripcard .f09-pill { height: 32px; padding: 0 12px; border-radius: 999px; background: #E6F4EC; color: #0F7B3F; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+#f09-tripcard .f09-pill i { width: 8px; height: 8px; border-radius: 50%; background: #0F7B3F; display: block; }
+
+/* screen C: shared list */
+#f09-listcard { top: 216px; height: 404px; padding: 18px 16px 16px 16px; }
+.f09-pass { position: absolute; left: 16px; width: 342px; height: 64px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #E3E7EB; }
+.f09-pass .f09-av { width: 40px; height: 40px; border-radius: 50%; background: #E6F4EC; color: #0F7B3F; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: 0 0 40px; }
+.f09-pass .f09-nm { font-size: 16px; font-weight: 700; color: #101418; line-height: 1.2; }
+.f09-pass .f09-st { font-size: 13px; color: #59616B; line-height: 1.2; margin-top: 2px; }
+.f09-pass .f09-amt { margin-left: auto; font-size: 18px; font-weight: 900; color: #0F7B3F; }
+#f09-p1 { top: 44px; } #f09-p2 { top: 108px; } #f09-p3 { top: 172px; }
+#f09-collect { position: absolute; left: 16px; top: 256px; width: 342px; height: 48px; border-radius: 12px; background: #E6F4EC; color: #0A5A2D; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 10px; padding: 0 14px; }
+#f09-collect svg { width: 20px; height: 20px; stroke: #0F7B3F; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; margin-left: auto; }
+#f09-seats { position: absolute; left: 16px; top: 322px; width: 342px; display: flex; gap: 8px; }
+#f09-seats i { flex: 1 1 0; height: 14px; border-radius: 4px; background: #0F7B3F; display: block; }
+#f09-seatlabel { position: absolute; left: 16px; top: 346px; font-size: 12px; font-weight: 700; color: #59616B; letter-spacing: 0.04em; line-height: 1; }
+</style>
+
+<div data-layout-allow-overlap id="root" data-composition-id="09-rider-trip" data-width="1920" data-height="1080" data-duration="6.5">
+  <div data-layout-allow-overlap id="f09-bg" class="clip" data-start="0" data-duration="6.5" data-track-index="0"></div>
+
+  <div data-layout-allow-overlap id="f09-stage" class="clip" data-start="0" data-duration="6.5" data-track-index="1">
+
+    <!-- left column -->
+    <div data-layout-allow-overlap id="f09-eyebrow"><img src="assets/logo-rider.png" alt=""><span data-layout-allow-overlap>RIDER APP</span></div>
+    <div data-layout-allow-overlap id="f09-headline">Run the trip</div>
+
+    <div data-layout-allow-overlap class="f09-bullet" id="f09-b1">
+      <div data-layout-allow-overlap class="f09-tile"><svg data-layout-allow-overlap viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="44 13"/><path d="M8 12.5l2.8 2.8L16.2 9.6"/></svg></div>
+      <span data-layout-allow-overlap>Arrived</span><svg data-layout-allow-overlap class="f09-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      <span data-layout-allow-overlap>trip code</span><svg data-layout-allow-overlap class="f09-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      <span data-layout-allow-overlap>Start</span><svg data-layout-allow-overlap class="f09-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      <span data-layout-allow-overlap>End</span>
+    </div>
+    <div data-layout-allow-overlap class="f09-bullet" id="f09-b2">
+      <div data-layout-allow-overlap class="f09-tile"><svg data-layout-allow-overlap viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M3.5 19c0-3.2 2.5-5.2 5.5-5.2s5.5 2 5.5 5.2"/><path d="M15.8 18.6c.2-2.2 1.8-3.6 3.9-3.6 .9 0 1.6.2 2.2.6"/></svg></div>
+      <span data-layout-allow-overlap>Shared trips: several passengers, one auto</span>
+    </div>
+    <div data-layout-allow-overlap class="f09-bullet" id="f09-b3">
+      <div data-layout-allow-overlap class="f09-tile"><svg data-layout-allow-overlap viewBox="0 0 24 24"><rect x="2.5" y="5" width="16" height="11" rx="2.5"/><circle cx="10.5" cy="10.5" r="2.4"/><path d="M14 18.5l2.4 2.4 5.1-5.3"/></svg></div>
+      <span data-layout-allow-overlap>Collect the right amount from each</span>
+    </div>
+
+    <!-- phone -->
+    <div data-layout-allow-overlap id="f09-phone">
+      <div data-layout-allow-overlap id="f09-screen">
+
+        <!-- screen A: code entry -->
+        <div data-layout-allow-overlap class="f09-scr" id="f09-scrA" data-layout-allow-overlap>
+          <div data-layout-allow-overlap class="f09-head">
+            <div data-layout-allow-overlap class="f09-kicker">ACTIVE RIDE</div>
+            <div data-layout-allow-overlap class="f09-title">Sita Sharma</div>
+            <div data-layout-allow-overlap class="f09-sub"><svg data-layout-allow-overlap viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Dhamboji Chowk</div>
+            <div data-layout-allow-overlap class="f09-avatar">SS</div>
+          </div>
+          <div data-layout-allow-overlap class="f09-steps">
+            <div data-layout-allow-overlap class="f09-step done"><svg data-layout-allow-overlap viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Arrived</div>
+            <div data-layout-allow-overlap class="f09-step active">Code</div>
+            <div data-layout-allow-overlap class="f09-step">Start</div>
+            <div data-layout-allow-overlap class="f09-step">End</div>
+          </div>
+          <div data-layout-allow-overlap class="f09-card" id="f09-codecard">
+            <div data-layout-allow-overlap class="f09-label">TRIP CODE FROM PASSENGER</div>
+            <div data-layout-allow-overlap id="f09-boxes">
+              <div data-layout-allow-overlap class="f09-box" id="f09-box1"><span data-layout-allow-overlap id="f09-d1">4</span></div>
+              <div data-layout-allow-overlap class="f09-box" id="f09-box2"><span data-layout-allow-overlap id="f09-d2">8</span></div>
+              <div data-layout-allow-overlap class="f09-box" id="f09-box3"><span data-layout-allow-overlap id="f09-d3">2</span></div>
+              <div data-layout-allow-overlap class="f09-box" id="f09-box4"><span data-layout-allow-overlap id="f09-d4">1</span></div>
+            </div>
+          </div>
+          <div data-layout-allow-overlap id="f09-keys">
+            <div data-layout-allow-overlap class="f09-key" id="f09-k1">1</div><div data-layout-allow-overlap class="f09-key" id="f09-k2">2</div><div data-layout-allow-overlap class="f09-key" id="f09-k3">3</div>
+            <div data-layout-allow-overlap class="f09-key" id="f09-k4">4</div><div data-layout-allow-overlap class="f09-key" id="f09-k5">5</div><div data-layout-allow-overlap class="f09-key" id="f09-k6">6</div>
+            <div data-layout-allow-overlap class="f09-key" id="f09-k7" data-layout-allow-overlap>7</div><div data-layout-allow-overlap class="f09-key" id="f09-k8">8</div><div data-layout-allow-overlap class="f09-key" id="f09-k9">9</div>
+            <div data-layout-allow-overlap class="f09-key blank"></div><div data-layout-allow-overlap class="f09-key" id="f09-k0">0</div>
+            <div data-layout-allow-overlap class="f09-key"><svg data-layout-allow-overlap viewBox="0 0 24 24"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7 6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></div>
+          </div>
+          <div data-layout-allow-overlap class="f09-btn" id="f09-startbtn" data-layout-allow-overlap>Start trip</div>
+
+          <!-- tap dots, screen-relative: key 4 (x 25-125, y 462-516), key 8 (x 137-237, y 528-582), key 2 (x 137-237, y 396-450), key 1 (x 25-125, y 396-450), Start trip (y 690-746) -->
+          <div data-layout-allow-overlap class="f09-tap" id="f09-tap1" style="left:61px; top:475px;"></div>
+          <div data-layout-allow-overlap class="f09-tap" id="f09-tap2" style="left:173px; top:541px;"></div>
+          <div data-layout-allow-overlap class="f09-tap" id="f09-tap3" style="left:173px; top:409px;"></div>
+          <div data-layout-allow-overlap class="f09-tap" id="f09-tap4" style="left:61px; top:409px;"></div>
+          <div data-layout-allow-overlap class="f09-tap" id="f09-tap5" style="left:189px; top:704px;"></div>
+        </div>
+
+        <!-- screen B: on trip -->
+        <div data-layout-allow-overlap class="f09-scr" id="f09-scrB" data-layout-allow-overlap>
+          <div data-layout-allow-overlap class="f09-head">
+            <div data-layout-allow-overlap class="f09-kicker">ON TRIP</div>
+            <div data-layout-allow-overlap class="f09-title">Sita Sharma</div>
+            <div data-layout-allow-overlap class="f09-sub"><svg data-layout-allow-overlap viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Dhamboji Chowk</div>
+            <div data-layout-allow-overlap class="f09-avatar">SS</div>
+          </div>
+          <div data-layout-allow-overlap class="f09-steps">
+            <div data-layout-allow-overlap class="f09-step done"><svg data-layout-allow-overlap viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Arrived</div>
+            <div data-layout-allow-overlap class="f09-step done"><svg data-layout-allow-overlap viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Code</div>
+            <div data-layout-allow-overlap class="f09-step done"><svg data-layout-allow-overlap viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Start</div>
+            <div data-layout-allow-overlap class="f09-step active">End</div>
+          </div>
+          <div data-layout-allow-overlap id="f09-map">
+            <svg data-layout-allow-overlap viewBox="0 0 374 300">
+              <rect width="374" height="300" fill="#F7F7F4"/>
+              <ellipse cx="80" cy="60" rx="70" ry="42" fill="#E6F4EC"/>
+              <ellipse cx="310" cy="240" rx="80" ry="50" fill="#E6F4EC"/>
+              <g stroke="#D9DEE3" stroke-width="14" stroke-linecap="round" fill="none">
+                <path d="M-10 120H390"/><path d="M-10 210H390"/><path d="M120 -10V310"/><path d="M250 -10V310"/>
+              </g>
+              <g stroke="#D9DEE3" stroke-width="6" stroke-linecap="round" fill="none">
+                <path d="M30 -10V310"/><path d="M330 -10V310"/><path d="M-10 40H390"/><path d="M-10 270H390"/>
+              </g>
+              <path d="M60 230 H120 V120 H250 V60 H320" fill="none" stroke="#0F7B3F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="60" cy="230" r="11" fill="#0F7B3F" stroke="#fff" stroke-width="4"/>
+              <g transform="translate(320 60)">
+                <path d="M0 10s-13-11.5-13-22a13 13 0 0 1 26 0c0 10.5-13 22-13 22z" fill="#D32F2F" stroke="#fff" stroke-width="3"/>
+                <circle cx="0" cy="-12" r="4.5" fill="#fff"/>
+              </g>
+            </svg>
+          </div>
+          <div data-layout-allow-overlap class="f09-card" id="f09-tripcard" data-layout-allow-overlap>
+            <div data-layout-allow-overlap class="f09-label">TRIP IN PROGRESS</div>
+            <div data-layout-allow-overlap class="f09-row">
+              <div data-layout-allow-overlap>
+                <div data-layout-allow-overlap class="f09-big">Dhamboji Chowk</div>
+                <div data-layout-allow-overlap class="f09-small">to Bhrikuti Chowk</div>
+              </div>
+              <div data-layout-allow-overlap class="f09-pill"><i></i>On trip</div>
+            </div>
+          </div>
+          <div data-layout-allow-overlap class="f09-btn" id="f09-endbtn" data-layout-allow-overlap>End trip</div>
+        </div>
+
+        <!-- screen C: shared list -->
+        <div data-layout-allow-overlap class="f09-scr" id="f09-scrC">
+          <div data-layout-allow-overlap class="f09-head">
+            <div data-layout-allow-overlap class="f09-kicker">ON TRIP</div>
+            <div data-layout-allow-overlap class="f09-title">Shared trip · 4/4 seats</div>
+            <div data-layout-allow-overlap class="f09-sub"><svg data-layout-allow-overlap viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Dhamboji Chowk</div>
+          </div>
+          <div data-layout-allow-overlap class="f09-steps">
+            <div data-layout-allow-overlap class="f09-step done"><svg data-layout-allow-overlap viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Arrived</div>
+            <div data-layout-allow-overlap class="f09-step done"><svg data-layout-allow-overlap viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Code</div>
+            <div data-layout-allow-overlap class="f09-step done"><svg data-layout-allow-overlap viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Start</div>
+            <div data-layout-allow-overlap class="f09-step active">End</div>
+          </div>
+          <div data-layout-allow-overlap class="f09-card" id="f09-listcard">
+            <div data-layout-allow-overlap class="f09-label">PASSENGERS ON BOARD</div>
+            <div data-layout-allow-overlap class="f09-pass" id="f09-p1"><div data-layout-allow-overlap class="f09-av">SS</div><div data-layout-allow-overlap><div data-layout-allow-overlap class="f09-nm">Sita Sharma</div><div data-layout-allow-overlap class="f09-st">1 seat</div></div><div data-layout-allow-overlap class="f09-amt">Rs 25</div></div>
+            <div data-layout-allow-overlap class="f09-pass" id="f09-p2"><div data-layout-allow-overlap class="f09-av">BT</div><div data-layout-allow-overlap><div data-layout-allow-overlap class="f09-nm">Bikash Thapa</div><div data-layout-allow-overlap class="f09-st">2 seats</div></div><div data-layout-allow-overlap class="f09-amt">Rs 50</div></div>
+            <div data-layout-allow-overlap class="f09-pass" id="f09-p3"><div data-layout-allow-overlap class="f09-av">AK</div><div data-layout-allow-overlap><div data-layout-allow-overlap class="f09-nm">Anita K.C.</div><div data-layout-allow-overlap class="f09-st">1 seat</div></div><div data-layout-allow-overlap class="f09-amt">Rs 25</div></div>
+            <div data-layout-allow-overlap id="f09-collect"><span data-layout-allow-overlap>Collect Rs 25 from Sita</span><svg data-layout-allow-overlap viewBox="0 0 24 24"><path id="f09-collectcheck" d="M5 12.5l4.5 4.5L19 7.5" stroke-dasharray="24" stroke-dashoffset="24"/></svg></div>
+            <div data-layout-allow-overlap id="f09-seats"><i></i><i></i><i></i><i></i></div>
+            <div data-layout-allow-overlap id="f09-seatlabel">4 OF 4 SEATS FILLED</div>
+          </div>
+          <div data-layout-allow-overlap class="f09-btn" id="f09-endbtn2">End trip</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function () {
+  var id = "09-rider-trip";
+  var tl = gsap.timeline({ paused: true });
+
+  /* ---- Scene 1 (0.0-0.8): eyebrow + headline fade up, phone settles in on the code screen ---- */
+  tl.fromTo("#f09-phone", { x: 70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0);
+  tl.fromTo("#f09-eyebrow", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 0.05);
+  tl.fromTo("#f09-headline", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 0.12);
+
+  /* bullets: slide in from the left 24 px + fade, each on its Scene time */
+  var bullet = function (sel, at) {
+    tl.fromTo(sel, { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, at);
+  };
+
+  /* ---- Scene 2 (0.8-2.2): bullet 1; code 4-8-2-1 tapped in; Start trip pressed; steps advance ---- */
+  bullet("#f09-b1", 0.8);
+
+  /* tap dot: appears on the control, scales 1 -> 0.8 -> 1, fades 0.2 s after the press */
+  var tap = function (dotSel, at) {
+    tl.fromTo(dotSel, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, at);
+    tl.fromTo(dotSel, { scale: 1 }, { scale: 0.8, duration: 0.08, ease: "power2.in" }, at);
+    tl.to(dotSel, { scale: 1, duration: 0.1, ease: "power2.out" }, at + 0.08);
+    tl.to(dotSel, { opacity: 0, duration: 0.15, ease: "none" }, at + 0.38);
+  };
+  /* digit pop: pre-rendered digit revealed with a small spring, box border turns green */
+  var digit = function (n, at) {
+    tl.fromTo("#f09-d" + n, { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.2)" }, at);
+    tl.fromTo("#f09-box" + n, { borderColor: "#E3E7EB", backgroundColor: "#F7F8F9" }, { borderColor: "#0F7B3F", backgroundColor: "#FFFFFF", duration: 0.2, ease: "none" }, at);
+  };
+  var keyPress = function (sel, at) {
+    tl.fromTo(sel, { scale: 1 }, { scale: 0.94, duration: 0.08, ease: "power2.in" }, at);
+    tl.to(sel, { scale: 1, duration: 0.12, ease: "power2.out" }, at + 0.08);
+  };
+
+  var taps = [0.95, 1.12, 1.29, 1.46];
+  var keys = ["#f09-k4", "#f09-k8", "#f09-k2", "#f09-k1"];
+  for (var i = 0; i < 4; i++) {
+    tap("#f09-tap" + (i + 1), taps[i]);
+    keyPress(keys[i], taps[i]);
+    digit(i + 1, taps[i] + 0.06);
+  }
+
+  /* Start trip: tap dot + press dip with spring release */
+  tap("#f09-tap5", 1.72);
+  tl.fromTo("#f09-startbtn", { scale: 1 }, { scale: 0.96, duration: 0.08, ease: "power2.in" }, 1.72);
+  tl.to("#f09-startbtn", { scale: 1, duration: 0.16, ease: "back.out(3)" }, 1.8);
+
+  /* screen A -> screen B: stacked-layer cross-fade; the steps now read Start done / "On trip" */
+  tl.fromTo("#f09-scrB", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 1.92);
+
+  /* ---- Scene 3 (2.2-3.6): bullet 2; screen advances to the shared list, passenger rows slide in ---- */
+  bullet("#f09-b2", 2.2);
+  tl.fromTo("#f09-scrC", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 2.5);
+  tl.fromTo("#f09-p1", { x: 34, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 2.78);
+  tl.fromTo("#f09-p2", { x: 34, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 2.94);
+  tl.fromTo("#f09-p3", { x: 34, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 3.10);
+  tl.fromTo("#f09-seats i", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.25, ease: "power2.out", stagger: 0.07 }, 3.2);
+  tl.fromTo("#f09-seatlabel", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 3.3);
+
+  /* ---- Scene 4 (3.6-5.0): bullet 3; the collect line slides up at the bottom of the card, its check draws ---- */
+  bullet("#f09-b3", 3.6);
+  tl.fromTo("#f09-collect", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 3.95);
+  tl.fromTo("#f09-collectcheck", { strokeDashoffset: 24 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 4.3);
+
+  /* ---- Scene 5 (5.0-6.0): hold; pad the timeline to the frame duration ---- */
+  tl.to({}, { duration: 0 }, 6);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines[id] = tl;
+})();
+</script>
+</template>

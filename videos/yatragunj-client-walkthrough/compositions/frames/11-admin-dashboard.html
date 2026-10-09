@@ -1,0 +1,383 @@
+<template>
+<style>
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+#root {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  color: #101418;
+  -webkit-font-smoothing: antialiased;
+}
+#root * { box-sizing: border-box; }
+.clip { position: absolute; inset: 0; }
+#f11-bg { background: #F2F4F6; }
+
+/* ---------- left text column ---------- */
+#f11-chip {
+  position: absolute; left: 120px; top: 150px;
+  height: 40px; padding: 0 16px; border-radius: 999px;
+  background: #101418; color: #FFFFFF;
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 700; font-size: 18px; letter-spacing: 0.08em; line-height: 1;
+}
+#f11-chip svg { display: block; }
+#f11-headline {
+  position: absolute; left: 120px; top: 210px; width: 680px;
+  font-weight: 900; font-size: 64px; line-height: 1.08; letter-spacing: -0.02em; color: #101418;
+}
+.f11-bullet {
+  position: absolute; left: 120px; width: 640px; height: 44px;
+  display: flex; align-items: center; gap: 18px;
+}
+.f11-bullet .f11-tile {
+  width: 44px; height: 44px; border-radius: 50%; background: #E6F4EC; flex: none;
+  display: flex; align-items: center; justify-content: center; color: #0F7B3F;
+}
+.f11-bullet .f11-tile svg { display: block; }
+.f11-bullet span { font-weight: 700; font-size: 30px; line-height: 1; white-space: nowrap; color: #101418; }
+#f11-b1 { top: 400px; }
+#f11-b2 { top: 492px; }
+#f11-b3 { top: 584px; }
+
+/* ---------- browser window ---------- */
+#f11-browser {
+  position: absolute; left: 860px; top: 150px; width: 1000px; height: 640px;
+  border-radius: 14px; overflow: hidden; background: #FFFFFF;
+  box-shadow: 0 18px 50px rgba(11,31,20,0.16), 0 6px 20px rgba(11,31,20,0.10);
+  transform-origin: 50% 50%;
+}
+#f11-titlebar {
+  position: absolute; left: 0; top: 0; width: 1000px; height: 44px; background: #101418;
+}
+.f11-dot { position: absolute; top: 17px; width: 10px; height: 10px; border-radius: 50%; }
+#f11-urlpill {
+  position: absolute; left: 370px; top: 9px; width: 260px; height: 26px; border-radius: 13px;
+  background: #2A2F35; color: rgba(255,255,255,0.85);
+  font-size: 13px; font-weight: 400; line-height: 26px; text-align: center; letter-spacing: 0.01em;
+}
+#f11-sidebar {
+  position: absolute; left: 0; top: 44px; width: 180px; height: 596px; background: #0A5A2D;
+}
+#f11-sb-head {
+  position: absolute; left: 16px; top: 18px; display: flex; align-items: center; gap: 10px;
+  color: #FFFFFF; font-weight: 900; font-size: 15px; line-height: 1; white-space: nowrap;
+}
+#f11-sb-head img { width: 28px; height: 28px; border-radius: 7px; display: block; }
+.f11-nav {
+  position: absolute; left: 12px; width: 156px; height: 34px; border-radius: 8px; padding: 0 12px;
+  display: flex; align-items: center; color: rgba(255,255,255,0.8); font-size: 14px; font-weight: 700; line-height: 1;
+}
+.f11-nav.f11-nav-on { background: rgba(255,255,255,0.2); color: #FFFFFF; }
+#f11-page {
+  position: absolute; left: 180px; top: 44px; width: 820px; height: 596px; background: #F2F4F6;
+}
+#f11-page-title {
+  position: absolute; left: 24px; top: 18px; font-weight: 900; font-size: 22px; line-height: 1; color: #101418;
+}
+#f11-live {
+  position: absolute; right: 24px; top: 16px; height: 26px; padding: 0 12px 0 10px; border-radius: 999px;
+  background: #E6F4EC; color: #0F7B3F; font-size: 12px; font-weight: 700; line-height: 26px; letter-spacing: 0.04em;
+  display: flex; align-items: center; gap: 6px;
+}
+#f11-live i { width: 8px; height: 8px; border-radius: 50%; background: #0F7B3F; display: block; }
+
+.f11-card {
+  position: absolute; background: #FFFFFF; border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(11,31,20,0.07);
+}
+.f11-kpi { top: 60px; width: 378px; height: 104px; border-radius: 18px; }
+#f11-kpi1 { left: 24px; }
+#f11-kpi2 { left: 418px; }
+.f11-kpi-label { position: absolute; left: 20px; top: 16px; font-size: 14px; font-weight: 700; color: #59616B; line-height: 1; }
+.f11-kpi-val {
+  position: absolute; left: 20px; top: 40px; font-size: 48px; font-weight: 900; line-height: 1; color: #0F7B3F;
+  font-variant-numeric: tabular-nums; width: 120px; transform-origin: left center; display: inline-block;
+}
+.f11-kpi-ico {
+  position: absolute; right: 20px; top: 30px; width: 44px; height: 44px; border-radius: 12px; background: #E6F4EC;
+  display: flex; align-items: center; justify-content: center; color: #0F7B3F;
+}
+
+.f11-stat { top: 178px; width: 184px; height: 70px; }
+#f11-s1 { left: 24px; } #f11-s2 { left: 220px; } #f11-s3 { left: 416px; } #f11-s4 { left: 612px; }
+.f11-stat-label { position: absolute; left: 16px; top: 14px; font-size: 12px; font-weight: 700; color: #59616B; line-height: 1; letter-spacing: 0.02em; }
+.f11-stat-val {
+  position: absolute; left: 16px; top: 34px; font-size: 26px; font-weight: 900; line-height: 1; color: #101418;
+  font-variant-numeric: tabular-nums; width: 80px; transform-origin: left center; display: inline-block;
+}
+
+#f11-fares { left: 24px; top: 260px; width: 772px; height: 44px; display: flex; align-items: center; padding: 0 20px; }
+.f11-fare { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.f11-fare b { font-size: 13px; font-weight: 700; color: #59616B; }
+.f11-fare strong { font-size: 16px; font-weight: 900; color: #101418; font-variant-numeric: tabular-nums; }
+.f11-fare-sep { width: 4px; height: 4px; border-radius: 50%; background: #8B939C; margin: 0 18px; }
+
+#f11-chart { left: 24px; top: 316px; width: 460px; height: 256px; }
+.f11-card-title { position: absolute; left: 20px; top: 16px; font-size: 14px; font-weight: 700; color: #101418; line-height: 1; }
+#f11-bars { position: absolute; left: 20px; top: 52px; width: 420px; height: 150px; display: flex; align-items: flex-end; justify-content: space-between; }
+.f11-bar { width: 40px; border-radius: 6px 6px 3px 3px; background: #0F7B3F; opacity: 0.45; transform-origin: bottom center; }
+.f11-bar:last-child { opacity: 1; }
+#f11-baseline { position: absolute; left: 20px; top: 202px; width: 420px; height: 1.5px; background: #E3E7EB; }
+#f11-days { position: absolute; left: 20px; top: 212px; width: 420px; display: flex; justify-content: space-between; }
+#f11-days span { width: 40px; text-align: center; font-size: 13px; font-weight: 700; color: #8B939C; line-height: 1; }
+
+#f11-list { left: 496px; top: 316px; width: 300px; height: 256px; }
+.f11-row { position: absolute; left: 16px; width: 268px; height: 76px; display: flex; align-items: center; gap: 12px; }
+#f11-r1 { top: 48px; }
+#f11-r2 { top: 132px; }
+.f11-avatar { width: 40px; height: 40px; border-radius: 50%; background: #E6F4EC; color: #0F7B3F; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex: none; }
+.f11-row-text { display: flex; flex-direction: column; gap: 6px; }
+.f11-row-name { font-size: 14px; font-weight: 900; color: #101418; line-height: 1; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.f11-row-name svg { display: block; }
+.f11-row-status { display: inline-flex; align-items: center; height: 20px; padding: 0 9px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1; width: max-content; }
+.f11-st-trip { background: #E6F4EC; color: #0F7B3F; }
+.f11-st-coming { background: rgba(245,180,0,0.22); color: #7A5A00; }
+
+#f11-cursor { position: absolute; left: 0; top: 0; width: 22px; height: 22px; transform-origin: 0 0; }
+#f11-cursor svg { display: block; }
+</style>
+
+<div id="root" data-composition-id="11-admin-dashboard" data-width="1920" data-height="1080" data-duration="6.5">
+  <div id="f11-bg" class="clip" data-start="0" data-duration="6.5" data-track-index="0"></div>
+
+  <div id="f11-content" class="clip" data-start="0" data-duration="6.5" data-track-index="1">
+
+    <!-- eyebrow chip -->
+    <div id="f11-chip">
+      <svg width="18" height="16" viewBox="0 0 18 16" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="16" height="14" rx="3" stroke="#FFFFFF" stroke-width="1.6"/>
+        <line x1="1" y1="5.2" x2="17" y2="5.2" stroke="#FFFFFF" stroke-width="1.6"/>
+        <circle cx="4" cy="3.1" r="0.9" fill="#FFFFFF"/><circle cx="6.6" cy="3.1" r="0.9" fill="#FFFFFF"/>
+      </svg>
+      <span>ADMIN PANEL</span>
+    </div>
+
+    <div id="f11-headline">Dashboard at a glance</div>
+
+    <div id="f11-b1" class="f11-bullet">
+      <div class="f11-tile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+          <path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span>Autos online and rides happening now</span>
+    </div>
+    <div id="f11-b2" class="f11-bullet">
+      <div class="f11-tile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="2"/>
+          <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <rect x="7" y="13" width="4" height="4" rx="1" fill="currentColor"/>
+        </svg>
+      </div>
+      <span>Today's numbers and fares</span>
+    </div>
+    <div id="f11-b3" class="f11-bullet">
+      <div class="f11-tile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 20h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M4 15l5-6 4 4 7-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 5h4v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span>7-day trend</span>
+    </div>
+
+    <!-- browser window -->
+    <div id="f11-browser">
+      <div id="f11-titlebar">
+        <div class="f11-dot" style="left:16px;background:#FF5F57"></div>
+        <div class="f11-dot" style="left:32px;background:#FEBC2E"></div>
+        <div class="f11-dot" style="left:48px;background:#28C840"></div>
+        <div id="f11-urlpill">admin.yatragunj.app</div>
+      </div>
+
+      <div id="f11-sidebar">
+        <div id="f11-sb-head"><img src="assets/logo.png" alt=""><span>Yatragunj Admin</span></div>
+        <div class="f11-nav f11-nav-on" style="top:70px">Dashboard</div>
+        <div class="f11-nav" style="top:106px">SOS</div>
+        <div class="f11-nav" style="top:142px">Rides</div>
+        <div class="f11-nav" style="top:178px">People</div>
+        <div class="f11-nav" style="top:214px">Riders</div>
+        <div class="f11-nav" style="top:250px">Fares</div>
+        <div class="f11-nav" style="top:286px">Insights</div>
+        <div class="f11-nav" style="top:322px">Live map</div>
+        <div class="f11-nav" style="top:358px">Support</div>
+      </div>
+
+      <div id="f11-page">
+        <div id="f11-page-title">Dashboard</div>
+        <div id="f11-live"><i></i>Live</div>
+
+        <!-- KPI cards -->
+        <div id="f11-kpi1" class="f11-card f11-kpi">
+          <div class="f11-kpi-label">Autos online now</div>
+          <div class="f11-kpi-val" id="f11-v-autos">0</div>
+          <div class="f11-kpi-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+              <path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div id="f11-kpi2" class="f11-card f11-kpi">
+          <div class="f11-kpi-label">Rides happening now</div>
+          <div class="f11-kpi-val" id="f11-v-rides">0</div>
+          <div class="f11-kpi-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 15l1.4-5A2 2 0 0 1 7.3 8.5h9.4a2 2 0 0 1 1.9 1.5L20 15v4a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1h-9v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="7.5" cy="15" r="1.3" fill="currentColor"/><circle cx="16.5" cy="15" r="1.3" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- small stats -->
+        <div id="f11-s1" class="f11-card f11-stat"><div class="f11-stat-label">Requested</div><div class="f11-stat-val" id="f11-v-req">0</div></div>
+        <div id="f11-s2" class="f11-card f11-stat"><div class="f11-stat-label">Completed</div><div class="f11-stat-val" id="f11-v-comp">0</div></div>
+        <div id="f11-s3" class="f11-card f11-stat"><div class="f11-stat-label">Cancelled</div><div class="f11-stat-val" id="f11-v-canc">0</div></div>
+        <div id="f11-s4" class="f11-card f11-stat"><div class="f11-stat-label">No auto</div><div class="f11-stat-val" id="f11-v-noauto">0</div></div>
+
+        <!-- fares strip -->
+        <div id="f11-fares" class="f11-card">
+          <div class="f11-fare"><b>Fares</b><strong>Rs <span id="f11-v-fares">0</span></strong></div>
+          <div class="f11-fare-sep"></div>
+          <div class="f11-fare"><b>Commission</b><strong>Rs <span id="f11-v-comm">0</span></strong></div>
+          <div class="f11-fare-sep"></div>
+          <div class="f11-fare"><b>Paid online</b><strong>Rs <span id="f11-v-paid">0</span></strong></div>
+        </div>
+
+        <!-- 7-day chart -->
+        <div id="f11-chart" class="f11-card">
+          <div class="f11-card-title">Rides · last 7 days</div>
+          <div id="f11-baseline"></div>
+          <div id="f11-bars">
+            <div class="f11-bar" style="height:64px"></div>
+            <div class="f11-bar" style="height:88px"></div>
+            <div class="f11-bar" style="height:76px"></div>
+            <div class="f11-bar" style="height:112px"></div>
+            <div class="f11-bar" style="height:98px"></div>
+            <div class="f11-bar" style="height:134px"></div>
+            <div class="f11-bar" style="height:150px"></div>
+          </div>
+          <div id="f11-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        </div>
+
+        <!-- rides now list -->
+        <div id="f11-list" class="f11-card">
+          <div class="f11-card-title">Rides happening now</div>
+          <div id="f11-r1" class="f11-row">
+            <div class="f11-avatar">RB</div>
+            <div class="f11-row-text">
+              <div class="f11-row-name">Ram B.
+                <svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6h11M8 2l4 4-4 4" stroke="#8B939C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Bheri Hospital</div>
+              <div class="f11-row-status f11-st-trip">On trip</div>
+            </div>
+          </div>
+          <div id="f11-r2" class="f11-row">
+            <div class="f11-avatar">SK</div>
+            <div class="f11-row-text">
+              <div class="f11-row-name">Sita K.
+                <svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M1 6h11M8 2l4 4-4 4" stroke="#8B939C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Bus Park</div>
+              <div class="f11-row-status f11-st-coming">Coming</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- cursor (browser-local coordinates) -->
+      <div id="f11-cursor">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+          <path d="M4 2 L4 18.5 L8.4 14.3 L11.3 21 L14 19.8 L11.2 13.2 L17.2 13.2 Z" fill="#101418" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function () {
+  var tl = gsap.timeline({ paused: true });
+  window.__timelines = window.__timelines || {};
+  window.__timelines["11-admin-dashboard"] = tl;
+
+  var q = function (s) { return document.querySelector(s); };
+  var qa = function (s) { return document.querySelectorAll(s); };
+
+  // deterministic thousands formatter (no locale dependency)
+  function fmt(n) {
+    var s = String(n), out = "";
+    while (s.length > 3) { out = "," + s.slice(-3) + out; s = s.slice(0, -3); }
+    return s + out;
+  }
+  // counting-dynamic-scale: numeric proxy tweened with fromTo, text written in onUpdate (O(1)),
+  // paired transform-scale growth on the same ease / duration / position.
+  function countUp(el, target, at, dur, startScale) {
+    var st = { v: 0 };
+    tl.fromTo(st, { v: 0 }, { v: target, duration: dur, ease: "power3.out",
+      onUpdate: function () { el.textContent = fmt(Math.round(st.v)); } }, at);
+    if (startScale) {
+      tl.fromTo(el, { scale: startScale }, { scale: 1, duration: dur, ease: "power3.out" }, at);
+    }
+  }
+
+  // ---- Scene 1 (0.0-0.8s): chip + headline fade up; browser rises in ----
+  tl.fromTo("#f11-chip", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0);
+  tl.fromTo("#f11-headline", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.08);
+  tl.fromTo("#f11-browser", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, 0.02);
+  // very slow continuous push-in under the whole shot (blueprint camera)
+  tl.to("#f11-browser", { scale: 1.025, duration: 5.0, ease: "none" }, 1.0);
+
+  // cursor arrives beside the highlighted nav item and dips (click)
+  tl.fromTo("#f11-cursor", { opacity: 0, x: 118, y: 150 }, { opacity: 1, x: 118, y: 134, duration: 0.3, ease: "power2.out" }, 0.9);
+  tl.to("#f11-cursor", { scale: 0.9, duration: 0.1, ease: "power1.in" }, 1.2);
+  tl.to("#f11-cursor", { scale: 1, duration: 0.14, ease: "power1.out" }, 1.3);
+
+  // ---- Scene 2 (0.8-2.2s): bullet 1; two KPI cards pop in with count-ups ----
+  tl.fromTo("#f11-b1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.8);
+  tl.fromTo("#f11-kpi1", { opacity: 0, scale: 0.9, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 0.9);
+  tl.fromTo("#f11-kpi2", { opacity: 0, scale: 0.9, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 1.0);
+  countUp(q("#f11-v-autos"), 14, 0.95, 1.2, 0.5);
+  countUp(q("#f11-v-rides"), 6, 0.95, 1.2, 0.5);
+  // cursor glides to the first KPI card
+  tl.to("#f11-cursor", { x: 480, y: 170, duration: 0.5, ease: "power2.inOut" }, 1.9);
+
+  // ---- Scene 3 (2.2-3.6s): bullet 2; four small stats pop; fares strip ----
+  tl.fromTo("#f11-b2", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 2.2);
+  tl.fromTo(["#f11-s1", "#f11-s2", "#f11-s3", "#f11-s4"], { opacity: 0, scale: 0.9, y: 10 },
+    { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.6)", stagger: 0.08 }, 2.3);
+  countUp(q("#f11-v-req"), 58, 2.35, 1.0, 0.6);
+  countUp(q("#f11-v-comp"), 51, 2.43, 1.0, 0.6);
+  countUp(q("#f11-v-canc"), 4, 2.51, 1.0, 0.6);
+  countUp(q("#f11-v-noauto"), 3, 2.59, 1.0, 0.6);
+  tl.fromTo("#f11-fares", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.95);
+  countUp(q("#f11-v-fares"), 3420, 3.0, 0.6, 0);
+  countUp(q("#f11-v-comm"), 342, 3.0, 0.6, 0);
+  countUp(q("#f11-v-paid"), 980, 3.0, 0.6, 0);
+
+  // ---- Scene 4 (3.6-5.0s): bullet 3; chart bars grow (stat-bars-and-fills: scaleY from bottom); list slides in ----
+  tl.fromTo("#f11-b3", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 3.6);
+  tl.fromTo("#f11-chart", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.65);
+  tl.fromTo(qa(".f11-bar"), { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "power3.out", stagger: 0.08 }, 3.8);
+  tl.fromTo(qa("#f11-days span"), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", stagger: 0.08 }, 3.85);
+  tl.to("#f11-cursor", { x: 430, y: 520, duration: 0.5, ease: "power2.inOut" }, 3.7);
+  tl.fromTo("#f11-list", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 3.95);
+  tl.fromTo("#f11-r1", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 4.2);
+  tl.fromTo("#f11-r2", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 4.4);
+
+  // ---- Scene 5 (5.0-6.0s): hold; cursor drifts to rest ----
+  tl.to("#f11-cursor", { x: 655, y: 600, duration: 0.9, ease: "power1.inOut" }, 5.0);
+})();
+</script>
+</template>

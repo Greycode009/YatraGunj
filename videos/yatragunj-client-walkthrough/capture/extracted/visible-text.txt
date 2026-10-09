@@ -1,0 +1,52 @@
+YATRAGUNJ (यात्रागञ्ज) — a complete auto-rickshaw / e-rickshaw booking platform for Nepalgunj, Nepal.
+Three products: Passenger app (Android), Rider app (Android, for drivers), Admin panel (web).
+
+PRODUCT FACTS (use only these):
+
+PASSENGER APP
+- Book in 3 taps: drop a pin for pickup and destination (landmark text optional), see distance / time / suggested fare, offer your own price within a range (− / +), or pick Shared (fixed price per seat, 1–3 seats).
+- Offers: nearby riders send offers (price, rating, minutes away, plate); the passenger accepts one. Live map shows the auto coming. A 4-digit trip code is told to the rider to start the trip.
+- Safety: SOS button (alerts admin support + SMS to the emergency contact with a live link), Share trip (public live-tracking link), emergency contact in settings.
+- Payment: Cash, eSewa or Khalti; online payments are verified with the gateway; receipt with route, distance, time, fare, rider & plate; shareable.
+- History & extras: My rides, ratings, Home / Work saved places + recent destinations, Report a problem (support tickets with replies), Nepali + English, push notifications.
+
+RIDER APP
+- Registration: details, vehicle (plate, seats), document photos (licence, bluebook, auto) → admin review → approved. Status shown in the app.
+- Go online / offline; GPS shared while online. Ride requests near you with a countdown: Accept or Counter offer with your price.
+- Trip flow: I've arrived → enter the passenger's trip code → Start → End. Shared trips: several passengers in one auto, each with their own steps and "Collect Rs X from …".
+- Earnings: today / 7 days / rides, daily chart, ride list. Wallet: balance with Yatragunj (commission on cash rides, online fares credited), pay dues via eSewa / Khalti.
+- Ratings both ways, cancellation rules (free before accepting, no-show after waiting 5 min), SOS, Report a problem, Nepali + English.
+
+ADMIN PANEL (web)
+- Dashboard: autos online now, rides happening now, today's requested / completed / cancelled / no-auto, fares, commission, paid online, 7-day chart.
+- Rides: filter Live / Completed / Cancelled / No auto, by date; ride detail with map, timeline, offers, ratings; "End this ride" for stuck rides.
+- Live map: every online auto with name, phone, plate.
+- Riders: review queue — view documents, approve / reject with a reason, suspend / reinstate.
+- Fares: edit base fare, per-km, per-minute, minimum, offer range and commission % in rupees with a live example.
+- People: search by phone / name, stats, block / unblock; wallet view with manual cash settlement.
+- SOS desk: red banner on every page, alerts with location and ride, acknowledge / resolve.
+- Support: tickets from passengers and riders, reply (push notification to the phone), close.
+- Insights: cancellation reasons, top cancellers, people on a break, lowest ratings.
+
+PLATFORM
+- API: Node.js / Express + TypeScript, realtime with Socket.IO; PostgreSQL + PostGIS (geo queries) on Supabase; Redis (BullMQ jobs, rate limits, OTP); file storage for documents.
+- Login by phone + SMS OTP (Sparrow SMS). Push notifications (Expo). Payments: eSewa and Khalti, verified server-side. Nepali default + English.
+- Deployment: Docker; demo hosted on Render; Android APKs built with Expo EAS. Automated tests: 117 unit + 63 end-to-end.
+
+SCENE TEXT (headline / bullets — use exactly):
+1 INTRO: "Yatragunj" / "Auto-rickshaw booking for Nepalgunj" / "Passenger app · Rider app · Admin panel"
+2 OVERVIEW: headline "One platform, three apps" — columns: "Passenger app — book an auto in 3 taps", "Rider app — get rides, earn, get paid", "Admin panel — run the whole operation"; centre: "Realtime API"
+3 PASSENGER / "Book an auto in 3 taps": • Drop a pin for pickup and destination • Offer your price — or choose Shared, per seat • Distance, time and suggested fare before you book
+4 PASSENGER / "Offers from nearby riders": • Riders send offers: price, rating, minutes away • Verified rider and plate shown • Live map and a 4-digit trip code
+5 PASSENGER / "Safe trip, easy payment": • SOS alerts support and your emergency contact • Share a live tracking link with family • Pay by cash, eSewa or Khalti — with a receipt
+6 PASSENGER / "Everything a regular needs": • Home / Work shortcuts and recent places • Ride history and ratings • Report a problem — answered in the app
+7 RIDER / "Register once, get approved": • Details, vehicle and document photos • Admin reviews and approves • Status shown in the app
+8 RIDER / "Go online, get requests": • Requests near you, with a countdown • Accept, or counter-offer your price • Passenger details once accepted
+9 RIDER / "Run the trip": • Arrived → trip code → Start → End • Shared trips: several passengers, one auto • Collect the right amount from each
+10 RIDER / "Earnings and wallet": • Today, 7 days and every ride • Commission tracked automatically • Pay dues via eSewa or Khalti
+11 ADMIN / "Dashboard at a glance": • Autos online and rides happening now • Today's numbers and fares • 7-day trend
+12 ADMIN / "Rides and live map": • Every ride: map, timeline, offers, ratings • Filter live, completed, cancelled • End a stuck ride in one click
+13 ADMIN / "Riders and fares": • Document review: approve, reject, suspend • Fare rules in rupees with a live example • Commission percentage per ride type
+14 ADMIN / "People, SOS and support": • Search people, block or unblock • SOS desk with location and ride • Support tickets with push replies
+15 PLATFORM / "Built to run in Nepal": • Phone + SMS login, Nepali and English • eSewa and Khalti verified server-side • Realtime, PostGIS geo search, push notifications
+16 END: "Yatragunj" / "Ready for Nepalgunj" / "Demo build available today"

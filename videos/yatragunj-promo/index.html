@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" integrity="sha384-sG0Hv1tP1lZCk9KQmrIbY/XNwi+OY84GQqhMscbnsoBFqAz8KNCil1kvfL3Hbbk2" crossorigin="anonymous"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #F2F4F6;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-ktbm" id="root" data-composition-id="main" data-start="0" data-duration="30.5" data-width="1080" data-height="1920">
+      <div data-hf-id="hf-uysd" id="el-01-logo-intro" class="scene" data-composition-id="01-logo-intro" data-composition-src="compositions/frames/01-logo-intro.html" data-start="0" data-duration="3.5" data-track-index="0"></div>
+
+      <div data-hf-id="hf-amsh" id="el-02-drop-pin" class="scene" data-composition-id="02-drop-pin" data-composition-src="compositions/frames/02-drop-pin.html" data-start="3" data-duration="4.6" data-track-index="1"></div>
+
+      <div data-hf-id="hf-i756" id="el-03-your-price" class="scene" data-composition-id="03-your-price" data-composition-src="compositions/frames/03-your-price.html" data-start="7" data-duration="4.5" data-track-index="0"></div>
+
+      <div data-hf-id="hf-vubw" id="el-04-nearby-riders" class="scene" data-composition-id="04-nearby-riders" data-composition-src="compositions/frames/04-nearby-riders.html" data-start="11" data-duration="4.6" data-track-index="1"></div>
+
+      <div data-hf-id="hf-x8x1" id="el-05-share-auto" class="scene" data-composition-id="05-share-auto" data-composition-src="compositions/frames/05-share-auto.html" data-start="15" data-duration="4.5" data-track-index="0"></div>
+
+      <div data-hf-id="hf-wl7p" id="el-06-family-follow" class="scene" data-composition-id="06-family-follow" data-composition-src="compositions/frames/06-family-follow.html" data-start="19" data-duration="4.6" data-track-index="1"></div>
+
+      <div data-hf-id="hf-0uio" id="el-07-pay-receipt" class="scene" data-composition-id="07-pay-receipt" data-composition-src="compositions/frames/07-pay-receipt.html" data-start="23" data-duration="4.5" data-track-index="0"></div>
+
+      <div data-hf-id="hf-9eri" id="el-08-end-card" class="scene" data-composition-id="08-end-card" data-composition-src="compositions/frames/08-end-card.html" data-start="27" data-duration="3.5" data-track-index="1"></div>
+
+      <!-- BGM -->
+      <audio data-hf-id="hf-gv8i" id="el-bgm" src="assets/bgm.mp3" data-start="0" data-duration="30.5" data-track-index="11" data-volume="0.251189"></audio>
+
+      <!-- SFX -->
+      <audio data-hf-id="hf-er3r" id="el-sfx-0" src="assets/sfx/whoosh.wav" data-start="0" data-duration="0.18" data-track-index="20" data-volume="0.5"></audio>
+      <audio data-hf-id="hf-w52y" id="el-sfx-1" src="assets/sfx/sparkle.wav" data-start="0.05" data-duration="1.3" data-track-index="21" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-hy9x" id="el-sfx-2" src="assets/sfx/pop.wav" data-start="0.9" data-duration="0.381" data-track-index="22" data-volume="0.4"></audio>
+      <audio data-hf-id="hf-uhpf" id="el-sfx-3" src="assets/sfx/whoosh.wav" data-start="3" data-duration="0.18" data-track-index="23" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-i7y4" id="el-sfx-4" src="assets/sfx/plop.wav" data-start="4.75" data-duration="0.479" data-track-index="24" data-volume="0.6"></audio>
+      <audio data-hf-id="hf-kkjz" id="el-sfx-5" src="assets/sfx/whoosh.wav" data-start="5.2" data-duration="0.18" data-track-index="25" data-volume="0.4"></audio>
+      <audio data-hf-id="hf-r3v8" id="el-sfx-6" src="assets/sfx/tap.wav" data-start="6" data-duration="0.199" data-track-index="26" data-volume="0.7"></audio>
+      <audio data-hf-id="hf-n9yl" id="el-sfx-7" src="assets/sfx/whoosh.wav" data-start="8.3" data-duration="0.18" data-track-index="27" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-4yyt" id="el-sfx-8" src="assets/sfx/tap.wav" data-start="9" data-duration="0.199" data-track-index="28" data-volume="0.7"></audio>
+      <audio data-hf-id="hf-fgvs" id="el-sfx-9" src="assets/sfx/pop.wav" data-start="9.08" data-duration="0.381" data-track-index="29" data-volume="0.5"></audio>
+      <audio data-hf-id="hf-4n6b" id="el-sfx-10" src="assets/sfx/whoosh.wav" data-start="12.3" data-duration="0.18" data-track-index="30" data-volume="0.45"></audio>
+      <audio data-hf-id="hf-aacs" id="el-sfx-11" src="assets/sfx/whoosh.wav" data-start="13.1" data-duration="0.18" data-track-index="31" data-volume="0.45"></audio>
+      <audio data-hf-id="hf-t6tn" id="el-sfx-12" src="assets/sfx/tap.wav" data-start="13.85" data-duration="0.199" data-track-index="32" data-volume="0.7"></audio>
+      <audio data-hf-id="hf-ox9t" id="el-sfx-13" src="assets/sfx/check.wav" data-start="13.95" data-duration="0.237" data-track-index="33" data-volume="0.6"></audio>
+      <audio data-hf-id="hf-jj5a" id="el-sfx-14" src="assets/sfx/success.wav" data-start="14" data-duration="1.1" data-track-index="34" data-volume="0.45"></audio>
+      <audio data-hf-id="hf-g4ws" id="el-sfx-15" src="assets/sfx/whoosh.wav" data-start="15.75" data-duration="0.18" data-track-index="35" data-volume="0.4"></audio>
+      <audio data-hf-id="hf-8ebp" id="el-sfx-16" src="assets/sfx/tap.wav" data-start="16.4" data-duration="0.199" data-track-index="36" data-volume="0.7"></audio>
+      <audio data-hf-id="hf-k5wv" id="el-sfx-17" src="assets/sfx/pop.wav" data-start="16.5" data-duration="0.381" data-track-index="37" data-volume="0.5"></audio>
+      <audio data-hf-id="hf-tui4" id="el-sfx-18" src="assets/sfx/whoosh.wav" data-start="17.1" data-duration="0.18" data-track-index="38" data-volume="0.3"></audio>
+      <audio data-hf-id="hf-xrfr" id="el-sfx-19" src="assets/sfx/tap.wav" data-start="17.4" data-duration="0.199" data-track-index="39" data-volume="0.6"></audio>
+      <audio data-hf-id="hf-54fc" id="el-sfx-20" src="assets/sfx/pop.wav" data-start="17.45" data-duration="0.381" data-track-index="40" data-volume="0.45"></audio>
+      <audio data-hf-id="hf-h2y8" id="el-sfx-21" src="assets/sfx/tap.wav" data-start="17.9" data-duration="0.199" data-track-index="41" data-volume="0.6"></audio>
+      <audio data-hf-id="hf-o43d" id="el-sfx-22" src="assets/sfx/pop.wav" data-start="17.95" data-duration="0.381" data-track-index="42" data-volume="0.45"></audio>
+      <audio data-hf-id="hf-dfk7" id="el-sfx-23" src="assets/sfx/whoosh.wav" data-start="18.3" data-duration="0.18" data-track-index="43" data-volume="0.3"></audio>
+      <audio data-hf-id="hf-55e8" id="el-sfx-24" src="assets/sfx/sparkle.wav" data-start="20.4" data-duration="1.3" data-track-index="44" data-volume="0.25"></audio>
+      <audio data-hf-id="hf-kbs3" id="el-sfx-25" src="assets/sfx/whoosh.wav" data-start="21.6" data-duration="0.18" data-track-index="45" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-56io" id="el-sfx-26" src="assets/sfx/tap.wav" data-start="21.85" data-duration="0.199" data-track-index="46" data-volume="0.7"></audio>
+      <audio data-hf-id="hf-i4zr" id="el-sfx-27" src="assets/sfx/message.mp3" data-start="22" data-duration="1.071" data-track-index="47" data-volume="0.6"></audio>
+      <audio data-hf-id="hf-g8xj" id="el-sfx-28" src="assets/sfx/tap.wav" data-start="24.3" data-duration="0.199" data-track-index="48" data-volume="0.7"></audio>
+      <audio data-hf-id="hf-n7af" id="el-sfx-29" src="assets/sfx/pop.wav" data-start="24.38" data-duration="0.381" data-track-index="49" data-volume="0.4"></audio>
+      <audio data-hf-id="hf-3lrf" id="el-sfx-30" src="assets/sfx/whoosh.wav" data-start="24.6" data-duration="0.18" data-track-index="50" data-volume="0.3"></audio>
+      <audio data-hf-id="hf-5nz3" id="el-sfx-31" src="assets/sfx/whoosh.wav" data-start="25" data-duration="0.18" data-track-index="51" data-volume="0.4"></audio>
+      <audio data-hf-id="hf-53w5" id="el-sfx-32" src="assets/sfx/success.wav" data-start="25.1" data-duration="1.1" data-track-index="52" data-volume="0.5"></audio>
+      <audio data-hf-id="hf-jpnj" id="el-sfx-33" src="assets/sfx/sparkle.wav" data-start="26" data-duration="1.3" data-track-index="53" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-ride" id="el-sfx-34" src="assets/sfx/whoosh.wav" data-start="28.2" data-duration="0.18" data-track-index="54" data-volume="0.4"></audio>
+      <audio data-hf-id="hf-qxkp" id="el-sfx-35" src="assets/sfx/tap.wav" data-start="28.8" data-duration="0.199" data-track-index="55" data-volume="0.6"></audio>
+      <audio data-hf-id="hf-wlhe" id="el-sfx-36" src="assets/sfx/ring.wav" data-start="29" data-duration="1.8" data-track-index="56" data-volume="0.45"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+      // ── frame transitions (injected by transitions.mjs) ──
+      (function () { var tl = window.__timelines["main"];
+        tl.to("#el-01-logo-intro", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 3);
+        tl.fromTo("#el-02-drop-pin", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 3);
+        tl.to("#el-02-drop-pin", { filter: "blur(10px)", scale: 1.03, opacity: 0, duration: 0.6, ease: "power2.inOut" }, 7);
+        tl.fromTo("#el-03-your-price", { filter: "blur(10px)", scale: 0.97, opacity: 0 }, { filter: "blur(0px)", scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut" }, 7);
+        tl.to("#el-03-your-price", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 11);
+        tl.fromTo("#el-04-nearby-riders", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 11);
+        tl.to("#el-04-nearby-riders", { filter: "blur(10px)", scale: 1.03, opacity: 0, duration: 0.6, ease: "power2.inOut" }, 15);
+        tl.fromTo("#el-05-share-auto", { filter: "blur(10px)", scale: 0.97, opacity: 0 }, { filter: "blur(0px)", scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut" }, 15);
+        tl.to("#el-05-share-auto", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 19);
+        tl.fromTo("#el-06-family-follow", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 19);
+        tl.to("#el-06-family-follow", { filter: "blur(10px)", scale: 1.03, opacity: 0, duration: 0.6, ease: "power2.inOut" }, 23);
+        tl.fromTo("#el-07-pay-receipt", { filter: "blur(10px)", scale: 0.97, opacity: 0 }, { filter: "blur(0px)", scale: 1, opacity: 1, duration: 0.6, ease: "power2.inOut" }, 23);
+        tl.to("#el-07-pay-receipt", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 27);
+        tl.fromTo("#el-08-end-card", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 27);
+        tl.to({}, { duration: 30.5 }, 0); // full-span anchor — main.duration() == composition total (Studio master duration)
+      })();
+    </script>
+  </body>
+</html>

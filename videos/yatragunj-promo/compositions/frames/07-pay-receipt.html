@@ -1,0 +1,323 @@
+<template>
+<style>
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+#root {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  color: #101418;
+}
+#root * { box-sizing: border-box; }
+
+/* ground */
+#f07-pay-receipt-bg {
+  position: absolute; inset: 0;
+  background: #F2F4F6;
+}
+
+/* headline block */
+#f07-pay-receipt-headline {
+  position: absolute; left: 60px; right: 60px; top: 168px;
+  text-align: center;
+  font-weight: 900; font-size: 58px; line-height: 1.38;
+  color: #101418;
+}
+.f07-pay-receipt-line { white-space: nowrap; }
+.f07-pay-receipt-word {
+  display: inline-block; position: relative;
+  margin: 0 7px;
+}
+#f07-pay-receipt-underline {
+  position: absolute; left: 2px; right: 2px; bottom: 2px;
+  height: 6px; border-radius: 3px;
+  background: #F5B400;
+}
+#f07-pay-receipt-subline {
+  position: absolute; left: 60px; right: 60px; top: 366px;
+  text-align: center;
+  font-weight: 400; font-size: 28px; line-height: 1.3;
+  color: #59616B;
+}
+
+/* phone */
+#f07-pay-receipt-phone {
+  position: absolute; left: 280px; top: 500px;
+  width: 520px; height: 1040px;
+  background: #101418; border-radius: 48px;
+  padding: 12px;
+  box-shadow: 0 24px 60px rgba(11, 31, 20, 0.18);
+}
+#f07-pay-receipt-screen {
+  position: relative; width: 496px; height: 1016px;
+  border-radius: 36px; overflow: hidden;
+  background: #DDE4DF;
+}
+#f07-pay-receipt-map { position: absolute; inset: 0; }
+#f07-pay-receipt-map svg { display: block; width: 496px; height: 1016px; }
+#f07-pay-receipt-dim { position: absolute; inset: 0; background: rgba(16, 20, 24, 0.30); }
+#f07-pay-receipt-island {
+  position: absolute; top: 16px; left: 198px;
+  width: 100px; height: 28px; border-radius: 14px;
+  background: #101418;
+}
+
+/* bottom sheet */
+#f07-pay-receipt-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 280px;
+  background: #FFFFFF;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -8px 30px rgba(11, 31, 20, 0.10);
+}
+#f07-pay-receipt-label {
+  position: absolute; left: 24px; top: 26px;
+  font-size: 18px; font-weight: 400; color: #59616B; line-height: 1.2;
+}
+#f07-pay-receipt-chips {
+  position: absolute; left: 24px; right: 24px; top: 70px; height: 72px;
+  display: flex; gap: 12px;
+}
+.f07-pay-receipt-chip {
+  position: relative; flex: 1 1 0;
+  height: 72px; border-radius: 16px;
+  background: #FFFFFF; border: 2px solid #E3E7EB;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 19px; font-weight: 700; color: #101418;
+}
+.f07-pay-receipt-mark {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 900; color: #FFFFFF; line-height: 1;
+  flex: 0 0 26px;
+}
+#f07-pay-receipt-mark-esewa { background: #60BB46; }
+#f07-pay-receipt-mark-khalti { background: #5C2D91; }
+.f07-pay-receipt-chip svg { display: block; }
+#f07-pay-receipt-chip-check {
+  position: absolute; right: 8px; top: 8px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #FFFFFF;
+  display: flex; align-items: center; justify-content: center;
+}
+#f07-pay-receipt-button {
+  position: absolute; left: 24px; right: 24px; top: 170px; height: 64px;
+  border-radius: 16px; background: #0F7B3F;
+  color: #FFFFFF; font-size: 21px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1;
+}
+#f07-pay-receipt-home {
+  position: absolute; left: 178px; bottom: 10px;
+  width: 140px; height: 5px; border-radius: 3px; background: #101418; opacity: 0.25;
+}
+
+/* tap dot (centre of the eSewa chip: x 248, y 838 in screen px) */
+#f07-pay-receipt-tap {
+  position: absolute; left: 234px; top: 824px;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  border: 2px solid #0F7B3F;
+  box-shadow: 0 2px 10px rgba(11, 31, 20, 0.25);
+}
+
+/* receipt card */
+#f07-pay-receipt-receipt {
+  position: absolute; left: 24px; top: 210px; width: 448px;
+  border-radius: 18px; overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: 0 18px 44px rgba(11, 31, 20, 0.22);
+}
+#f07-pay-receipt-rc-head {
+  background: #0F7B3F; color: #FFFFFF;
+  padding: 26px;
+  position: relative;
+}
+#f07-pay-receipt-rc-icon {
+  width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF;
+  display: flex; align-items: center; justify-content: center;
+}
+#f07-pay-receipt-rc-label {
+  margin-top: 14px;
+  font-size: 20px; font-weight: 400; line-height: 1.4; opacity: 0.85;
+}
+#f07-pay-receipt-rc-amount {
+  font-size: 56px; font-weight: 900; line-height: 1.15;
+}
+#f07-pay-receipt-rc-body { padding: 22px 26px 24px 26px; position: relative; }
+#f07-pay-receipt-rc-route { position: relative; padding-left: 34px; }
+#f07-pay-receipt-rc-line {
+  position: absolute; left: 6px; top: 20px; width: 2px; height: 44px;
+  background: #E3E7EB;
+}
+.f07-pay-receipt-row {
+  position: relative; height: 32px;
+  display: flex; align-items: center;
+  font-size: 22px; font-weight: 700; color: #101418; line-height: 1.2;
+}
+.f07-pay-receipt-row + .f07-pay-receipt-row { margin-top: 16px; }
+.f07-pay-receipt-pin {
+  position: absolute; left: -34px; top: 9px;
+  width: 14px; height: 14px;
+}
+#f07-pay-receipt-pin-a { border-radius: 50%; background: #0F7B3F; }
+#f07-pay-receipt-pin-b { border-radius: 3px; background: #D32F2F; }
+#f07-pay-receipt-rc-meta {
+  margin-top: 14px;
+  font-size: 18px; font-weight: 400; color: #59616B; line-height: 1.3;
+}
+#f07-pay-receipt-rc-paid {
+  margin-top: 12px;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 20px; font-weight: 700; color: #0F7B3F; line-height: 1.2;
+}
+#f07-pay-receipt-rc-paid svg { display: block; }
+
+/* sparkle burst origin = check-circle centre (card left 24 + pad 26 + 28 = 78; top 210 + 26 + 28 = 264) */
+#f07-pay-receipt-sparkle { position: absolute; left: 78px; top: 264px; width: 0; height: 0; }
+.f07-pay-receipt-spark {
+  position: absolute; left: -5px; top: -5px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #F5B400;
+}
+</style>
+
+<div data-hf-id="hf-bwub" id="root" data-composition-id="07-pay-receipt" data-width="1080" data-height="1920" data-duration="4.5">
+  <div data-hf-id="hf-expa" id="f07-pay-receipt-bg" class="clip" data-start="0" data-duration="4.5" data-track-index="0"></div>
+
+  <div data-hf-id="hf-9bx9" id="f07-pay-receipt-headline">
+    <div data-hf-id="hf-51um" class="f07-pay-receipt-line"><span data-hf-id="hf-xpvz" class="f07-pay-receipt-word">तपाईंलाई</span><span data-hf-id="hf-lbq7" class="f07-pay-receipt-word">मन</span><span data-hf-id="hf-6t03" class="f07-pay-receipt-word">पर्ने</span></div>
+    <div data-hf-id="hf-fyiq" class="f07-pay-receipt-line"><span data-hf-id="hf-pa7q" class="f07-pay-receipt-word">तरिकाले</span><span data-hf-id="hf-tn23" class="f07-pay-receipt-word">तिर्नुहोस्<span data-hf-id="hf-h7wq" id="f07-pay-receipt-underline"></span></span></div>
+  </div>
+  <div data-hf-id="hf-pil9" id="f07-pay-receipt-subline">Pay how you like</div>
+
+  <div data-hf-id="hf-hluv" id="f07-pay-receipt-phone">
+    <div data-hf-id="hf-dmg9" id="f07-pay-receipt-screen">
+      <div data-hf-id="hf-5h3h" id="f07-pay-receipt-map">
+        <svg data-hf-id="hf-v892" viewBox="0 0 496 1016" xmlns="http://www.w3.org/2000/svg">
+          <rect data-hf-id="hf-vser" x="0" y="0" width="496" height="1016" fill="#DDE4DF" />
+          <rect data-hf-id="hf-flyd" x="40" y="120" width="150" height="110" rx="10" fill="#D2DCD4" />
+          <rect data-hf-id="hf-yfnn" x="300" y="60" width="160" height="140" rx="10" fill="#D2DCD4" />
+          <rect data-hf-id="hf-529p" x="60" y="520" width="200" height="130" rx="10" fill="#D2DCD4" />
+          <rect data-hf-id="hf-k9ix" x="320" y="420" width="140" height="180" rx="10" fill="#D2DCD4" />
+          <rect data-hf-id="hf-reba" x="0" y="760" width="496" height="256" fill="#C9D8CC" />
+          <path data-hf-id="hf-kzy4" d="M0 330 L496 290" stroke="#FFFFFF" stroke-width="18" fill="none" />
+          <path data-hf-id="hf-68ld" d="M0 330 L496 290" stroke="#F6C33A" stroke-width="4" stroke-dasharray="22 16" fill="none" />
+          <path data-hf-id="hf-2n7b" d="M240 0 L260 1016" stroke="#FFFFFF" stroke-width="22" fill="none" />
+          <path data-hf-id="hf-r326" d="M0 700 L496 660" stroke="#FFFFFF" stroke-width="14" fill="none" />
+          <path data-hf-id="hf-2bs8" d="M90 0 L70 1016" stroke="#FFFFFF" stroke-width="10" fill="none" />
+          <path data-hf-id="hf-7vg8" d="M420 0 L440 1016" stroke="#FFFFFF" stroke-width="10" fill="none" />
+          <path data-hf-id="hf-1mgz" d="M250 300 L250 680" stroke="#0F7B3F" stroke-width="7" stroke-linecap="round" fill="none" />
+        </svg>
+      </div>
+      <div data-hf-id="hf-lpfp" id="f07-pay-receipt-dim"></div>
+      <div data-hf-id="hf-y55e" id="f07-pay-receipt-island"></div>
+
+      <div data-hf-id="hf-mopq" id="f07-pay-receipt-sheet">
+        <div data-hf-id="hf-08o3" id="f07-pay-receipt-label">How will you pay?</div>
+        <div data-hf-id="hf-duw6" id="f07-pay-receipt-chips">
+          <div data-hf-id="hf-y462" class="f07-pay-receipt-chip" id="f07-pay-receipt-chip-cash">
+            <svg data-hf-id="hf-gnwu" width="26" height="22" viewBox="0 0 26 22"><rect data-hf-id="hf-1z8o" x="1.5" y="3.5" width="23" height="17" rx="4" fill="none" stroke="#101418" stroke-width="2.5" /><path data-hf-id="hf-mewq" d="M1.5 8 L24.5 8" stroke="#101418" stroke-width="2.5" /><rect data-hf-id="hf-p68j" x="16" y="11" width="6" height="4" rx="1" fill="#101418" /></svg>
+            <span data-hf-id="hf-5nni">Cash</span>
+          </div>
+          <div data-hf-id="hf-04gs" class="f07-pay-receipt-chip" id="f07-pay-receipt-chip-esewa">
+            <div data-hf-id="hf-1pkv" class="f07-pay-receipt-mark" id="f07-pay-receipt-mark-esewa">e</div>
+            <span data-hf-id="hf-n7n8">eSewa</span>
+            <div data-hf-id="hf-2fi0" id="f07-pay-receipt-chip-check"><svg data-hf-id="hf-zz5q" width="12" height="10" viewBox="0 0 12 10"><path data-hf-id="hf-b81z" d="M1.5 5.2 L4.6 8.2 L10.5 1.8" fill="none" stroke="#0F7B3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          </div>
+          <div data-hf-id="hf-w1c0" class="f07-pay-receipt-chip" id="f07-pay-receipt-chip-khalti">
+            <div data-hf-id="hf-5j8d" class="f07-pay-receipt-mark" id="f07-pay-receipt-mark-khalti">K</div>
+            <span data-hf-id="hf-jjg8">Khalti</span>
+          </div>
+        </div>
+        <div data-hf-id="hf-i0f6" id="f07-pay-receipt-button">Pay Rs 70 with eSewa</div>
+        <div data-hf-id="hf-ihjo" id="f07-pay-receipt-home"></div>
+      </div>
+
+      <div data-hf-id="hf-3f97" id="f07-pay-receipt-receipt">
+        <div data-hf-id="hf-5pn7" id="f07-pay-receipt-rc-head">
+          <div data-hf-id="hf-rz0u" id="f07-pay-receipt-rc-icon"><svg data-hf-id="hf-wqbi" width="30" height="24" viewBox="0 0 30 24"><path data-hf-id="hf-gawb" d="M3 12.5 L11 20.5 L27 3.5" fill="none" stroke="#0F7B3F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          <div data-hf-id="hf-1tb5" id="f07-pay-receipt-rc-label">भाडा</div>
+          <div data-hf-id="hf-99sh" id="f07-pay-receipt-rc-amount">Rs 70</div>
+        </div>
+        <div data-hf-id="hf-aq55" id="f07-pay-receipt-rc-body">
+          <div data-hf-id="hf-un1s" id="f07-pay-receipt-rc-route">
+            <div data-hf-id="hf-1ivf" id="f07-pay-receipt-rc-line"></div>
+            <div data-hf-id="hf-l4ey" class="f07-pay-receipt-row"><div data-hf-id="hf-m7uy" class="f07-pay-receipt-pin" id="f07-pay-receipt-pin-a"></div>Dhamboji Chowk</div>
+            <div data-hf-id="hf-8lpy" class="f07-pay-receipt-row"><div data-hf-id="hf-i9qx" class="f07-pay-receipt-pin" id="f07-pay-receipt-pin-b"></div>Bheri Hospital</div>
+          </div>
+          <div data-hf-id="hf-7yu2" id="f07-pay-receipt-rc-meta">1.9 km · 9 min</div>
+          <div data-hf-id="hf-6mhj" id="f07-pay-receipt-rc-paid"><span data-hf-id="hf-w39z">Paid by eSewa</span><svg data-hf-id="hf-xmam" width="18" height="14" viewBox="0 0 18 14"><path data-hf-id="hf-nrm7" d="M2 7.5 L6.5 12 L16 2" fill="none" stroke="#0F7B3F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+        </div>
+      </div>
+
+      <div data-hf-id="hf-tvtx" id="f07-pay-receipt-sparkle">
+        <div data-hf-id="hf-wu1b" class="f07-pay-receipt-spark"></div>
+        <div data-hf-id="hf-125r" class="f07-pay-receipt-spark"></div>
+        <div data-hf-id="hf-0nuq" class="f07-pay-receipt-spark"></div>
+        <div data-hf-id="hf-09jp" class="f07-pay-receipt-spark"></div>
+        <div data-hf-id="hf-31ow" class="f07-pay-receipt-spark"></div>
+        <div data-hf-id="hf-2ndv" class="f07-pay-receipt-spark"></div>
+      </div>
+
+      <div data-hf-id="hf-10jc" id="f07-pay-receipt-tap"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function () {
+  window.__timelines = window.__timelines || {};
+  var tl = gsap.timeline({ paused: true });
+  window.__timelines["07-pay-receipt"] = tl;
+
+  var P = "#f07-pay-receipt-";
+
+  /* Scene 1 (0.0-0.6s): phone in place, sheet with label + three chips */
+  tl.fromTo(P + "phone", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0);
+  tl.fromTo(P + "label", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 0.12);
+  tl.fromTo(".f07-pay-receipt-chip", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.36, stagger: 0.08, ease: "power2.out" }, 0.18);
+
+  /* Scene 2 (0.6-1.3s): headline per-word stagger, accent underline under the last word */
+  tl.fromTo(".f07-pay-receipt-word", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.42, stagger: 0.09, ease: "power3.out" }, 0.6);
+  tl.fromTo(P + "underline", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: "power2.out", transformOrigin: "0% 50%" }, 1.02);
+
+  /* Scene 3 (1.3-2.0s): tap dot presses eSewa, chip fills green + check, pay button slides up */
+  tl.fromTo(P + "tap", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power2.out" }, 1.3);
+  tl.to(P + "tap", { scale: 0.8, duration: 0.1, ease: "power2.in" }, 1.45);
+  tl.to(P + "tap", { scale: 1, duration: 0.12, ease: "power2.out" }, 1.55);
+  tl.to(P + "tap", { opacity: 0, duration: 0.15, ease: "none" }, 1.72);
+  tl.to(P + "chip-esewa", { backgroundColor: "#0F7B3F", borderColor: "#0F7B3F", color: "#FFFFFF", duration: 0.2, ease: "none" }, 1.47);
+  tl.to(P + "mark-esewa", { backgroundColor: "#FFFFFF", color: "#0F7B3F", duration: 0.2, ease: "none" }, 1.47);
+  tl.fromTo(P + "chip-check", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 1.52);
+  tl.fromTo(P + "button", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 1.6);
+
+  /* Scene 4 (2.0-3.0s): receipt card drops in from the top (60px + fade, power3.out), contents build */
+  tl.fromTo(P + "receipt", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 2.0);
+  tl.fromTo(P + "rc-icon", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 2.18);
+  tl.fromTo([P + "rc-label", P + "rc-amount"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, stagger: 0.08, ease: "power2.out" }, 2.3);
+  tl.fromTo(".f07-pay-receipt-row", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.34, stagger: 0.12, ease: "power2.out" }, 2.45);
+  tl.fromTo(P + "rc-line", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.28, ease: "power1.out", transformOrigin: "50% 0%" }, 2.56);
+  tl.fromTo(P + "rc-meta", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 2.74);
+  tl.fromTo(P + "rc-paid", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 2.86);
+
+  /* Scene 5 (3.0-4.0s): subline fades in, one accent sparkle burst from the check-circle, hold */
+  tl.fromTo(P + "subline", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 3.0);
+  var sparks = gsap.utils.toArray(".f07-pay-receipt-spark");
+  for (var i = 0; i < sparks.length; i++) {
+    var a = (Math.PI * 2 * i) / sparks.length - Math.PI / 2;
+    var dx = Math.round(Math.cos(a) * 54);
+    var dy = Math.round(Math.sin(a) * 54);
+    tl.fromTo(sparks[i], { x: 0, y: 0, scale: 0.2, opacity: 1 }, { x: dx, y: dy, scale: 1, duration: 0.38, ease: "power2.out" }, 3.02);
+    tl.to(sparks[i], { opacity: 0, scale: 0.3, duration: 0.24, ease: "power1.in" }, 3.3);
+  }
+})();
+</script>
+</template>

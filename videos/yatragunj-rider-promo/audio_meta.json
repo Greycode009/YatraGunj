@@ -1,0 +1,354 @@
+{
+  "bgm": {
+    "path": "assets/bgm.mp3",
+    "volume": 0.85,
+    "source": "host"
+  },
+  "voices": [],
+  "sfx": [
+    {
+      "frame": 1,
+      "file": "assets/sfx/whoosh.wav",
+      "offset_s": 0.0,
+      "duration_s": 0.18,
+      "volume": 0.5,
+      "source": "host"
+    },
+    {
+      "frame": 1,
+      "file": "assets/sfx/sparkle.wav",
+      "offset_s": 0.05,
+      "duration_s": 1.3,
+      "volume": 0.35,
+      "source": "host"
+    },
+    {
+      "frame": 1,
+      "file": "assets/sfx/pop.wav",
+      "offset_s": 0.9,
+      "duration_s": 0.381,
+      "volume": 0.4,
+      "source": "host"
+    },
+    {
+      "frame": 2,
+      "file": "assets/sfx/whoosh.wav",
+      "offset_s": 0.0,
+      "duration_s": 0.18,
+      "volume": 0.35,
+      "source": "host"
+    },
+    {
+      "frame": 2,
+      "file": "assets/sfx/whoosh.wav",
+      "offset_s": 1.4,
+      "duration_s": 0.18,
+      "volume": 0.4,
+      "source": "host"
+    },
+    {
+      "frame": 2,
+      "file": "assets/sfx/tap.wav",
+      "offset_s": 2.3,
+      "duration_s": 0.199,
+      "volume": 0.7,
+      "source": "host"
+    },
+    {
+      "frame": 2,
+      "file": "assets/sfx/pop.wav",
+      "offset_s": 2.45,
+      "duration_s": 0.381,
+      "volume": 0.5,
+      "source": "host"
+    },
+    {
+      "frame": 2,
+      "file": "assets/sfx/success.wav",
+      "offset_s": 2.5,
+      "duration_s": 1.1,
+      "volume": 0.35,
+      "source": "host"
+    },
+    {
+      "frame": 3,
+      "file": "assets/sfx/message.mp3",
+      "offset_s": 1.3,
+      "duration_s": 1.071,
+      "volume": 0.55,
+      "source": "host"
+    },
+    {
+      "frame": 3,
+      "file": "assets/sfx/whoosh.wav",
+      "offset_s": 1.3,
+      "duration_s": 0.18,
+      "volume": 0.4,
+      "source": "host"
+    },
+    {
+      "frame": 3,
+      "file": "assets/sfx/whoosh.wav",
+      "offset_s": 2.2,
+      "duration_s": 0.18,
+      "volume": 0.3,
+      "source": "host"
+    },
+    {
+      "frame": 3,
+      "file": "assets/sfx/tap.wav",
+      "offset_s": 3.2,
+      "duration_s": 0.199,
+      "volume": 0.7,
+      "source": "host"
+    },
+    {
+      "frame": 3,
+      "file": "assets/sfx/check.wav",
+      "offset_s": 3.3,
+      "duration_s": 0.237,
+      "volume": 0.6,
+      "source": "host"
+    },
+    {
+      "frame": 3,
+      "file": "assets/sfx/success.wav",
+      "offset_s": 3.35,
+      "duration_s": 1.1,
+      "volume": 0.45,
+      "source": "host"
+    },
+    {
+      "frame": 4,
+      "file": "assets/sfx/whoosh.wav",
+      "offset_s": 1.3,
+      "duration_s": 0.18,
+      "volume": 0.3,
+      "source": "host"
+    },
+    {
+      "frame": 4,
+      "file": "assets/sfx/tap.wav",
+      "offset_s": 2.0,
+      "duration_s": 0.199,
+      "volume": 0.7,
+      "source": "host"
+    },
+    {
+      "frame": 4,
+      "file": "assets/sfx/pop.wav",
+      "offset_s": 2.08,
+      "duration_s": 0.381,
+      "volume": 0.5,
+      "source": "host"
+    },
+    {
+      "frame": 4,
+      "file": "assets/sfx/tap.wav",
+      "offset_s": 2.9,
+      "duration_s": 0.199,
+      "volume": 0.6,
+      "source": "host"
+    },
+    {
+      "frame": 4,
+      "file": "assets/sfx/pop.wav",
+      "offset_s": 3.0,
+      "duration_s": 0.381,
+      "volume": 0.5,
+      "source": "host"
+    },
+    {
+      "frame": 5,
+      "file": "assets/sfx/whoosh.wav",
+      "offset_s": 1.3,
+      "duration_s": 0.18,
+      "volume": 0.3,
+      "source": "host"
+    },
+    {
+      "frame": 5,
+      "file": "assets/sfx/tap.wav",
+      "offset_s": 1.55,
+      "duration_s": 0.199,
+      "volume": 0.5,
+      "source": "host"
+    },
+    {
+      "frame": 5,
+      "file": "assets/sfx/tap.wav",
+      "offset_s": 1.8,
+      "duration_s": 0.199,
+      "volume": 0.5,
+      "source": "host"
+    },
+    {
+      "frame": 5,
+      "file": "assets/sfx/tap.wav",
+      "offset_s": 2.05,
+      "duration_s": 0.199,
+      "volume": 0.5,
+      "source": "host"
+    },
+    {
+      "frame": 5,
+      "file": "assets/sfx/tap.wav",
+      "offset_s": 2.3,
+      "duration_s": 0.199,
+      "volume": 0.5,
+      "source": "host"
+    },
+    {
+      "frame": 5,
+      "file": "assets/sfx/whoosh.wav",
+      "offset_s": 2.4,
+      "duration_s": 0.18,
+      "volume": 0.3,
+      "source": "host"
+    },
+    {
+      "frame": 5,
+      "file": "assets/sfx/tap.wav",
+      "offset_s": 2.78,
+      "duration_s": 0.199,
+      "volume": 0.7,
+      "source": "host"
+    },
+    {
+      "frame": 5,
+      "file": "assets/sfx/success.wav",
+      "offset_s": 2.9,
+      "duration_s": 1.1,
+      "volume": 0.45,
+      "source": "host"
+    },
+    {
+      "frame": 6,
+      "file": "assets/sfx/whoosh.wav",
+      "offset_s": 1.3,
+      "duration_s": 0.18,
+      "volume": 0.4,
+      "source": "host"
+    },
+    {
+      "frame": 6,
+      "file": "assets/sfx/whoosh.wav",
+      "offset_s": 1.7,
+      "duration_s": 0.18,
+      "volume": 0.4,
+      "source": "host"
+    },
+    {
+      "frame": 6,
+      "file": "assets/sfx/whoosh.wav",
+      "offset_s": 2.1,
+      "duration_s": 0.18,
+      "volume": 0.4,
+      "source": "host"
+    },
+    {
+      "frame": 6,
+      "file": "assets/sfx/pop.wav",
+      "offset_s": 2.2,
+      "duration_s": 0.381,
+      "volume": 0.4,
+      "source": "host"
+    },
+    {
+      "frame": 6,
+      "file": "assets/sfx/whoosh.wav",
+      "offset_s": 2.6,
+      "duration_s": 0.18,
+      "volume": 0.35,
+      "source": "host"
+    },
+    {
+      "frame": 6,
+      "file": "assets/sfx/plop.wav",
+      "offset_s": 2.7,
+      "duration_s": 0.479,
+      "volume": 0.5,
+      "source": "host"
+    },
+    {
+      "frame": 7,
+      "file": "assets/sfx/pop.wav",
+      "offset_s": 1.3,
+      "duration_s": 0.381,
+      "volume": 0.4,
+      "source": "host"
+    },
+    {
+      "frame": 7,
+      "file": "assets/sfx/sparkle.wav",
+      "offset_s": 1.3,
+      "duration_s": 1.3,
+      "volume": 0.25,
+      "source": "host"
+    },
+    {
+      "frame": 7,
+      "file": "assets/sfx/pop.wav",
+      "offset_s": 1.5,
+      "duration_s": 0.381,
+      "volume": 0.4,
+      "source": "host"
+    },
+    {
+      "frame": 7,
+      "file": "assets/sfx/pop.wav",
+      "offset_s": 1.7,
+      "duration_s": 0.381,
+      "volume": 0.4,
+      "source": "host"
+    },
+    {
+      "frame": 7,
+      "file": "assets/sfx/whoosh.wav",
+      "offset_s": 2.3,
+      "duration_s": 0.18,
+      "volume": 0.4,
+      "source": "host"
+    },
+    {
+      "frame": 7,
+      "file": "assets/sfx/whoosh.wav",
+      "offset_s": 3.1,
+      "duration_s": 0.18,
+      "volume": 0.35,
+      "source": "host"
+    },
+    {
+      "frame": 7,
+      "file": "assets/sfx/success.wav",
+      "offset_s": 3.2,
+      "duration_s": 1.1,
+      "volume": 0.4,
+      "source": "host"
+    },
+    {
+      "frame": 8,
+      "file": "assets/sfx/whoosh.wav",
+      "offset_s": 1.2,
+      "duration_s": 0.18,
+      "volume": 0.4,
+      "source": "host"
+    },
+    {
+      "frame": 8,
+      "file": "assets/sfx/tap.wav",
+      "offset_s": 1.8,
+      "duration_s": 0.199,
+      "volume": 0.6,
+      "source": "host"
+    },
+    {
+      "frame": 8,
+      "file": "assets/sfx/ring.wav",
+      "offset_s": 2.0,
+      "duration_s": 1.8,
+      "volume": 0.45,
+      "source": "host"
+    }
+  ]
+}

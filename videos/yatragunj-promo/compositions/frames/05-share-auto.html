@@ -1,0 +1,539 @@
+<template>
+  <style>
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: #101418;
+    }
+    #root .clip {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    /* ---------- ground ---------- */
+    .share-bg { background: #F2F4F6; }
+    .share-bg .share-glow {
+      position: absolute;
+      width: 620px;
+      height: 620px;
+      border-radius: 50%;
+      filter: blur(90px);
+    }
+    .share-bg .share-glow-a { left: 14px; top: 560px; background: rgba(15, 123, 63, 0.10); }
+    .share-bg .share-glow-b { left: 446px; top: 820px; background: rgba(245, 180, 0, 0.12); }
+
+    /* ---------- headline block ---------- */
+    .share-headline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 196px;
+      text-align: center;
+      font-size: 58px;
+      line-height: 1.25;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: #101418;
+    }
+    .share-headline .share-word { position: relative; display: inline-block; }
+    .share-headline .share-underline {
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      bottom: -2px;
+      height: 6px;
+      border-radius: 3px;
+      background: #F5B400;
+      transform-origin: 0% 50%;
+    }
+    .share-subline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 352px;
+      text-align: center;
+      font-size: 28px;
+      line-height: 1.3;
+      font-weight: 400;
+      color: #59616B;
+    }
+
+    /* ---------- phone ---------- */
+    .share-phone {
+      position: absolute;
+      left: 280px;
+      top: 500px;
+      width: 520px;
+      height: 1040px;
+      border-radius: 48px;
+      background: #101418;
+      box-shadow: 0 28px 60px rgba(11, 31, 20, 0.18);
+    }
+    .share-screen {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      width: 496px;
+      height: 1016px;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #F2F4F6;
+    }
+    .share-statusbar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .share-statusbar .share-notch {
+      width: 110px;
+      height: 24px;
+      border-radius: 12px;
+      background: #101418;
+    }
+    .share-map {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 496px;
+      height: 330px;
+      background: #E6F4EC;
+    }
+    .share-map .share-road {
+      position: absolute;
+      background: #FFFFFF;
+      border-radius: 6px;
+    }
+    .share-map .share-pin {
+      position: absolute;
+      left: 232px;
+      top: 168px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #0F7B3F;
+      box-shadow: 0 0 0 8px rgba(15, 123, 63, 0.18);
+    }
+    .share-sheet {
+      position: absolute;
+      left: 0;
+      top: 292px;
+      width: 496px;
+      height: 724px;
+      border-radius: 28px 28px 0 0;
+      background: #FFFFFF;
+      box-shadow: 0 -8px 28px rgba(11, 31, 20, 0.08);
+    }
+    .share-sheet .share-grab {
+      position: absolute;
+      left: 224px;
+      top: 12px;
+      width: 48px;
+      height: 5px;
+      border-radius: 3px;
+      background: #E3E7EB;
+    }
+    .share-label {
+      position: absolute;
+      left: 24px;
+      top: 32px;
+      font-size: 20px;
+      font-weight: 400;
+      color: #59616B;
+    }
+
+    /* ---------- option cards (split-tilt pair) ---------- */
+    .share-stage {
+      position: absolute;
+      left: 24px;
+      top: 72px;
+      width: 448px;
+      height: 212px;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+    .share-card {
+      position: absolute;
+      top: 0;
+      width: 216px;
+      height: 212px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 2px solid #E3E7EB;
+      box-sizing: border-box;
+      padding: 20px 18px 0 18px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .share-card-left { left: 0; box-shadow: 8px 6px 20px rgba(11, 31, 20, 0.10); }
+    .share-card-right { left: 232px; box-shadow: -8px 6px 20px rgba(11, 31, 20, 0.10); }
+    .share-card .share-icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 10px;
+    }
+    .share-card .share-icon svg { width: 44px; height: 44px; display: block; }
+    .share-card .share-title {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #101418;
+    }
+    .share-card .share-price {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-top: 6px;
+      color: #0F7B3F;
+    }
+    .share-card .share-hint {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-top: 6px;
+      color: #59616B;
+    }
+    .share-badge {
+      position: absolute;
+      left: 366px;
+      top: -14px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 100px;
+      background: #0F7B3F;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 30px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(15, 123, 63, 0.30);
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+
+    /* ---------- seat counter ---------- */
+    .share-counter {
+      position: absolute;
+      left: 24px;
+      top: 318px;
+      width: 448px;
+      height: 170px;
+      transform-origin: 50% 0%;
+      will-change: transform;
+    }
+    .share-counter .share-seat-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 400;
+      color: #59616B;
+    }
+    .share-step {
+      position: absolute;
+      top: 40px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid #E3E7EB;
+      box-sizing: border-box;
+      background: #FFFFFF;
+      color: #101418;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 56px;
+      text-align: center;
+      will-change: transform;
+    }
+    .share-step-minus { left: 70px; }
+    .share-step-plus { left: 318px; border-color: #0F7B3F; color: #0F7B3F; }
+    .share-num-box {
+      position: absolute;
+      left: 164px;
+      top: 24px;
+      width: 120px;
+      height: 92px;
+    }
+    .share-num {
+      position: absolute;
+      inset: 0;
+      text-align: center;
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 92px;
+      font-variant-numeric: tabular-nums;
+      color: #101418;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+    .share-num-2, .share-num-3 { opacity: 0; }
+    .share-total-box {
+      position: absolute;
+      left: 124px;
+      top: 122px;
+      width: 200px;
+      height: 36px;
+    }
+    .share-total {
+      position: absolute;
+      inset: 0;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 36px;
+      font-variant-numeric: tabular-nums;
+      color: #0F7B3F;
+    }
+    .share-total-2, .share-total-3 { opacity: 0; }
+
+    /* ---------- CTA ---------- */
+    .share-cta {
+      position: absolute;
+      left: 24px;
+      top: 606px;
+      width: 448px;
+      height: 72px;
+      border-radius: 16px;
+      background: #0F7B3F;
+      color: #FFFFFF;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 72px;
+      text-align: center;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    /* ---------- tap dot ---------- */
+    .share-tap {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.75);
+      border: 2px solid #0F7B3F;
+      box-sizing: border-box;
+      box-shadow: 0 2px 8px rgba(16, 20, 24, 0.25);
+      opacity: 0;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+    .share-tap-card { left: 350px; top: 164px; }
+    .share-tap-plus { left: 358px; top: 374px; }
+  </style>
+
+  <div data-hf-id="hf-9ibh" id="root" data-composition-id="05-share-auto" data-width="1080" data-height="1920" data-duration="4.5">
+    <!-- full-bleed ground -->
+    <div data-hf-id="hf-6hwq" class="clip share-bg" data-start="0" data-duration="4.5" data-track-index="0">
+      <div data-hf-id="hf-pxhg" class="share-glow share-glow-a"></div>
+      <div data-hf-id="hf-0sz3" class="share-glow share-glow-b"></div>
+    </div>
+
+    <!-- content -->
+    <div data-hf-id="hf-pa7t" class="clip share-content" data-start="0" data-duration="4.5" data-track-index="1">
+      <div data-hf-id="hf-g79h" class="share-headline" id="share-headline">
+        सीटअनुसार <span data-hf-id="hf-xgeb" class="share-word">सस्तो<span data-hf-id="hf-wjgv" class="share-underline" id="share-underline"></span></span>
+      </div>
+      <div data-hf-id="hf-kynj" class="share-subline" id="share-subline">Share the auto, pay per seat</div>
+
+      <div data-hf-id="hf-q88y" class="share-phone" id="share-phone">
+        <div data-hf-id="hf-sgdm" class="share-screen">
+          <div data-hf-id="hf-hya4" class="share-map">
+            <div data-hf-id="hf-486a" class="share-road" style="left:-20px; top:92px; width:540px; height:22px; transform:rotate(-8deg);"></div>
+            <div data-hf-id="hf-789c" class="share-road" style="left:300px; top:-30px; width:18px; height:380px; transform:rotate(14deg);"></div>
+            <div data-hf-id="hf-ab1n" class="share-road" style="left:-40px; top:230px; width:560px; height:16px; transform:rotate(5deg);"></div>
+            <div data-hf-id="hf-2gln" class="share-pin"></div>
+          </div>
+          <div data-hf-id="hf-wi2z" class="share-statusbar"><div data-hf-id="hf-3h3o" class="share-notch"></div></div>
+
+          <div data-hf-id="hf-r2tr" class="share-sheet">
+            <div data-hf-id="hf-v7iw" class="share-grab"></div>
+            <div data-hf-id="hf-viu0" class="share-label" id="share-label">Private or Shared?</div>
+
+            <div data-hf-id="hf-tm1o" class="share-stage">
+              <div data-hf-id="hf-05l6" class="share-card share-card-left" id="share-card-left">
+                <div data-hf-id="hf-29l6" class="share-icon share-copy">
+                  <svg data-hf-id="hf-2gvz" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path data-hf-id="hf-9s89" d="M6 27V17a5 5 0 0 1 5-5h15l8 8h4a3 3 0 0 1 3 3v4" stroke="#101418" stroke-width="3" stroke-linejoin="round" />
+                    <path data-hf-id="hf-xpos" d="M6 27h35" stroke="#101418" stroke-width="3" stroke-linecap="round" />
+                    <path data-hf-id="hf-35fu" d="M18 12v15M26 12l8 8H18" stroke="#101418" stroke-width="3" stroke-linejoin="round" />
+                    <circle data-hf-id="hf-l3xx" cx="14" cy="31" r="4.5" fill="#FFFFFF" stroke="#101418" stroke-width="3" />
+                    <circle data-hf-id="hf-g82i" cx="33" cy="31" r="4.5" fill="#FFFFFF" stroke="#101418" stroke-width="3" />
+                  </svg>
+                </div>
+                <div data-hf-id="hf-yloo" class="share-title share-copy">Private</div>
+                <div data-hf-id="hf-n2q0" class="share-price share-copy">Rs 70</div>
+                <div data-hf-id="hf-xzfv" class="share-hint share-copy">Just you</div>
+              </div>
+
+              <div data-hf-id="hf-i9ce" class="share-card share-card-right" id="share-card-right">
+                <div data-hf-id="hf-o0cu" class="share-icon share-copy">
+                  <svg data-hf-id="hf-uebj" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle data-hf-id="hf-kgk1" cx="16" cy="15" r="6" stroke="#101418" stroke-width="3" />
+                    <path data-hf-id="hf-dyzu" d="M4 36c0-7 5-11 12-11s12 4 12 11" stroke="#101418" stroke-width="3" stroke-linecap="round" />
+                    <circle data-hf-id="hf-g2qv" cx="31" cy="16" r="5" stroke="#0F7B3F" stroke-width="3" />
+                    <path data-hf-id="hf-b1n8" d="M30 25c6 0 10 4 10 10" stroke="#0F7B3F" stroke-width="3" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div data-hf-id="hf-af4w" class="share-title share-copy">Shared</div>
+                <div data-hf-id="hf-2rai" class="share-price share-copy">Rs 25 per seat</div>
+                <div data-hf-id="hf-eupc" class="share-hint share-copy">Cheaper · same way</div>
+              </div>
+
+              <div data-hf-id="hf-611h" class="share-badge" id="share-badge">Selected</div>
+            </div>
+
+            <div data-hf-id="hf-nk0i" class="share-counter" id="share-counter">
+              <div data-hf-id="hf-scw2" class="share-seat-label">Seats</div>
+              <div data-hf-id="hf-4cgv" class="share-step share-step-minus">−</div>
+              <div data-hf-id="hf-4706" class="share-num-box">
+                <div data-hf-id="hf-em83" class="share-num share-num-1" id="share-num-1">1</div>
+                <div data-hf-id="hf-nibk" class="share-num share-num-2" id="share-num-2">2</div>
+                <div data-hf-id="hf-btzh" class="share-num share-num-3" id="share-num-3">3</div>
+              </div>
+              <div data-hf-id="hf-sx6q" class="share-step share-step-plus" id="share-plus">+</div>
+              <div data-hf-id="hf-x5gs" class="share-total-box">
+                <div data-hf-id="hf-bg3a" class="share-total share-total-1" id="share-total-1">Rs 25</div>
+                <div data-hf-id="hf-3u6k" class="share-total share-total-2" id="share-total-2">Rs 50</div>
+                <div data-hf-id="hf-tzev" class="share-total share-total-3" id="share-total-3">Rs 75</div>
+              </div>
+            </div>
+
+            <div data-hf-id="hf-396l" class="share-cta" id="share-cta">Find shared auto · Rs 75</div>
+
+            <div data-hf-id="hf-tqal" class="share-tap share-tap-card" id="share-tap-card"></div>
+            <div data-hf-id="hf-4ee1" class="share-tap share-tap-plus" id="share-tap-plus"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      var q = function (sel) { return document.querySelector(sel); };
+
+      var phone = q("#share-phone");
+      var label = q("#share-label");
+      var headline = q("#share-headline");
+      var underline = q("#share-underline");
+      var subline = q("#share-subline");
+      var cardL = q("#share-card-left");
+      var cardR = q("#share-card-right");
+      var copyL = cardL.querySelectorAll(".share-copy");
+      var copyR = cardR.querySelectorAll(".share-copy");
+      var badge = q("#share-badge");
+      var counter = q("#share-counter");
+      var plus = q("#share-plus");
+      var num1 = q("#share-num-1"), num2 = q("#share-num-2"), num3 = q("#share-num-3");
+      var tot1 = q("#share-total-1"), tot2 = q("#share-total-2"), tot3 = q("#share-total-3");
+      var cta = q("#share-cta");
+      var tapCard = q("#share-tap-card");
+      var tapPlus = q("#share-tap-plus");
+
+      // ---- Scene 1 (0.0–0.6s): phone in place, sheet label ----
+      tl.fromTo(phone, { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0);
+      tl.fromTo(label, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0.2);
+
+      // ---- Scene 2 (0.6–1.4s): headline fades up, cards enter from opposite wings ----
+      tl.fromTo(headline, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.6);
+      tl.fromTo(underline, { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0.85);
+
+      // split-tilt entry: mirrored ~6° tilt (+ small pivot overshoot) settling flat
+      tl.fromTo(
+        cardL,
+        { x: -240, rotateY: 10, scale: 0.85, opacity: 0 },
+        { x: 0, rotateY: 0, scale: 1, opacity: 1, duration: 0.65, ease: "power3.out" },
+        0.72
+      );
+      tl.fromTo(
+        cardR,
+        { x: 240, rotateY: -10, scale: 0.85, opacity: 0 },
+        { x: 0, rotateY: 0, scale: 1, opacity: 1, duration: 0.65, ease: "power3.out" },
+        0.88
+      );
+      // copy fades up during the settle
+      tl.fromTo(copyL, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.05, ease: "power2.out" }, 0.98);
+      tl.fromTo(copyR, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.05, ease: "power2.out" }, 1.12);
+
+      // ---- Scene 3 (1.4–2.1s): tap dot presses Shared, selected state, badge pop ----
+      tl.fromTo(tapCard, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power2.out" }, 1.4);
+      tl.to(tapCard, { scale: 0.8, duration: 0.1, ease: "power2.in" }, 1.54);
+      tl.to(tapCard, { scale: 1, duration: 0.14, ease: "power2.out" }, 1.64);
+      tl.to(tapCard, { opacity: 0, duration: 0.2, ease: "power1.in" }, 1.9);
+
+      tl.to(cardR, { borderColor: "#0F7B3F", backgroundColor: "#E6F4EC", duration: 0.22, ease: "power2.out" }, 1.58);
+
+      // spring-pop (the one overshoot in the shot)
+      tl.fromTo(
+        badge,
+        { scale: 0, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" },
+        1.72
+      );
+
+      // ---- Scene 4 (2.1–3.2s): seat counter grows in, two presses on "+" ----
+      tl.fromTo(
+        counter,
+        { opacity: 0, scale: 0.7, y: 18 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power3.out" },
+        2.1
+      );
+
+      // tap dot moves onto "+"
+      tl.fromTo(tapPlus, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power2.out" }, 2.28);
+
+      // press 1 (~2.4s): 1 → 2, Rs 25 → Rs 50
+      tl.to(tapPlus, { scale: 0.8, duration: 0.08, ease: "power2.in" }, 2.4);
+      tl.to(tapPlus, { scale: 1, duration: 0.12, ease: "power2.out" }, 2.48);
+      tl.to(plus, { scale: 0.9, duration: 0.08, ease: "power2.in" }, 2.4);
+      tl.to(plus, { scale: 1, duration: 0.14, ease: "power2.out" }, 2.48);
+      tl.set(num1, { opacity: 0 }, 2.46);
+      tl.fromTo(num2, { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.32, ease: "power3.out" }, 2.46);
+      tl.set(tot1, { opacity: 0 }, 2.46);
+      tl.fromTo(tot2, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 2.46);
+
+      // press 2 (~2.9s): 2 → 3, Rs 50 → Rs 75
+      tl.to(tapPlus, { scale: 0.8, duration: 0.08, ease: "power2.in" }, 2.9);
+      tl.to(tapPlus, { scale: 1, duration: 0.12, ease: "power2.out" }, 2.98);
+      tl.to(plus, { scale: 0.9, duration: 0.08, ease: "power2.in" }, 2.9);
+      tl.to(plus, { scale: 1, duration: 0.14, ease: "power2.out" }, 2.98);
+      tl.set(num2, { opacity: 0 }, 2.96);
+      tl.fromTo(num3, { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.32, ease: "power3.out" }, 2.96);
+      tl.set(tot2, { opacity: 0 }, 2.96);
+      tl.fromTo(tot3, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 2.96);
+
+      tl.to(tapPlus, { opacity: 0, duration: 0.2, ease: "power1.in" }, 3.18);
+
+      // ---- Scene 5 (3.2–4.0s): subline fades in, CTA slides up, hold ----
+      tl.fromTo(subline, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 3.2);
+      tl.fromTo(cta, { opacity: 0, y: 64 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.26);
+
+      // pin the total render length to the frame's duration
+      tl.set({}, {}, 4);
+
+      window.__timelines["05-share-auto"] = tl;
+    })();
+  </script>
+</template>

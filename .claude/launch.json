@@ -97,6 +97,18 @@
         "--clear"
       ],
       "port": 8082
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--yes",
+        "serve",
+        "apps/web",
+        "-l",
+        "5180"
+      ],
+      "port": 5180
     }
   ]
 }

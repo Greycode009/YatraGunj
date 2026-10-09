@@ -97,6 +97,28 @@ services:
         name: X-Frame-Options
         value: DENY
 
+  # Public marketing website (plain HTML/CSS/JS, no build). Edit apps/web/config.js for
+  # download links and contact details, then push — Render redeploys it.
+  - type: web
+    name: yatragunj-web
+    runtime: static
+    buildCommand: echo "static site"
+    staticPublishPath: ./apps/web
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      # pages and config.js revalidate quickly so edits show up soon after a deploy
+      - path: /
+        name: Cache-Control
+        value: public, max-age=300, must-revalidate
+      - path: /*.html
+        name: Cache-Control
+        value: public, max-age=300, must-revalidate
+      - path: /config.js
+        name: Cache-Control
+        value: public, max-age=300, must-revalidate
+
   - type: keyvalue
     name: autoride-redis
     region: singapore

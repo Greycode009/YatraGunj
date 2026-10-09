@@ -1,0 +1,443 @@
+<template>
+<style>
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+#root {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  color: #101418;
+}
+.clip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1920px;
+}
+[id="06-family-follow-bg"] { background: #F2F4F6; }
+
+/* ---- headline block (above the phone) ---- */
+[id="06-family-follow-headline"] {
+  position: absolute;
+  left: 60px;
+  top: 212px;
+  width: 960px;
+  text-align: center;
+  font-weight: 900;
+  font-size: 58px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: #101418;
+  white-space: nowrap;
+}
+[class~="06-family-follow-word"] {
+  position: relative;
+  display: inline-block;
+  margin: 0 7px;
+}
+[id="06-family-follow-underline"] {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 4px;
+  height: 6px;
+  border-radius: 3px;
+  background: #F5B400;
+}
+[id="06-family-follow-subline"] {
+  position: absolute;
+  left: 60px;
+  top: 348px;
+  width: 960px;
+  text-align: center;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.5;
+  color: #59616B;
+}
+
+/* ---- phone mockup ---- */
+[id="06-family-follow-phone"] {
+  position: absolute;
+  left: 280px;
+  top: 500px;
+  width: 520px;
+  height: 1040px;
+  border-radius: 48px;
+  background: #101418;
+}
+[id="06-family-follow-screen"] {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 496px;
+  height: 1016px;
+  border-radius: 36px;
+  background: #F7F7F4;
+  overflow: hidden;
+}
+[id="06-family-follow-map"] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 496px;
+  height: 1016px;
+  display: block;
+}
+
+/* top status card */
+[id="06-family-follow-topcard"] {
+  position: absolute;
+  left: 16px;
+  top: 28px;
+  width: 464px;
+  height: 118px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(11, 31, 20, 0.10);
+}
+[id="06-family-follow-title"] {
+  position: absolute;
+  left: 20px;
+  top: 16px;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.4;
+  color: #101418;
+  white-space: nowrap;
+}
+[id="06-family-follow-steps"] {
+  position: absolute;
+  left: 20px;
+  top: 58px;
+  width: 320px;
+  height: 48px;
+}
+[class~="06-family-follow-step"] {
+  position: absolute;
+  top: 0;
+  width: 80px;
+  height: 48px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #8B939C;
+  text-align: center;
+  white-space: nowrap;
+}
+[class~="06-family-follow-step"] > i {
+  position: absolute;
+  left: 32px;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #D9DEE3;
+  background: #FFFFFF;
+  box-sizing: border-box;
+}
+[class~="06-family-follow-step"] > span {
+  position: absolute;
+  left: 0;
+  top: 22px;
+  width: 80px;
+}
+[class~="06-family-follow-step-on"] { color: #0F7B3F; font-weight: 700; }
+[class~="06-family-follow-step-on"] > i { border-color: #0F7B3F; background: #0F7B3F; }
+[class~="06-family-follow-stepline"] {
+  position: absolute;
+  top: 7px;
+  width: 96px;
+  height: 2px;
+  background: #E3E7EB;
+}
+[id="06-family-follow-stepfill"] {
+  position: absolute;
+  left: 52px;
+  top: 7px;
+  width: 44px;
+  height: 2px;
+  background: #0F7B3F;
+}
+[id="06-family-follow-sos"] {
+  position: absolute;
+  right: 18px;
+  top: 30px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #D32F2F;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 58px;
+  text-align: center;
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 0 0 rgba(211, 47, 47, 0);
+}
+
+/* share trip button */
+[id="06-family-follow-share"] {
+  position: absolute;
+  left: 88px;
+  top: 928px;
+  width: 320px;
+  height: 60px;
+  border-radius: 100px;
+  background: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(11, 31, 20, 0.14);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 60px;
+  color: #101418;
+  text-align: center;
+  white-space: nowrap;
+}
+[id="06-family-follow-share"] > svg {
+  position: relative;
+  top: 5px;
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+}
+
+/* tap dot */
+[id="06-family-follow-tap"] {
+  position: absolute;
+  left: 234px;
+  top: 944px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  border: 2px solid #0F7B3F;
+  box-sizing: border-box;
+}
+
+/* family bubble */
+[id="06-family-follow-bubble"] {
+  position: absolute;
+  left: 22px;
+  top: 318px;
+  width: 262px;
+  height: 84px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(11, 31, 20, 0.12);
+}
+[id="06-family-follow-bubble-tail"] {
+  position: absolute;
+  left: 22px;
+  bottom: -8px;
+  width: 18px;
+  height: 18px;
+  background: #FFFFFF;
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+[id="06-family-follow-bubble-label"] {
+  position: absolute;
+  left: 18px;
+  top: 12px;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #101418;
+}
+[id="06-family-follow-bubble-link"] {
+  position: absolute;
+  left: 18px;
+  top: 42px;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #0F7B3F;
+  white-space: nowrap;
+}
+[id="06-family-follow-bubble-check"] {
+  position: absolute;
+  right: 16px;
+  top: 44px;
+  width: 18px;
+  height: 18px;
+}
+</style>
+
+<div data-hf-id="hf-rvqs" id="root" data-composition-id="06-family-follow" data-width="1080" data-height="1920" data-duration="4.6">
+  <div data-hf-id="hf-5tg5" id="06-family-follow-bg" class="clip" data-start="0" data-duration="4.6" data-track-index="0"></div>
+
+  <div data-hf-id="hf-ieb7" id="06-family-follow-stage" class="clip" data-start="0" data-duration="4.6" data-track-index="1">
+
+    <div data-hf-id="hf-n1yn" id="06-family-follow-headline"><span data-hf-id="hf-uxn0" class="06-family-follow-word">परिवारले</span><span data-hf-id="hf-7di7" class="06-family-follow-word">लाइभ<i data-hf-id="hf-nvth" id="06-family-follow-underline"></i></span><span data-hf-id="hf-igfg" class="06-family-follow-word">हेर्न</span><span data-hf-id="hf-buxb" class="06-family-follow-word">सक्छन्</span></div>
+    <div data-hf-id="hf-3w7o" id="06-family-follow-subline">Family can follow your trip live</div>
+
+    <div data-hf-id="hf-l089" id="06-family-follow-phone">
+      <div data-hf-id="hf-2sif" id="06-family-follow-screen">
+
+        <svg data-hf-id="hf-aahm" id="06-family-follow-map" viewBox="0 0 496 1016" xmlns="http://www.w3.org/2000/svg">
+          <rect data-hf-id="hf-hhps" x="0" y="0" width="496" height="1016" fill="#F7F7F4" />
+          <!-- parks -->
+          <rect data-hf-id="hf-z0ij" x="-40" y="420" width="180" height="150" rx="40" fill="#E6F4EC" />
+          <rect data-hf-id="hf-r1wo" x="330" y="560" width="220" height="190" rx="48" fill="#E6F4EC" />
+          <ellipse data-hf-id="hf-lr4n" cx="150" cy="190" rx="90" ry="60" fill="#E6F4EC" />
+          <!-- roads -->
+          <g data-hf-id="hf-sfij" fill="none" stroke="#D9DEE3" stroke-linecap="round" stroke-linejoin="round">
+            <path data-hf-id="hf-mhma" d="M-20 300 L520 300" stroke-width="14" />
+            <path data-hf-id="hf-a440" d="M-20 640 L520 640" stroke-width="14" />
+            <path data-hf-id="hf-z75s" d="M-20 880 L520 880" stroke-width="10" />
+            <path data-hf-id="hf-cgq6" d="M200 -20 L200 1040" stroke-width="12" />
+            <path data-hf-id="hf-urpu" d="M400 -20 L400 1040" stroke-width="12" />
+            <path data-hf-id="hf-qsd7" d="M60 -20 L60 1040" stroke-width="8" />
+            <path data-hf-id="hf-j3f9" d="M-20 760 L300 1040" stroke-width="8" />
+            <path data-hf-id="hf-uy36" d="M260 -20 L520 180" stroke-width="8" />
+            <path data-hf-id="hf-vr68" d="M-20 470 L200 470" stroke-width="8" />
+            <path data-hf-id="hf-4h8z" d="M300 760 L520 760" stroke-width="8" />
+          </g>
+          <!-- route (self-draws) -->
+          <path data-hf-id="hf-4nno" id="06-family-follow-route" d="M96 790 C 90 600, 330 660, 290 500 S 380 360, 400 250" fill="none" stroke="#0F7B3F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- pickup dot (lower-left) -->
+          <g data-hf-id="hf-uich" id="06-family-follow-pickup">
+            <circle data-hf-id="hf-w3b5" cx="96" cy="790" r="24" fill="rgba(15,123,63,0.15)" />
+            <circle data-hf-id="hf-zqsa" cx="96" cy="790" r="11" fill="#0F7B3F" stroke="#FFFFFF" stroke-width="4" />
+          </g>
+          <!-- drop marker (upper-right) -->
+          <g data-hf-id="hf-rrp2" id="06-family-follow-drop">
+            <rect data-hf-id="hf-2902" x="386" y="236" width="28" height="28" rx="5" fill="#D32F2F" stroke="#FFFFFF" stroke-width="4" />
+          </g>
+          <!-- auto icon, centred on origin; moved along the route by the timeline -->
+          <g data-hf-id="hf-abeg" id="06-family-follow-auto">
+            <g data-hf-id="hf-vzxp" id="06-family-follow-auto-body">
+              <circle data-hf-id="hf-3bhi" cx="0" cy="0" r="26" fill="#FFFFFF" fill-opacity="0.92" />
+              <circle data-hf-id="hf-gwd8" cx="-11" cy="14" r="5.5" fill="#101418" />
+              <circle data-hf-id="hf-qyqn" cx="11" cy="14" r="5.5" fill="#101418" />
+              <rect data-hf-id="hf-qfzz" x="-20" y="-14" width="40" height="28" rx="8" fill="#0F7B3F" />
+              <rect data-hf-id="hf-774s" x="-15" y="-9" width="30" height="6" rx="3" fill="#F5B400" />
+              <rect data-hf-id="hf-ww2k" x="9" y="1" width="8" height="7" rx="2" fill="#FFFFFF" fill-opacity="0.85" />
+            </g>
+          </g>
+        </svg>
+
+        <div data-hf-id="hf-csve" id="06-family-follow-topcard">
+          <div data-hf-id="hf-qjsq" id="06-family-follow-title">Your auto is on the way</div>
+          <div data-hf-id="hf-knfc" id="06-family-follow-steps">
+            <div data-hf-id="hf-x8zq" class="06-family-follow-stepline" style="left:52px"></div>
+            <div data-hf-id="hf-gxen" class="06-family-follow-stepline" style="left:172px"></div>
+            <div data-hf-id="hf-cchq" id="06-family-follow-stepfill"></div>
+            <div data-hf-id="hf-eeyz" class="06-family-follow-step 06-family-follow-step-on" style="left:0"><i data-hf-id="hf-wt6k"></i><span data-hf-id="hf-firy">Coming</span></div>
+            <div data-hf-id="hf-2yu8" class="06-family-follow-step" style="left:120px"><i data-hf-id="hf-zeb8"></i><span data-hf-id="hf-scei">Arrived</span></div>
+            <div data-hf-id="hf-vp09" class="06-family-follow-step" style="left:240px"><i data-hf-id="hf-y7e5"></i><span data-hf-id="hf-u9o7">On trip</span></div>
+          </div>
+          <div data-hf-id="hf-jdpf" id="06-family-follow-sos">SOS</div>
+        </div>
+
+        <div data-hf-id="hf-w3s9" id="06-family-follow-bubble">
+          <div data-hf-id="hf-336k" id="06-family-follow-bubble-tail"></div>
+          <div data-hf-id="hf-qeyo" id="06-family-follow-bubble-label">Family</div>
+          <div data-hf-id="hf-4n9v" id="06-family-follow-bubble-link">yatragunj.app/t/8f2a…</div>
+          <svg data-hf-id="hf-433k" id="06-family-follow-bubble-check" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+            <path data-hf-id="hf-zsxx" id="06-family-follow-check-path" d="M3 9.5 L7.2 13.5 L15 5" fill="none" stroke="#0F7B3F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div data-hf-id="hf-ggui" id="06-family-follow-share"><svg data-hf-id="hf-wgi3" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle data-hf-id="hf-eequ" cx="18" cy="5" r="3" fill="#0F7B3F" /><circle data-hf-id="hf-4vit" cx="6" cy="12" r="3" fill="#0F7B3F" /><circle data-hf-id="hf-c2ev" cx="18" cy="19" r="3" fill="#0F7B3F" /><path data-hf-id="hf-6es3" d="M8.6 10.6 L15.4 6.6 M8.6 13.4 L15.4 17.4" fill="none" stroke="#0F7B3F" stroke-width="2" stroke-linecap="round" /></svg>Share trip</div>
+
+        <div data-hf-id="hf-dfi2" id="06-family-follow-tap"></div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function () {
+  var root = document.querySelector('[data-composition-id="06-family-follow"]');
+  var $ = function (id) { return root.querySelector('[id="06-family-follow-' + id + '"]'); };
+  var words = Array.prototype.slice.call(root.querySelectorAll('[class~="06-family-follow-word"]'));
+
+  var route = $('route');
+  var auto = $('auto');
+  var check = $('check-path');
+
+  // Measure the route and park its dash pattern (svg-path-draw).
+  var routeLen = route.getTotalLength() * 1.02;
+  route.style.strokeDasharray = routeLen;
+  route.style.strokeDashoffset = routeLen;
+  var checkLen = check.getTotalLength() * 1.05;
+  check.style.strokeDasharray = checkLen;
+  check.style.strokeDashoffset = checkLen;
+
+  // Auto icon: sample the route with getPointAtLength at build time (deterministic, no MotionPath plugin,
+  // no callbacks) and chain the samples as short linear tweens so every seek lands on the path.
+  var autoBody = $('auto-body');
+  var pathLen = route.getTotalLength();
+  var AUTO_START = 1.5, AUTO_DUR = 2.5, AUTO_END = 0.62, SEG = 50;
+  var pts = [];
+  for (var i = 0; i <= SEG; i++) {
+    var d = (i / SEG) * AUTO_END * pathLen;
+    var p = route.getPointAtLength(d);
+    var p2 = route.getPointAtLength(Math.min(pathLen, d + 2));
+    pts.push({ x: p.x, y: p.y, a: Math.atan2(p2.y - p.y, p2.x - p.x) * 180 / Math.PI });
+  }
+  gsap.set(auto, { x: pts[0].x, y: pts[0].y, rotation: pts[0].a, transformOrigin: '50% 50%' });
+
+  var tl = gsap.timeline({ paused: true });
+
+  // Pin the not-yet-revealed pieces at t=0 so a cold seek anywhere is correct.
+  tl.set($('share'), { opacity: 0 }, 0);
+  tl.set($('tap'), { opacity: 0 }, 0);
+  tl.set($('bubble'), { opacity: 0 }, 0);
+  tl.set($('subline'), { opacity: 0 }, 0);
+  tl.set(words, { opacity: 0 }, 0);
+  tl.set($('underline'), { scaleX: 0, transformOrigin: 'left center' }, 0);
+  tl.set(autoBody, { scale: 0, opacity: 0, transformOrigin: '50% 50%' }, 0);
+
+  // ---- Scene 1 (0.0–0.7s): phone in place, map, status card + markers settle ----
+  tl.fromTo($('topcard'), { y: -18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out' }, 0.05);
+  tl.fromTo($('pickup'), { scale: 0, transformOrigin: '96px 790px' }, { scale: 1, duration: 0.4, ease: 'back.out(1.6)' }, 0.25);
+  tl.fromTo($('drop'), { scale: 0, transformOrigin: '400px 250px' }, { scale: 1, duration: 0.4, ease: 'back.out(1.6)' }, 0.4);
+
+  // ---- Scene 2 (0.7–1.4s): headline per-word stagger, accent underline under the named word ----
+  tl.fromTo(words, { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: 'power3.out', stagger: 0.1 }, 0.7);
+  tl.fromTo($('underline'), { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 0.35, ease: 'power2.out' }, 1.08);
+
+  // ---- Scene 3 (1.4–2.6s): route self-draws (svg-path-draw); auto pops at pickup and travels it, slowly, to the end ----
+  tl.to(route, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.out' }, 1.4);
+  tl.fromTo(autoBody, { scale: 0, opacity: 0, transformOrigin: '50% 50%' }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(1.7)' }, 1.4);
+  for (var k = 1; k <= SEG; k++) {
+    tl.fromTo(auto,
+      { x: pts[k - 1].x, y: pts[k - 1].y, rotation: pts[k - 1].a, transformOrigin: '50% 50%' },
+      { x: pts[k].x, y: pts[k].y, rotation: pts[k].a, duration: AUTO_DUR / SEG, ease: 'none', immediateRender: false },
+      AUTO_START + (k - 1) * AUTO_DUR / SEG);
+  }
+
+  // ---- Scene 4 (2.6–3.3s): Share trip slides up, tap dot presses it, family bubble pops in ----
+  tl.fromTo($('share'), { y: 48, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 2.6);
+  tl.fromTo($('tap'), { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.12, ease: 'power2.out' }, 2.92);
+  tl.to($('tap'), { scale: 0.8, duration: 0.1, ease: 'power2.in' }, 3.04);
+  tl.to($('tap'), { scale: 1, duration: 0.14, ease: 'power2.out' }, 3.14);
+  // the finger lifts: the dot fades so the button label reads clean during the hold
+  tl.to($('tap'), { opacity: 0, duration: 0.2, ease: 'power2.out' }, 3.32);
+  tl.to($('share'), { scale: 0.95, duration: 0.1, ease: 'power2.in' }, 3.04);
+  tl.to($('share'), { scale: 1, duration: 0.2, ease: 'back.out(2)' }, 3.14);
+  tl.fromTo($('bubble'), { scale: 0.6, opacity: 0, transformOrigin: '12% 100%' }, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(1.7)' }, 3.1);
+  tl.to(check, { strokeDashoffset: 0, duration: 0.25, ease: 'power2.out' }, 3.35);
+
+  // ---- Scene 5 (3.3–4.0s): subline fades in; SOS does one soft glow pulse; only the auto keeps moving ----
+  tl.fromTo($('subline'), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power1.out' }, 3.3);
+  tl.to($('sos'), { boxShadow: '0 0 0 12px rgba(211, 47, 47, 0.22)', scale: 1.06, duration: 0.3, ease: 'power1.out' }, 3.35);
+  tl.to($('sos'), { boxShadow: '0 0 0 0px rgba(211, 47, 47, 0)', scale: 1, duration: 0.3, ease: 'power1.in' }, 3.65);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines['06-family-follow'] = tl;
+})();
+</script>
+</template>

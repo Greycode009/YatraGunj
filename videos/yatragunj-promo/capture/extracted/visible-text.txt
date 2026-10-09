@@ -1,0 +1,36 @@
+YATRAGUNJ (यात्रागञ्ज) — auto-rickshaw booking app for passengers in Nepalgunj, Nepal.
+Brand: primary green #0F7B3F, dark green #0A5A2D, light green #E6F4EC, accent yellow #F5B400,
+ink #101418, muted #59616B, background #F2F4F6, white cards radius 18px, primary button green radius 16px.
+
+SCENES (Nepali headline / English subline — use exactly):
+
+1. LOGO INTRO (0–3 s) — solid green background, the logo scales in, then:
+   यात्रागञ्ज
+   Book an auto anywhere in Nepalgunj
+
+2. HOME SCREEN (3–7 s) — a light street map (off-white, soft grey roads, a few pale-green park patches), a green location pin drops into the centre; white bottom sheet with the title
+   "अटोले तपाईंलाई कहाँ लिन आओस्?" and a green full-width button "पिकअप पक्का गर्नुहोस्".
+   Headline: पिन राख्नुहोस्, अटो बोलाउनुहोस्
+   Subline:  Drop a pin, call an auto
+
+3. PRICE STEP (7–11 s) — white sheet: small grey label "Offer your price", a big price "Rs 60" between a round "−" and a round "+" button; a tap on "+" changes it to "Rs 70"; grey text "Suggested: Rs 60 · You can offer Rs 40 – Rs 90"; green button "Find auto for Rs 70".
+   Headline: तपाईंको मूल्य, तपाईंको छनोट
+   Subline:  Your price, your choice
+
+4. OFFERS (11–15 s) — two white offer cards slide in one after another: round avatar with initials (RB / SK), rider name "Ram Bahadur" / "Sita Kumari", yellow star chip "4.8" / "4.9", "3 min away" / "5 min away", price "Rs 70" / "Rs 65", a green "Accept" button; a tap lands on the first Accept.
+   Headline: नजिकैका राइडर, मिनेटमै
+   Subline:  Nearby riders in minutes
+
+5. SHARED RIDE (15–19 s) — two option cards side by side: "Private · Rs 70" and "Shared · Rs 25 per seat" (Shared highlighted light green with a green border); below it a seat counter 1 → 2 → 3 with the total "Rs 25" → "Rs 50" → "Rs 75".
+   Headline: सीटअनुसार सस्तो
+   Subline:  Share the auto, pay per seat
+
+6. SAFETY (19–23 s) — ride-in-progress: the map with a small auto icon moving along a green route line; a red round "SOS" pill top-right; a white button "Share trip"; a small message bubble "Family" with a link being shared.
+   Headline: परिवारले लाइभ हेर्न सक्छन्
+   Subline:  Family can follow your trip live
+
+7. PAYMENT + RECEIPT (23–27 s) — three chips "Cash", "eSewa", "Khalti" (eSewa selected, green); then a receipt card: green header "भाडा" with "Rs 70", route rows "Dhamboji Chowk → Bheri Hospital", "1.9 km · 9 min", "Paid by eSewa", a check-circle icon.
+   Headline: तपाईंलाई मन पर्ने तरिकाले तिर्नुहोस्
+   Subline:  Pay how you like
+
+8. END CARD (27–30 s) — green background, logo, "यात्रागञ्ज", then "डाउनलोड गर्नुहोस् · Download now", subline "नेपालगञ्जको आफ्नै अटो एप" / "Nepalgunj's own auto app".

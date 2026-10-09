@@ -1,0 +1,313 @@
+<template>
+  <style>
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400; font-display: block; src: url(assets/fonts/NotoSansDevanagari-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 700; font-display: block; src: url(assets/fonts/NotoSansDevanagari-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-devanagari.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+    @font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 900; font-display: block; src: url(assets/fonts/NotoSansDevanagari-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: #101418;
+    }
+    #root .clip { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    #root .f02-ground { background: #F2F4F6; }
+
+    /* headline */
+    #root .f02-headline {
+      position: absolute; left: 0; top: 92px; width: 1920px;
+      text-align: center; font-weight: 900; font-size: 64px; line-height: 76px;
+      letter-spacing: -0.02em; color: #101418; will-change: transform, opacity;
+    }
+
+    /* cards */
+    #root .f02-card {
+      position: absolute; top: 260px; width: 480px; height: 440px;
+      background: #FFFFFF; border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(11, 31, 20, 0.10);
+      overflow: hidden; transform-origin: 50% 50%; will-change: transform, opacity;
+    }
+    #root .f02-bar { position: absolute; left: 0; top: 0; width: 480px; height: 6px; }
+    #root .f02-head { position: absolute; left: 32px; top: 34px; height: 56px; display: flex; align-items: center; gap: 16px; }
+    #root .f02-badge { width: 56px; height: 56px; border-radius: 14px; display: block; flex: 0 0 56px; }
+    #root .f02-badge-admin { background: #101418; display: flex; align-items: center; justify-content: center; }
+    #root .f02-badge-admin svg { width: 34px; height: 34px; display: block; }
+    #root .f02-title { font-weight: 900; font-size: 30px; line-height: 36px; color: #101418; white-space: nowrap; }
+    #root .f02-visual { position: absolute; left: 0; top: 118px; width: 480px; height: 214px; display: flex; align-items: center; justify-content: center; }
+    #root .f02-line {
+      position: absolute; left: 32px; top: 362px; width: 416px; text-align: center;
+      font-weight: 700; font-size: 22px; line-height: 30px; color: #59616B; will-change: transform, opacity;
+    }
+
+    /* mini phone silhouette */
+    #root .f02-phone { width: 118px; height: 214px; background: #101418; border-radius: 22px; padding: 6px; box-sizing: border-box; }
+    #root .f02-screen { position: relative; width: 106px; height: 202px; border-radius: 16px; overflow: hidden; background: #FFFFFF; }
+    #root .f02-abs { position: absolute; }
+    /* passenger: grey map + bottom sheet */
+    #root .f02-map { left: 0; top: 0; width: 106px; height: 140px; background: #F7F7F4; }
+    #root .f02-road-v { left: 44px; top: 0; width: 10px; height: 140px; background: #D9DEE3; }
+    #root .f02-road-h { left: 0; top: 62px; width: 106px; height: 9px; background: #D9DEE3; }
+    #root .f02-park { left: 62px; top: 14px; width: 34px; height: 30px; border-radius: 14px; background: #E6F4EC; }
+    #root .f02-pin { left: 20px; top: 84px; width: 14px; height: 14px; border-radius: 50%; background: #0F7B3F; box-shadow: 0 0 0 3px #FFFFFF; }
+    #root .f02-pin-drop { left: 70px; top: 36px; width: 12px; height: 12px; border-radius: 50%; background: #D32F2F; box-shadow: 0 0 0 3px #FFFFFF; }
+    #root .f02-sheet { left: 0; top: 134px; width: 106px; height: 68px; background: #FFFFFF; border-radius: 12px 12px 0 0; box-shadow: 0 -2px 8px rgba(11,31,20,0.08); }
+    #root .f02-sheet-l1 { left: 12px; top: 146px; width: 60px; height: 7px; border-radius: 4px; background: #E3E7EB; }
+    #root .f02-sheet-l2 { left: 12px; top: 158px; width: 40px; height: 7px; border-radius: 4px; background: #E3E7EB; }
+    #root .f02-btn { left: 12px; top: 174px; width: 82px; height: 18px; border-radius: 7px; background: #0F7B3F; }
+    /* rider: green header band + cards */
+    #root .f02-rbg { left: 0; top: 56px; width: 106px; height: 146px; background: #F2F4F6; }
+    #root .f02-band { left: 0; top: 0; width: 106px; height: 56px; background: #0F7B3F; border-radius: 0 0 12px 12px; }
+    #root .f02-band-l1 { left: 12px; top: 14px; width: 44px; height: 7px; border-radius: 4px; background: rgba(255,255,255,0.85); }
+    #root .f02-band-l2 { left: 12px; top: 28px; width: 70px; height: 7px; border-radius: 4px; background: rgba(255,255,255,0.45); }
+    #root .f02-rcard { left: 10px; width: 86px; height: 40px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 2px 8px rgba(11,31,20,0.10); }
+    #root .f02-rcard-1 { top: 68px; }
+    #root .f02-rcard-2 { top: 116px; }
+    #root .f02-rl { left: 18px; height: 6px; border-radius: 3px; background: #E3E7EB; }
+    #root .f02-rl-1 { top: 78px; width: 40px; }
+    #root .f02-rl-2 { top: 90px; width: 34px; }
+    #root .f02-rl-3 { top: 126px; width: 46px; }
+    #root .f02-rl-4 { top: 138px; width: 60px; }
+    #root .f02-rchip { left: 66px; top: 76px; width: 22px; height: 10px; border-radius: 5px; background: #F5B400; }
+    #root .f02-rbtn { left: 10px; top: 170px; width: 86px; height: 18px; border-radius: 7px; background: #0F7B3F; }
+
+    /* mini browser silhouette (admin) */
+    #root .f02-browser { position: relative; width: 236px; height: 164px; border-radius: 10px; overflow: hidden; background: #FFFFFF; box-shadow: 0 2px 10px rgba(11,31,20,0.12); }
+    #root .f02-tbar { left: 0; top: 0; width: 236px; height: 22px; background: #101418; }
+    #root .f02-dot { top: 8px; width: 6px; height: 6px; border-radius: 50%; }
+    #root .f02-url { left: 84px; top: 7px; width: 68px; height: 8px; border-radius: 4px; background: #2A2F35; }
+    #root .f02-side { left: 0; top: 22px; width: 58px; height: 142px; background: #0A5A2D; }
+    #root .f02-sl { left: 10px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.75); }
+    #root .f02-sl-active { left: 6px; top: 50px; width: 46px; height: 13px; border-radius: 7px; background: rgba(255,255,255,0.2); }
+    #root .f02-body { left: 58px; top: 22px; width: 178px; height: 142px; background: #F2F4F6; }
+    #root .f02-bc { background: #FFFFFF; border-radius: 6px; box-shadow: 0 1px 4px rgba(11,31,20,0.08); }
+    #root .f02-bcl { height: 5px; border-radius: 3px; background: #E3E7EB; }
+    #root .f02-bcn { height: 10px; border-radius: 4px; background: #0F7B3F; }
+
+    /* hub */
+    #root .f02-hub {
+      position: absolute; left: 810px; top: 776px; width: 300px; height: 64px;
+      background: #101418; border-radius: 999px; color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      font-weight: 700; font-size: 24px; line-height: 32px; letter-spacing: 0.01em;
+      box-shadow: 0 6px 20px rgba(11, 31, 20, 0.18); will-change: transform, opacity;
+    }
+    #root .f02-hub-dotwrap { position: relative; width: 14px; height: 14px; flex: 0 0 14px; }
+    #root .f02-hub-dot { position: absolute; inset: 0; border-radius: 50%; background: #0F7B3F; transform-origin: 50% 50%; will-change: transform; }
+    #root .f02-hub-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #0F7B3F; box-sizing: border-box; transform-origin: 50% 50%; opacity: 0; will-change: transform, opacity; }
+
+    /* connectors */
+    #root .f02-wires { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    #root .f02-wires path { fill: none; stroke: #0F7B3F; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* wire labels */
+    #root .f02-tagwrap { position: absolute; width: 0; height: 32px; display: flex; align-items: center; justify-content: center; overflow: visible; }
+    #root .f02-tag {
+      height: 32px; padding: 0 14px; border-radius: 999px; background: #FFFFFF; border: 1.5px solid #E3E7EB;
+      box-sizing: border-box; display: flex; align-items: center; white-space: nowrap;
+      font-weight: 700; font-size: 16px; line-height: 20px; letter-spacing: 0.02em; color: #59616B;
+      box-shadow: 0 2px 8px rgba(11, 31, 20, 0.08); will-change: transform, opacity;
+    }
+  </style>
+
+  <div id="root" data-composition-id="02-overview" data-width="1920" data-height="1080" data-duration="6.6">
+    <div class="clip f02-ground" data-start="0" data-duration="6.6" data-track-index="0"></div>
+
+    <div class="clip" data-start="0" data-duration="6.6" data-track-index="1">
+      <div class="f02-headline" id="f02-headline">One platform, three apps</div>
+
+      <!-- connector wires: card bottom centres -> hub top -->
+      <svg class="f02-wires" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path id="f02-wire-1" d="M 460 700 C 460 748, 900 728, 900 776" />
+        <path id="f02-wire-2" d="M 960 700 L 960 776" />
+        <path id="f02-wire-3" d="M 1460 700 C 1460 748, 1020 728, 1020 776" />
+      </svg>
+
+      <!-- card 1: passenger -->
+      <div class="f02-card" id="f02-card-1" style="left:220px">
+        <div class="f02-bar" style="background:#0F7B3F"></div>
+        <div class="f02-head">
+          <img class="f02-badge" src="assets/logo.png" alt="">
+          <div class="f02-title">Passenger app</div>
+        </div>
+        <div class="f02-visual">
+          <div class="f02-phone"><div class="f02-screen">
+            <div class="f02-abs f02-map"></div>
+            <div class="f02-abs f02-road-v"></div>
+            <div class="f02-abs f02-road-h"></div>
+            <div class="f02-abs f02-park"></div>
+            <div class="f02-abs f02-pin-drop"></div>
+            <div class="f02-abs f02-pin"></div>
+            <div class="f02-abs f02-sheet"></div>
+            <div class="f02-abs f02-sheet-l1"></div>
+            <div class="f02-abs f02-sheet-l2"></div>
+            <div class="f02-abs f02-btn"></div>
+          </div></div>
+        </div>
+        <div class="f02-line" id="f02-line-1">book an auto in 3 taps</div>
+      </div>
+
+      <!-- card 2: rider -->
+      <div class="f02-card" id="f02-card-2" style="left:720px">
+        <div class="f02-bar" style="background:#F5B400"></div>
+        <div class="f02-head">
+          <img class="f02-badge" src="assets/logo-rider.png" alt="">
+          <div class="f02-title">Rider app</div>
+        </div>
+        <div class="f02-visual">
+          <div class="f02-phone"><div class="f02-screen">
+            <div class="f02-abs f02-rbg"></div>
+            <div class="f02-abs f02-band"></div>
+            <div class="f02-abs f02-band-l1"></div>
+            <div class="f02-abs f02-band-l2"></div>
+            <div class="f02-abs f02-rcard f02-rcard-1"></div>
+            <div class="f02-abs f02-rl f02-rl-1"></div>
+            <div class="f02-abs f02-rl f02-rl-2"></div>
+            <div class="f02-abs f02-rchip"></div>
+            <div class="f02-abs f02-rcard f02-rcard-2"></div>
+            <div class="f02-abs f02-rl f02-rl-3"></div>
+            <div class="f02-abs f02-rl f02-rl-4"></div>
+            <div class="f02-abs f02-rbtn"></div>
+          </div></div>
+        </div>
+        <div class="f02-line" id="f02-line-2">get rides, earn, get paid</div>
+      </div>
+
+      <!-- card 3: admin -->
+      <div class="f02-card" id="f02-card-3" style="left:1220px">
+        <div class="f02-bar" style="background:#101418"></div>
+        <div class="f02-head">
+          <div class="f02-badge f02-badge-admin">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+              <path d="M2.5 9h19" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+              <circle cx="6" cy="6.5" r="0.9" fill="#FFFFFF"/>
+              <circle cx="8.8" cy="6.5" r="0.9" fill="#FFFFFF"/>
+              <circle cx="11.6" cy="6.5" r="0.9" fill="#FFFFFF"/>
+              <path d="M6 13h5M6 16.5h8" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="f02-title">Admin panel</div>
+        </div>
+        <div class="f02-visual">
+          <div class="f02-browser">
+            <div class="f02-abs f02-tbar"></div>
+            <div class="f02-abs f02-dot" style="left:10px;background:#FF5F57"></div>
+            <div class="f02-abs f02-dot" style="left:20px;background:#FEBC2E"></div>
+            <div class="f02-abs f02-dot" style="left:30px;background:#28C840"></div>
+            <div class="f02-abs f02-url"></div>
+            <div class="f02-abs f02-side"></div>
+            <div class="f02-abs f02-sl" style="top:32px;width:30px"></div>
+            <div class="f02-abs f02-sl-active"></div>
+            <div class="f02-abs f02-sl" style="top:54px;width:26px;background:#FFFFFF"></div>
+            <div class="f02-abs f02-sl" style="top:72px;width:34px"></div>
+            <div class="f02-abs f02-sl" style="top:86px;width:22px"></div>
+            <div class="f02-abs f02-sl" style="top:100px;width:30px"></div>
+            <div class="f02-abs f02-body"></div>
+            <div class="f02-abs f02-bc" style="left:68px;top:32px;width:50px;height:36px"></div>
+            <div class="f02-abs f02-bcl" style="left:74px;top:38px;width:26px"></div>
+            <div class="f02-abs f02-bcn" style="left:74px;top:50px;width:34px"></div>
+            <div class="f02-abs f02-bc" style="left:124px;top:32px;width:50px;height:36px"></div>
+            <div class="f02-abs f02-bcl" style="left:130px;top:38px;width:26px"></div>
+            <div class="f02-abs f02-bcn" style="left:130px;top:50px;width:30px"></div>
+            <div class="f02-abs f02-bc" style="left:180px;top:32px;width:46px;height:36px"></div>
+            <div class="f02-abs f02-bcl" style="left:186px;top:38px;width:24px"></div>
+            <div class="f02-abs f02-bcn" style="left:186px;top:50px;width:28px;background:#F5B400"></div>
+            <div class="f02-abs f02-bc" style="left:68px;top:76px;width:158px;height:78px"></div>
+            <div class="f02-abs f02-bcl" style="left:76px;top:86px;width:60px"></div>
+            <div class="f02-abs f02-bcl" style="left:76px;top:98px;width:140px"></div>
+            <div class="f02-abs f02-bcl" style="left:76px;top:110px;width:120px"></div>
+            <div class="f02-abs f02-bcl" style="left:76px;top:122px;width:134px"></div>
+            <div class="f02-abs f02-bcl" style="left:76px;top:134px;width:96px"></div>
+          </div>
+        </div>
+        <div class="f02-line" id="f02-line-3">run the whole operation</div>
+      </div>
+
+      <!-- hub -->
+      <div class="f02-hub" id="f02-hub">
+        <div class="f02-hub-dotwrap">
+          <div class="f02-hub-ring" id="f02-hub-ring"></div>
+          <div class="f02-hub-dot" id="f02-hub-dot"></div>
+        </div>
+        <div>Realtime API</div>
+      </div>
+
+      <!-- wire labels (pills riding the wires) -->
+      <div class="f02-tagwrap" style="left:680px;top:722px"><div class="f02-tag" id="f02-tag-1">offers · tracking · payments</div></div>
+      <div class="f02-tagwrap" style="left:960px;top:722px"><div class="f02-tag" id="f02-tag-2">requests · GPS · earnings</div></div>
+      <div class="f02-tagwrap" style="left:1240px;top:722px"><div class="f02-tag" id="f02-tag-3">approvals · fares · SOS</div></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      /* svg-path-draw setup: measure each wire, hide it fully via dash offset */
+      ["#f02-wire-1", "#f02-wire-2", "#f02-wire-3"].forEach(function (sel) {
+        var p = document.querySelector(sel);
+        if (!p) return;
+        var len = p.getTotalLength() * 1.02;
+        gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+      });
+
+      /* Scene 1 (0.0-0.8s): headline fades up */
+      tl.fromTo("#f02-headline",
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.08);
+
+      /* Scene 2 (0.8-2.6s): cards spring-pop in, left -> right (power3 settle, no overshoot) */
+      var cards = ["#f02-card-1", "#f02-card-2", "#f02-card-3"];
+      var lines = ["#f02-line-1", "#f02-line-2", "#f02-line-3"];
+      cards.forEach(function (sel, i) {
+        var at = 0.85 + i * 0.2;
+        tl.fromTo(sel,
+          { scale: 0, opacity: 0, y: 24 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, at);
+        tl.fromTo(lines[i],
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, at + 0.7);
+      });
+
+      /* Scene 3 (2.6-4.0s): hub pill fades in, wires self-draw into it */
+      tl.fromTo("#f02-hub",
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 2.6);
+      tl.to("#f02-wire-1", { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, 2.78);
+      tl.to("#f02-wire-2", { strokeDashoffset: 0, duration: 0.4,  ease: "power2.out" }, 3.18);
+      tl.to("#f02-wire-3", { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, 3.45);
+
+      /* hub dot: slow pulse, unrolled as finite tweens (no repeat/yoyo) */
+      for (var k = 0; k < 4; k++) {
+        var t0 = 2.9 + k * 0.8;
+        tl.fromTo("#f02-hub-ring",
+          { scale: 0.7, opacity: 0.7 },
+          { scale: 2.6, opacity: 0, duration: 0.65, ease: "power2.out" }, t0);
+        tl.fromTo("#f02-hub-dot",
+          { scale: 1 },
+          { scale: 1.3, duration: 0.3, ease: "power1.inOut" }, t0);
+        tl.to("#f02-hub-dot",
+          { scale: 1, duration: 0.35, ease: "power1.inOut" }, t0 + 0.3);
+      }
+
+      /* Scene 4 (4.0-6.0s): labels fade in along the wires, then hold */
+      ["#f02-tag-1", "#f02-tag-2", "#f02-tag-3"].forEach(function (sel, i) {
+        tl.fromTo(sel,
+          { opacity: 0, y: 8 },
+          { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 4.05 + i * 0.3);
+      });
+
+      /* pin the frame length to the fixed 6s duration */
+      tl.set({}, {}, 6);
+
+      window.__timelines["02-overview"] = tl;
+    })();
+  </script>
+</template>

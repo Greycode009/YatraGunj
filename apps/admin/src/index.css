@@ -1,12 +1,48 @@
 @import 'tailwindcss';
 @import 'maplibre-gl/dist/maplibre-gl.css';
 
-/* Brand colours, usable as bg-brand, text-brand, etc. */
+/*
+ * One neutral ramp (the same greys as the mobile apps) and one accent, the brand green.
+ * The slate scale is remapped, so every `slate-*` class in the pages uses these greys.
+ */
 @theme {
   --color-brand: #0f7b3f;
   --color-brand-dark: #0a5a2d;
+
+  --color-slate-50: #f5f5f2;
+  --color-slate-100: #eeeeea;
+  --color-slate-200: #e5e5e1;
+  --color-slate-300: #d4d5d0;
+  --color-slate-400: #9ea29d;
+  --color-slate-500: #6e736e;
+  --color-slate-600: #535853;
+  --color-slate-700: #3d413d;
+  --color-slate-800: #2a2d2a;
+  --color-slate-900: #191b19;
+
+  --font-sans: 'Instrument Sans', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html[lang|='ne'] {
+  --font-sans: 'Noto Sans Devanagari', 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', 'Nirmala UI', sans-serif;
 }
 
 body {
-  @apply bg-slate-100 text-slate-900 antialiased;
+  @apply bg-slate-50 font-sans text-slate-900 antialiased;
+  /* Figures line up in tables and stat rows. */
+  font-variant-numeric: tabular-nums;
 }
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* The one live thing on screen (open SOS): a slow ring around a dot, nothing else moves. */
+@keyframes live-ring {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(2.4); opacity: 0; }
+}
+.live-dot { position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: currentColor; }
+.live-dot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: currentColor; animation: live-ring 1.6s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .live-dot::after { animation: none; } }

@@ -11,7 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { COMPLAINT_LIMITS, type ComplaintCategory, type ComplaintView } from '@autoride/types';
 import { Chip } from './design';
 import { nepalDateTime } from './history';
-import { colors, shadow, shadowStrong } from './theme';
+import { colors, shadowStrong } from './theme';
 import { Banner, BigButton, Icon, TextField } from './ui';
 
 export function ReportSheet(props: {
@@ -41,9 +41,9 @@ export function ReportSheet(props: {
     <Modal visible={props.visible} transparent animationType="slide" onRequestClose={props.onClose}>
       <Pressable style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.45)' }} onPress={props.onClose} accessibilityLabel={t('safety.close')} />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <SafeAreaView edges={['bottom']} style={[{ backgroundColor: colors.card, borderTopLeftRadius: 26, borderTopRightRadius: 26, padding: 18, gap: 12, maxHeight: '90%' }, shadowStrong]}>
+        <SafeAreaView edges={['bottom']} style={[{ backgroundColor: colors.card, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 20, gap: 12, maxHeight: '90%' }, shadowStrong]}>
           <View style={{ alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: colors.border }} />
-          <Text style={{ fontSize: 20, fontWeight: '900', color: colors.text }}>{t('support.reportTitle')}</Text>
+          <Text style={{ fontSize: 20, fontWeight: '600', color: colors.text }}>{t('support.reportTitle')}</Text>
 
           {props.sent ? (
             <>
@@ -75,7 +75,7 @@ export function ReportSheet(props: {
                       }}
                     >
                       <Icon name={on ? 'radiobox-marked' : 'radiobox-blank'} size={22} color={on ? colors.primary : colors.subtle} />
-                      <Text style={{ flex: 1, fontSize: 16, fontWeight: '700', color: colors.text }}>{t(`support.categories.${code}`)}</Text>
+                      <Text style={{ flex: 1, fontSize: 16, fontWeight: '500', color: colors.text }}>{t(`support.categories.${code}`)}</Text>
                     </Pressable>
                   );
                 })}
@@ -114,18 +114,18 @@ export function TicketCard({ ticket }: { ticket: ComplaintView }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === 'en' ? 'en' : 'ne';
   return (
-    <View style={[{ backgroundColor: colors.card, borderRadius: 18, padding: 14, gap: 10 }, shadow]}>
+    <View style={{ backgroundColor: colors.card, borderRadius: 16, borderWidth: 1, borderColor: colors.border, padding: 16, gap: 12 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <Text style={{ flex: 1, fontSize: 13, fontWeight: '700', color: colors.muted }}>{nepalDateTime(ticket.createdAt, lang)}</Text>
+        <Text style={{ flex: 1, fontSize: 13, fontWeight: '500', color: colors.muted }}>{nepalDateTime(ticket.createdAt, lang)}</Text>
         <Chip label={t(`support.status.${ticket.status}`)} tone={STATUS_TONE[ticket.status]} />
       </View>
-      <Text style={{ fontSize: 16, fontWeight: '900', color: colors.text }}>{t(`support.categories.${ticket.category}`)}</Text>
+      <Text style={{ fontSize: 16, fontWeight: '500', color: colors.text }}>{t(`support.categories.${ticket.category}`)}</Text>
       <Text style={{ fontSize: 14, color: colors.text }}>{ticket.description}</Text>
       {ticket.reply ? (
         <View style={{ backgroundColor: colors.primaryLight, borderRadius: 14, padding: 12, gap: 4 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             <Icon name="headset" size={16} color={colors.primaryDark} />
-            <Text style={{ fontSize: 13, fontWeight: '800', color: colors.primaryDark }}>{t('support.reply')}</Text>
+            <Text style={{ fontSize: 13, fontWeight: '500', color: colors.primaryDark }}>{t('support.reply')}</Text>
             {ticket.repliedAt ? <Text style={{ fontSize: 12, color: colors.primaryDark, marginLeft: 'auto' }}>{nepalDateTime(ticket.repliedAt, lang)}</Text> : null}
           </View>
           <Text style={{ fontSize: 15, color: colors.text }}>{ticket.reply}</Text>

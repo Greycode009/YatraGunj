@@ -31,7 +31,7 @@ export function PaymentChooser({ value, onChange, disabled }: { value: PaymentMe
   const { t } = useTranslation();
   return (
     <View style={{ gap: 6 }}>
-      <Text style={{ fontSize: 13, fontWeight: '700', color: colors.muted }}>{t('payment.chooseHint')}</Text>
+      <Text style={{ fontSize: 13, fontWeight: '500', color: colors.muted }}>{t('payment.chooseHint')}</Text>
       <View style={{ flexDirection: 'row', gap: 8 }}>
         {OPTIONS.map((o) => {
           const on = value === o.method;
@@ -55,7 +55,7 @@ export function PaymentChooser({ value, onChange, disabled }: { value: PaymentMe
               }}
             >
               <Icon name={o.icon} size={22} color={on ? o.color : colors.muted} />
-              <Text style={{ fontSize: 14, fontWeight: '800', color: on ? o.color : colors.text }}>{methodLabel(t, o.method)}</Text>
+              <Text style={{ fontSize: 14, fontWeight: '500', color: on ? o.color : colors.text }}>{methodLabel(t, o.method)}</Text>
             </Pressable>
           );
         })}

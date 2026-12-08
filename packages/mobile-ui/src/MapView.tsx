@@ -47,11 +47,25 @@ export const MapView = forwardRef<MapViewHandle, MapViewProps>(function MapView(
     if (ready && fitJson) run(`window.__fit(${fitJson}, 40)`);
   }, [ready, fitJson]);
 
+  // A camera move asked for before the map loaded would be lost: keep the latest and run it on load.
+  const readyRef = useRef(false);
+  const pendingCamera = useRef<string | null>(null);
+  const camera = (js: string) => {
+    if (readyRef.current) run(js);
+    else pendingCamera.current = js;
+  };
+  useEffect(() => {
+    if (!ready) return;
+    readyRef.current = true;
+    if (pendingCamera.current) run(pendingCamera.current);
+    pendingCamera.current = null;
+  }, [ready]);
+
   useImperativeHandle(
     ref,
     () => ({
-      flyTo: (lat, lng, zoom) => run(`window.__flyTo(${lat}, ${lng}, ${zoom ?? 'undefined'})`),
-      fitTo: (points, padding) => run(`window.__fit(${JSON.stringify(points)}, ${padding ?? 60})`),
+      flyTo: (lat, lng, zoom) => camera(`window.__flyTo(${lat}, ${lng}, ${zoom ?? 'undefined'})`),
+      fitTo: (points, padding) => camera(`window.__fit(${JSON.stringify(points)}, ${padding ?? 60})`),
     }),
     [],
   );

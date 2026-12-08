@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 import type { DriverMeView } from '@autoride/types';
-import { Banner, BigButton, Card, colors, errorMessage, Icon, type IconName, PulseRing, shadow } from '@autoride/mobile-ui';
+import { Banner, BigButton, Card, colors, errorMessage, Icon, type IconName } from '@autoride/mobile-ui';
 import { DriverHeader } from '@/components/driver-header';
 import { api } from '@/lib/api';
 import { queryKeys } from '@/lib/queries';
@@ -38,13 +38,13 @@ export function RegistrationView({ driver }: { driver: DriverMeView }) {
 
   return (
     <View style={{ gap: 16, paddingBottom: 24 }}>
-      <DriverHeader driver={driver} online={null} />
+      <DriverHeader driver={driver} />
 
-      <View style={{ paddingHorizontal: 16, gap: 14 }}>
+      <View style={{ paddingHorizontal: 16, gap: 12 }}>
         {status === 'PENDING_REVIEW' ? (
-          <Card style={{ alignItems: 'center', paddingVertical: 26 }}>
-            <PulseRing size={52} color={colors.accent} icon="file-search-outline" />
-            <Text style={{ fontSize: 22, fontWeight: '900', color: colors.text }}>{t('driverApp.register.underReviewTitle')}</Text>
+          <Card style={{ alignItems: 'center', paddingVertical: 24 }}>
+            <Icon name="file-search-outline" size={40} color={colors.subtle} />
+            <Text style={{ fontSize: 20, fontWeight: '600', color: colors.text, textAlign: 'center' }}>{t('driverApp.register.underReviewTitle')}</Text>
             <Text style={{ fontSize: 16, color: colors.muted, textAlign: 'center', lineHeight: 23 }}>{t('driverApp.register.underReview')}</Text>
           </Card>
         ) : status === 'SUSPENDED' ? (
@@ -55,13 +55,13 @@ export function RegistrationView({ driver }: { driver: DriverMeView }) {
         ) : (
           <>
             <Card>
-              <Text style={{ fontSize: 21, fontWeight: '900', color: colors.text }}>{t('driverApp.register.title')}</Text>
+              <Text style={{ fontSize: 20, fontWeight: '600', color: colors.text }}>{t('driverApp.register.title')}</Text>
               <View style={{ flexDirection: 'row', gap: 6 }}>
                 {steps.map((s) => (
-                  <View key={s.label} style={{ flex: 1, height: 8, borderRadius: 4, backgroundColor: s.done ? colors.primary : colors.border }} />
+                  <View key={s.label} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: s.done ? colors.primary : colors.border }} />
                 ))}
               </View>
-              <Text style={{ fontSize: 14, color: colors.muted, fontWeight: '600' }}>
+              <Text style={{ fontSize: 14, color: colors.subtle }}>
                 {doneCount} / {steps.length} {t('driverApp.register.done')}
               </Text>
             </Card>
@@ -77,21 +77,26 @@ export function RegistrationView({ driver }: { driver: DriverMeView }) {
               <Pressable key={step.label} onPress={() => router.push(step.href)} disabled={!editable}>
                 {({ pressed }) => (
                   <View
-                    style={[
-                      { backgroundColor: colors.card, borderRadius: 18, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 14, opacity: pressed ? 0.85 : 1 },
-                      shadow,
-                    ]}
+                    style={{
+                      backgroundColor: colors.card,
+                      borderRadius: 16,
+                      borderWidth: 1,
+                      borderColor: colors.border,
+                      padding: 16,
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: 12,
+                      opacity: pressed ? 0.85 : 1,
+                    }}
                   >
-                    <View style={{ width: 50, height: 50, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: step.done ? colors.primaryLight : colors.background }}>
-                      <Icon name={step.icon} size={26} color={step.done ? colors.primary : colors.muted} />
-                    </View>
+                    <Icon name={step.done ? 'check-circle' : step.icon} size={26} color={step.done ? colors.primary : colors.subtle} />
                     <View style={{ flex: 1 }}>
-                      <Text style={{ fontSize: 18, fontWeight: '800', color: colors.text }}>{step.label}</Text>
-                      <Text style={{ fontSize: 14, fontWeight: '700', color: step.done ? colors.primary : colors.warning }}>
-                        {step.done ? `✓ ${t('driverApp.register.done')}` : t('driverApp.register.todo')}
+                      <Text style={{ fontSize: 17, fontWeight: '600', color: colors.text }}>{step.label}</Text>
+                      <Text style={{ fontSize: 14, color: step.done ? colors.primary : colors.warning }}>
+                        {step.done ? t('driverApp.register.done') : t('driverApp.register.todo')}
                       </Text>
                     </View>
-                    <Icon name="chevron-right" size={28} color={colors.subtle} />
+                    <Icon name="chevron-right" size={24} color={colors.subtle} />
                   </View>
                 )}
               </Pressable>

@@ -14,6 +14,7 @@ export default function VerifyScreen() {
       onVerify={async (code) => {
         const res = await api.auth.verifyOtp(phone, code, 'DRIVER');
         signIn(res.user);
+        if (router.canDismiss()) router.dismissAll();
         router.replace('/home');
       }}
       onResend={() => api.auth.requestOtp(phone).then(() => undefined)}

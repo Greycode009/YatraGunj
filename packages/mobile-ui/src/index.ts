@@ -13,3 +13,4 @@ export * from './safety';
 export * from './payments';
 export * from './support';
 export * from './intro';
+export * from './nav';

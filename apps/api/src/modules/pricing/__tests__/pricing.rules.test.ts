@@ -13,13 +13,14 @@ describe('calculateFare', () => {
     expect(calculateFare(rule, 3200, 600).suggestedFare).toBe(8500);
   });
 
-  it('gives an offer range around the suggestion, never below the minimum fare', () => {
+  it('lets the passenger offer less than the suggestion, even on a minimum-fare trip', () => {
     const short = calculateFare(rule, 500, 120);
-    expect(short.minFare).toBe(5000);
+    expect(short.minFare).toBe(4000); // 80% of Rs 50
+    expect(short.minFare).toBeLessThan(short.suggestedFare);
     expect(short.maxFare).toBe(7500);
 
     const long = calculateFare(rule, 5000, 900); // 12000
-    expect(long.minFare).toBe(10000); // 80% = Rs 96, rounded up to Rs 100 (Rs 5 steps)
+    expect(long.minFare).toBe(9500); // 80% = Rs 96, rounded down to Rs 95 (Rs 5 steps)
     expect(long.maxFare).toBe(18000);
   });
 

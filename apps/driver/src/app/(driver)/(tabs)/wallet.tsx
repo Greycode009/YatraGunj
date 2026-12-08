@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Text, View } from 'react-native';
 import type { OnlinePaymentMethod, WalletEntryView } from '@autoride/types';
-import { Banner, BigButton, Body, colors, errorMessage, Loading, openCheckout, rupees, SectionHeader, shadow } from '@autoride/mobile-ui';
+import { Banner, BigButton, Body, colors, errorMessage, Loading, openCheckout, rupees, SectionHeader, tabular } from '@autoride/mobile-ui';
 import { api } from '@/lib/api';
 import { queryKeys, useWallet } from '@/lib/queries';
 import { useOnReconnect } from '@/lib/realtime';
@@ -44,12 +44,12 @@ export default function WalletScreen() {
 
   const header = (
     <View style={{ gap: 14, marginBottom: 4 }}>
-      <View style={[{ backgroundColor: owes ? colors.danger : colors.primary, borderRadius: 22, padding: 20, gap: 4 }, shadow]}>
-        <Text style={{ color: 'rgba(255,255,255,0.85)', fontSize: 15, fontWeight: '700' }}>
+      <View style={{ backgroundColor: colors.card, borderRadius: 16, borderWidth: 1, borderColor: colors.border, padding: 20, gap: 4 }}>
+        <Text style={{ color: colors.muted, fontSize: 15 }}>
           {w.balance === 0 ? t('wallet.settled') : owes ? t('wallet.youOwe') : t('wallet.owedToYou')}
         </Text>
-        <Text style={{ color: colors.white, fontSize: 40, fontWeight: '900' }}>{rupees(Math.abs(w.balance))}</Text>
-        <Text style={{ color: 'rgba(255,255,255,0.85)', fontSize: 13 }}>{t('wallet.maxDues', { max: rupees(w.maxDues) })}</Text>
+        <Text style={[{ color: owes ? colors.danger : colors.text, fontSize: 40, fontWeight: '600' }, tabular]}>{rupees(Math.abs(w.balance))}</Text>
+        <Text style={{ color: colors.subtle, fontSize: 14 }}>{t('wallet.maxDues', { max: rupees(w.maxDues) })}</Text>
       </View>
 
       {!w.canTakeRides && <Banner kind="error">{t('wallet.blocked', { amount: rupees(-w.balance) })}</Banner>}
@@ -98,20 +98,20 @@ function EntryRow({ entry }: { entry: WalletEntryView }) {
   const plus = entry.amount > 0;
   const when = new Date(entry.createdAt);
   return (
-    <View style={[{ backgroundColor: colors.card, borderRadius: 16, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 10 }, shadow]}>
+    <View style={{ backgroundColor: colors.card, borderRadius: 12, borderWidth: 1, borderColor: colors.border, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text }}>{t(`wallet.types.${entry.type}`)}</Text>
-        <Text style={{ fontSize: 12, color: colors.muted }}>
+        <Text style={{ fontSize: 15, fontWeight: '600', color: colors.text }}>{t(`wallet.types.${entry.type}`)}</Text>
+        <Text style={{ fontSize: 13, color: colors.subtle }}>
           {when.toLocaleDateString()} {when.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
           {entry.note ? ` · ${entry.note}` : ''}
         </Text>
       </View>
       <View style={{ alignItems: 'flex-end' }}>
-        <Text style={{ fontSize: 17, fontWeight: '900', color: plus ? colors.primary : colors.danger }}>
+        <Text style={[{ fontSize: 17, fontWeight: '600', color: plus ? colors.primary : colors.danger }, tabular]}>
           {plus ? '+' : '−'}
           {rupees(Math.abs(entry.amount))}
         </Text>
-        <Text style={{ fontSize: 11, color: colors.subtle }}>= {rupees(entry.balanceAfter)}</Text>
+        <Text style={[{ fontSize: 12, color: colors.subtle }, tabular]}>= {rupees(entry.balanceAfter)}</Text>
       </View>
     </View>
   );

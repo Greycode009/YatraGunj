@@ -42,6 +42,8 @@ import {
   SosButton,
   SosSheet,
   StepProgress,
+  tabular,
+  weight,
 } from '@autoride/mobile-ui';
 import { DriverCard, OfferCard, RideEnd, RidePayment, TripCode } from '@/components/ride-parts';
 import { api } from '@/lib/api';
@@ -109,7 +111,8 @@ export default function RideScreen() {
       <RideEnd
         ride={ride}
         onDone={() => {
-          void queryClient.invalidateQueries({ queryKey: queryKeys.activeRide });
+          // Clear it now: home would otherwise see the old ride and open it again.
+          queryClient.setQueryData(queryKeys.activeRide, null);
           router.replace('/home');
         }}
       />
@@ -207,15 +210,15 @@ export default function RideScreen() {
       {/* progress floating over the map (once a driver is coming) */}
       {!bidding && (
         <SafeAreaView edges={['top']} style={{ position: 'absolute', top: 0, left: 0, right: 0, padding: 12 }}>
-          <View style={[{ backgroundColor: colors.card, borderRadius: 18, padding: 14, gap: 10 }, shadow]}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-              <Text style={{ flex: 1, fontSize: 18, fontWeight: '900', color: colors.text }}>{title}</Text>
+          <View style={[{ backgroundColor: colors.card, borderRadius: 16, padding: 16, gap: 12, borderWidth: 1, borderColor: colors.border }, shadow]}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+              <Text style={{ flex: 1, fontSize: 18, fontWeight: weight.semibold, color: colors.text }}>{title}</Text>
               <SosButton onPress={() => setSosOpen(true)} />
             </View>
             <StepProgress current={step} steps={[t('riderApp.ride.steps.coming'), t('riderApp.ride.steps.arrived'), t('riderApp.ride.steps.onTrip')]} />
             {ride.rideType === 'SHARED' && (
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-                <Chip icon="account-group" label={t('shared.badge', { count: ride.seats })} tone="blue" />
+                <Chip icon="account-group" label={t('shared.badge', { count: ride.seats })} />
                 {ride.pool && (
                   <Chip label={t('shared.poolInfo', { passengers: ride.pool.passengers, taken: ride.pool.seatsTaken, total: ride.pool.seatsTotal })} />
                 )}
@@ -230,24 +233,24 @@ export default function RideScreen() {
 
         {bidding ? (
           <>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              <PulseRing size={34} />
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 19, fontWeight: '900', color: colors.text }}>{t('riderApp.searching.title')}</Text>
-                <Text style={{ fontSize: 13, color: colors.muted }}>{t('riderApp.searching.subtitle')}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+              <PulseRing size={36} />
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={{ fontSize: 19, fontWeight: weight.semibold, color: colors.text }}>{t('riderApp.searching.title')}</Text>
+                <Text style={{ fontSize: 14, color: colors.subtle, lineHeight: 20 }}>{t('riderApp.searching.subtitle')}</Text>
                 {ride.rideType === 'SHARED' && (
-                  <Chip icon="account-group" label={`${t('shared.badge', { count: ride.seats })} · ${rupees(ride.offeredFare)}`} tone="blue" style={{ marginTop: 4 }} />
+                  <Chip icon="account-group" label={`${t('shared.badge', { count: ride.seats })} · ${rupees(ride.offeredFare)}`} style={{ marginTop: 4 }} />
                 )}
               </View>
             </View>
-            <ScrollView style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 10, paddingBottom: 4 }}>
+            <ScrollView style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 12, paddingBottom: 4 }}>
               {offers.length === 0 ? (
                 <Body muted center>
                   {t('riderApp.searching.waiting')}
                 </Body>
               ) : (
                 <>
-                  <SectionHeader title={t('riderApp.searching.offersTitle')} right={<Chip label={String(offers.length)} tone="green" />} />
+                  <SectionHeader title={t('riderApp.searching.offersTitle')} right={<Text style={[{ fontSize: 15, color: colors.subtle }, tabular]}>{offers.length}</Text>} />
                   {offers.map((offer) => (
                     <OfferCard key={offer.id} offer={offer} busy={busyOffer === offer.id} onAccept={() => void accept(offer)} />
                   ))}
@@ -256,18 +259,18 @@ export default function RideScreen() {
             </ScrollView>
           </>
         ) : (
-          <ScrollView style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 14 }}>
+          <ScrollView style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 16 }}>
             {ride.tripOtp && ride.status !== 'IN_PROGRESS' && <TripCode code={ride.tripOtp} />}
             {ride.driver && <DriverCard driver={ride.driver} price={ride.agreedFare} />}
             {ride.driver && <RidePayment ride={ride} />}
-            <BigButton variant="secondary" icon="share-variant" label={t('safety.shareTrip')} loading={sharing} onPress={() => void shareTrip()} style={{ minHeight: 50 }} />
+            <BigButton variant="secondary" icon="share-variant" label={t('safety.shareTrip')} loading={sharing} onPress={() => void shareTrip()} />
             {shareFallback && <Banner kind="info">{shareFallback}</Banner>}
           </ScrollView>
         )}
 
         {ride.status !== 'IN_PROGRESS' && (
-          <Pressable onPress={() => setCancelOpen(true)} style={{ alignSelf: 'center', padding: 4 }}>
-            <Text style={{ color: colors.danger, fontSize: 14, fontWeight: '700' }}>
+          <Pressable onPress={() => setCancelOpen(true)} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'center', paddingVertical: 8, paddingHorizontal: 16 }}>
+            <Text style={{ color: colors.danger, fontSize: 15, fontWeight: weight.medium }}>
               {bidding ? t('riderApp.searching.cancel') : t('riderApp.ride.cancel')}
             </Text>
           </Pressable>

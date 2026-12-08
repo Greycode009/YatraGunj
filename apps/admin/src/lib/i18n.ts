@@ -16,6 +16,12 @@ void i18n.use(initReactI18next).init({
   interpolation: { escapeValue: false },
 });
 
+// Keep <html lang> in step, so the Devanagari font leads in Nepali.
+document.documentElement.lang = i18n.language;
+i18n.on('languageChanged', (lng) => {
+  document.documentElement.lang = lng;
+});
+
 export function setLanguage(language: Language): void {
   localStorage.setItem(LANGUAGE_KEY, language);
   void i18n.changeLanguage(language);

@@ -8,8 +8,8 @@ import { KeyboardAvoidingView, Platform, Pressable, Text, View } from 'react-nat
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { errorMessage } from './errors';
 import { BrandLogo } from './intro';
-import { colors } from './theme';
-import { BigButton, Body, Screen, TextField, Title } from './ui';
+import { colors, tabular, weight } from './theme';
+import { BigButton, Body, Icon, Screen, TextField, Title } from './ui';
 
 export function PhoneLoginScreen(props: {
   title: string;
@@ -37,15 +37,16 @@ export function PhoneLoginScreen(props: {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.primary }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.card }}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
-        <View style={{ padding: 24, paddingTop: 48, gap: 8 }}>
-          <BrandLogo size={72} style={{ marginBottom: 6 }} />
-          <Text style={{ color: colors.white, fontSize: 32, fontWeight: '800' }}>{t('common.appName')}</Text>
-          <Text style={{ color: colors.white, fontSize: 18 }}>{props.subtitle}</Text>
-        </View>
-        <View style={{ flex: 1, backgroundColor: colors.background, borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 24, gap: 20 }}>
-          <Title>{props.title}</Title>
+        <View style={{ flex: 1, padding: 24, paddingTop: 48, gap: 24 }}>
+          <View style={{ gap: 8 }}>
+            <BrandLogo size={56} style={{ marginBottom: 16 }} />
+            <Text accessibilityRole="header" accessibilityLabel={props.title} style={{ color: colors.text, fontSize: 28, fontWeight: weight.semibold }}>
+              {t('common.appName')}
+            </Text>
+            <Text style={{ color: colors.muted, fontSize: 17, lineHeight: 24 }}>{props.subtitle}</Text>
+          </View>
           <TextField
             label={t('auth.enterPhone')}
             placeholder={t('auth.phonePlaceholder')}
@@ -57,8 +58,10 @@ export function PhoneLoginScreen(props: {
             autoFocus
           />
           <BigButton label={t('auth.sendOtp')} onPress={() => void submit()} loading={loading} disabled={!/^9[78]\d{8}$/.test(phone)} />
-          <Pressable onPress={props.onToggleLanguage} style={{ alignSelf: 'center', padding: 12 }}>
-            <Body muted>{props.languageLabel}</Body>
+          <View style={{ flex: 1 }} />
+          <Pressable onPress={props.onToggleLanguage} accessibilityRole="button" style={{ alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 6, padding: 12 }}>
+            <Icon name="translate" size={18} color={colors.subtle} />
+            <Text style={{ fontSize: 15, color: colors.muted }}>{props.languageLabel}</Text>
           </Pressable>
         </View>
       </KeyboardAvoidingView>
@@ -123,7 +126,7 @@ export function OtpScreen(props: {
           setCode(digits);
           if (digits.length === 6) void verify(digits); // auto-submit when complete
         }}
-        style={{ fontSize: 32, letterSpacing: 12, textAlign: 'center' }}
+        style={[{ fontSize: 30, letterSpacing: 10, textAlign: 'center' }, tabular]}
         error={error}
         autoFocus
       />

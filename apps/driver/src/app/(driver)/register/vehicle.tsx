@@ -63,7 +63,7 @@ function VehicleForm({ initial }: { initial: { type: VehicleType; plate: string;
               }}
             >
               <Text style={{ fontSize: 30 }}>{o.icon}</Text>
-              <Text style={{ fontSize: sizes.small, fontWeight: '700', textAlign: 'center', color: colors.text }}>{o.label}</Text>
+              <Text style={{ fontSize: sizes.small, fontWeight: '500', textAlign: 'center', color: colors.text }}>{o.label}</Text>
             </Pressable>
           );
         })}

@@ -6,46 +6,47 @@ import { useTranslation } from 'react-i18next';
 import { Linking, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { type PaymentMethod, RIDER_TAGS, type RideBidView, type RideDriverInfo, type RideView, type SubmitRatingRequest } from '@autoride/types';
-import { Avatar, Banner, BigButton, Chip, colors, errorMessage, Icon, methodLabel, minutes, openCheckout, PaymentChooser, RatingCard, rupees, shadow } from '@autoride/mobile-ui';
+import { Avatar, Banner, BigButton, colors, errorMessage, Icon, methodLabel, minutes, openCheckout, PaymentChooser, RatingCard, rupees, tabular, weight } from '@autoride/mobile-ui';
 import { api } from '@/lib/api';
 import { queryKeys, useMyRating } from '@/lib/queries';
+
+const card = { backgroundColor: colors.card, borderRadius: 16, borderWidth: 1, borderColor: colors.border } as const;
 
 export function OfferCard({ offer, onAccept, busy }: { offer: RideBidView; onAccept: () => void; busy: boolean }) {
   const { t } = useTranslation();
   return (
-    <View style={[{ backgroundColor: colors.card, borderRadius: 18, padding: 14, gap: 12, borderWidth: 1, borderColor: colors.border }, shadow]}>
+    <View style={[card, { padding: 16, gap: 16 }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-        <Avatar name={offer.driver.name} size={46} />
+        <Avatar name={offer.driver.name} size={44} />
         <View style={{ flex: 1, gap: 4 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-            <Text style={{ fontSize: 17, fontWeight: '900', color: colors.text }} numberOfLines={1}>
+            <Text style={{ fontSize: 17, fontWeight: weight.medium, color: colors.text, flexShrink: 1 }} numberOfLines={1}>
               {offer.driver.name ?? '—'}
             </Text>
-            {offer.driver.verified && <Icon name="check-decagram" size={18} color={colors.info} />}
+            {offer.driver.verified && <Icon name="check-decagram" size={16} color={colors.primary} />}
           </View>
-          <View style={{ flexDirection: 'row', gap: 6, flexWrap: 'wrap' }}>
-            <Chip icon="star" label={offer.driver.rating.toFixed(1)} tone="yellow" />
-            <Chip icon="clock-outline" label={t('riderApp.searching.eta', { time: minutes(offer.etaSeconds) })} />
-          </View>
+          <Text style={[{ fontSize: 14, color: colors.subtle }, tabular]}>
+            {t('riderApp.ride.ratingShort', { rating: offer.driver.rating.toFixed(1) })} · {t('riderApp.searching.eta', { time: minutes(offer.etaSeconds) })}
+          </Text>
         </View>
-        <View style={{ alignItems: 'flex-end' }}>
-          <Text style={{ fontSize: 26, fontWeight: '900', color: colors.text }}>{rupees(offer.amount)}</Text>
-          {offer.isCounterOffer && <Text style={{ fontSize: 12, fontWeight: '700', color: colors.warning }}>{t('riderApp.searching.counter')}</Text>}
+        <View style={{ alignItems: 'flex-end', gap: 2 }}>
+          <Text style={[{ fontSize: 24, fontWeight: weight.semibold, color: colors.text }, tabular]}>{rupees(offer.amount)}</Text>
+          {offer.isCounterOffer && <Text style={{ fontSize: 12, color: colors.subtle }}>{t('riderApp.searching.counter')}</Text>}
         </View>
       </View>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <Plate plate={offer.driver.plateNumber} small />
-        <BigButton label={t('riderApp.searching.accept')} icon="check-bold" onPress={onAccept} loading={busy} style={{ flex: 1, minHeight: 48 }} />
+        <BigButton label={t('riderApp.searching.accept')} onPress={onAccept} loading={busy} style={{ flex: 1, minHeight: 48 }} />
       </View>
     </View>
   );
 }
 
-/** Number plate drawn like a real plate, so the rider finds the right auto. */
+/** The number plate as it looks on the auto (dark plate, white letters), so the passenger finds the right one. */
 export function Plate({ plate, small }: { plate: string | null; small?: boolean }) {
   return (
-    <View style={{ borderWidth: 2.5, borderColor: colors.text, borderRadius: 8, paddingHorizontal: small ? 8 : 12, paddingVertical: small ? 3 : 5, backgroundColor: '#FFF8E1' }}>
-      <Text style={{ fontSize: small ? 13 : 19, fontWeight: '900', letterSpacing: 0.5, color: colors.text }}>{plate ?? '—'}</Text>
+    <View style={{ backgroundColor: colors.text, borderRadius: 6, paddingHorizontal: small ? 8 : 12, paddingVertical: small ? 4 : 6 }}>
+      <Text style={[{ fontSize: small ? 13 : 17, fontWeight: weight.semibold, letterSpacing: 0.5, color: colors.white }, tabular]}>{plate ?? '—'}</Text>
     </View>
   );
 }
@@ -53,44 +54,45 @@ export function Plate({ plate, small }: { plate: string | null; small?: boolean 
 export function DriverCard({ driver, price }: { driver: RideDriverInfo; price: number | null }) {
   const { t } = useTranslation();
   return (
-    <View style={{ gap: 12 }}>
+    <View style={{ gap: 16 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-        <Avatar name={driver.name} size={54} />
+        <Avatar name={driver.name} size={52} />
         <View style={{ flex: 1, gap: 4 }}>
-          <Text style={{ fontSize: 19, fontWeight: '900', color: colors.text }} numberOfLines={1}>
-            {driver.name ?? '—'}
-          </Text>
-          <View style={{ flexDirection: 'row', gap: 6, flexWrap: 'wrap' }}>
-            <Chip icon="star" label={driver.rating.toFixed(1)} tone="yellow" />
-            {driver.verified && <Chip icon="check-decagram" label={t('riderApp.ride.verified')} tone="blue" />}
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+            <Text style={{ fontSize: 19, fontWeight: weight.medium, color: colors.text, flexShrink: 1 }} numberOfLines={1}>
+              {driver.name ?? '—'}
+            </Text>
+            {driver.verified && <Icon name="check-decagram" size={18} color={colors.primary} />}
           </View>
+          <Text style={[{ fontSize: 14, color: colors.subtle }, tabular]}>
+            {t('riderApp.ride.ratingShort', { rating: driver.rating.toFixed(1) })}
+            {driver.vehicleColor ? ` · ${driver.vehicleColor}` : ''}
+          </Text>
         </View>
-        <View style={{ alignItems: 'flex-end' }}>
-          <Text style={{ fontSize: 12, fontWeight: '700', color: colors.muted }}>{t('riderApp.ride.price')}</Text>
-          <Text style={{ fontSize: 24, fontWeight: '900', color: colors.primary }}>{rupees(price)}</Text>
+        <View style={{ alignItems: 'flex-end', gap: 2 }}>
+          <Text style={{ fontSize: 13, color: colors.subtle }}>{t('riderApp.ride.price')}</Text>
+          <Text style={[{ fontSize: 22, fontWeight: weight.semibold, color: colors.text }, tabular]}>{rupees(price)}</Text>
         </View>
       </View>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <Plate plate={driver.plateNumber} />
-        {driver.vehicleColor ? <Chip icon="palette-outline" label={driver.vehicleColor} /> : null}
+        <BigButton variant="secondary" icon="phone" label={t('riderApp.ride.call')} onPress={() => void Linking.openURL(`tel:${driver.phone}`)} style={{ flex: 1, minHeight: 48 }} />
       </View>
-      <BigButton variant="secondary" icon="phone" label={t('riderApp.ride.call')} onPress={() => void Linking.openURL(`tel:${driver.phone}`)} style={{ minHeight: 52 }} />
     </View>
   );
 }
 
+/** The code the passenger tells the rider at pickup. Big, spaced digits; nothing else competes. */
 export function TripCode({ code }: { code: string }) {
   const { t } = useTranslation();
   return (
-    <View style={{ backgroundColor: colors.accentLight, borderRadius: 18, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 2, borderColor: colors.accent }}>
-      <View style={{ width: 46, height: 46, borderRadius: 14, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' }}>
-        <Icon name="key-variant" size={26} color={colors.text} />
+    <View style={[card, { padding: 16, flexDirection: 'row', alignItems: 'center', gap: 16 }]}>
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text style={{ fontSize: 14, color: colors.subtle }}>{t('riderApp.ride.yourCode')}</Text>
+        <Text style={[{ fontSize: 34, fontWeight: weight.semibold, letterSpacing: 8, color: colors.text }, tabular]}>{code}</Text>
+        <Text style={{ fontSize: 13, color: colors.subtle, lineHeight: 18 }}>{t('riderApp.ride.codeHint')}</Text>
       </View>
-      <View style={{ flex: 1 }}>
-        <Text style={{ fontSize: 13, color: '#7A5A00', fontWeight: '800' }}>{t('riderApp.ride.yourCode')}</Text>
-        <Text style={{ fontSize: 34, fontWeight: '900', letterSpacing: 10, color: colors.text }}>{code}</Text>
-        <Text style={{ fontSize: 12, color: '#7A5A00' }}>{t('riderApp.ride.codeHint')}</Text>
-      </View>
+      <Icon name="key-variant" size={24} color={colors.subtle} />
     </View>
   );
 }
@@ -107,30 +109,35 @@ export function RideEnd({ ride, onDone }: { ride: RideView; onDone: () => void }
   };
   const completed = ride.status === 'COMPLETED';
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: completed ? colors.primary : colors.background }}>
-      <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, gap: 22 }}>
-        <View style={{ alignSelf: 'center', width: 96, height: 96, borderRadius: 48, backgroundColor: completed ? 'rgba(255,255,255,0.2)' : colors.warningBg, alignItems: 'center', justifyContent: 'center' }}>
-          <Icon name={completed ? 'check-bold' : 'rickshaw'} size={56} color={completed ? colors.white : colors.warning} />
-        </View>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+      <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 20, gap: 16 }}>
         {completed ? (
           <>
-            <View style={[{ backgroundColor: colors.card, borderRadius: 24, padding: 22, alignItems: 'center', gap: 6 }, shadow]}>
-              <Text style={{ fontSize: 18, fontWeight: '800', color: colors.muted }}>{t('riderApp.end.completed')}</Text>
-              <Text style={{ fontSize: 46, fontWeight: '900', color: colors.text }}>{rupees(ride.agreedFare)}</Text>
+            <View style={[card, { padding: 24, alignItems: 'center', gap: 8 }]}>
+              <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center', marginBottom: 8 }}>
+                <Icon name="check-bold" size={30} color={colors.white} />
+              </View>
+              <Text style={{ fontSize: 17, color: colors.muted }}>{t('riderApp.end.completed')}</Text>
+              <Text style={[{ fontSize: 44, fontWeight: weight.semibold, color: colors.text }, tabular]}>{rupees(ride.agreedFare)}</Text>
               {ride.payment.paid ? (
-                <Text style={{ fontSize: 16, fontWeight: '800', color: colors.primary }}>{t('payment.paid')}</Text>
+                <Text style={{ fontSize: 15, color: colors.primary }}>{t('payment.paid')}</Text>
               ) : ride.payment.method === 'CASH' ? (
-                <Text style={{ fontSize: 16, fontWeight: '700', color: colors.primary }}>{t('riderApp.end.pay', { price: rupees(ride.agreedFare) })}</Text>
+                <Text style={{ fontSize: 15, color: colors.muted, textAlign: 'center' }}>{t('riderApp.end.pay', { price: rupees(ride.agreedFare) })}</Text>
               ) : null}
             </View>
             {!ride.payment.paid && ride.payment.method !== 'CASH' && <RidePayment ride={ride} afterRide />}
             <RateTrip ride={ride} />
-            <BigButton variant="secondary" icon="receipt" label={t('receipt.view')} onPress={() => router.push(`/receipt/${ride.id}`)} style={{ minHeight: 50 }} />
+            <BigButton variant="secondary" icon="receipt" label={t('receipt.view')} onPress={() => router.push(`/receipt/${ride.id}`)} />
           </>
         ) : (
-          <Banner kind="warning">{messages[ride.status] ?? ride.status}</Banner>
+          <View style={[card, { padding: 24, alignItems: 'center', gap: 12 }]}>
+            <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: colors.raised, alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name="rickshaw" size={28} color={colors.muted} />
+            </View>
+            <Text style={{ fontSize: 17, color: colors.text, textAlign: 'center', lineHeight: 24 }}>{messages[ride.status] ?? ride.status}</Text>
+          </View>
         )}
-        <BigButton variant={completed ? 'accent' : 'primary'} icon="rickshaw" label={t('riderApp.end.bookAgain')} onPress={onDone} />
+        <BigButton icon="rickshaw" label={t('riderApp.end.bookAgain')} onPress={onDone} />
       </ScrollView>
     </SafeAreaView>
   );
@@ -217,7 +224,7 @@ export function RidePayment({ ride, afterRide = false }: { ride: RideView; after
   }
 
   return (
-    <View style={[{ backgroundColor: colors.card, borderRadius: 18, padding: 14, gap: 10 }, afterRide ? shadow : null]}>
+    <View style={[card, { padding: 16, gap: 12 }]}>
       {!afterRide && <PaymentChooser value={method} onChange={(m) => void choose(m)} />}
       {method !== 'CASH' && (
         <BigButton icon="lock-outline" label={t('payment.payWith', { price, method: methodLabel(t, method) })} loading={busy} onPress={() => void pay()} />

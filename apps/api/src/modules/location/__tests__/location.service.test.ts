@@ -97,4 +97,12 @@ describe('LocationService online/offline', () => {
     expect(drivers.setOnlineFlag).toHaveBeenCalledWith(['b'], false);
     expect(publish).toHaveBeenCalledWith('location.driver-offline', { userId: 'b', reason: 'stale' });
   });
+
+  it('keeps a silent driver online while they are on a ride', async () => {
+    const { service, store, drivers } = setup();
+    store.getDriverRides.mockResolvedValue(['ride-1']);
+    expect(await service.cleanupStale()).toEqual([]);
+    expect(store.setOffline).not.toHaveBeenCalled();
+    expect(drivers.setOnlineFlag).not.toHaveBeenCalled();
+  });
 });

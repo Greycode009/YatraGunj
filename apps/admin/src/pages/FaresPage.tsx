@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type AdminFareRule, calculateFare, type UpdateFareRuleRequest } from '@autoride/types';
+import { Icon } from '@/components/icons';
 import { Badge, Button, Card, ErrorBox, PageLoading } from '@/components/ui';
 import { api } from '@/lib/api';
 import { errorMessage, formatDateTime, rupees } from '@/lib/format';
@@ -22,7 +23,7 @@ export function FaresPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold">{t('adminApp.fares.title')}</h1>
+      <h1 className="text-2xl font-medium tracking-tight">{t('adminApp.fares.title')}</h1>
       <p className="text-sm text-slate-600">{t('adminApp.fares.hint')}</p>
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         {rules.data.map((rule) => (
@@ -105,7 +106,7 @@ function FareRuleCard({ rule }: { rule: AdminFareRule }) {
 
   const field = (key: keyof Omit<Form, 'isActive'>, label: string, suffix: string) => (
     <label className="flex flex-col gap-1 text-sm">
-      <span className="font-semibold text-slate-600">{label}</span>
+      <span className="font-medium text-slate-600">{label}</span>
       <div className="flex items-center overflow-hidden rounded-lg border border-slate-300 focus-within:border-brand">
         <input
           inputMode="decimal"
@@ -125,7 +126,7 @@ function FareRuleCard({ rule }: { rule: AdminFareRule }) {
     <Card className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div className="text-lg font-bold">{rule.name}</div>
+          <div className="text-base font-medium">{rule.name}</div>
           <div className="text-xs text-slate-500">
             {rule.vehicleType} · {rule.rideType} · {t('adminApp.fares.updated', { time: formatDateTime(rule.updatedAt) })}
           </div>
@@ -143,7 +144,7 @@ function FareRuleCard({ rule }: { rule: AdminFareRule }) {
         {field('commissionPercent', t('adminApp.fares.commission'), '%')}
       </div>
 
-      <label className="flex items-center gap-2 text-sm font-semibold">
+      <label className="flex items-center gap-2 text-sm font-medium">
         <input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} />
         {t('adminApp.fares.active')}
       </label>
@@ -161,7 +162,7 @@ function FareRuleCard({ rule }: { rule: AdminFareRule }) {
         <Button disabled={!dirty} loading={save.isPending} onClick={() => patch && save.mutate(patch)}>
           {t('adminApp.fares.save')}
         </Button>
-        {saved && !dirty && <span className="text-sm font-semibold text-brand">✓ {t('adminApp.fares.saved')}</span>}
+        {saved && !dirty && <span className="inline-flex items-center gap-1 text-sm text-slate-600"><Icon name="check" size={16} className="text-brand" />{t('adminApp.fares.saved')}</span>}
       </div>
     </Card>
   );

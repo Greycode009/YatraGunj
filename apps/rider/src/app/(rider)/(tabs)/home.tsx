@@ -2,7 +2,7 @@
  * Booking in 3 steps on one screen (Uber/inDrive style):
  *   1. pickup  — drag the map so the pin is on your spot, add a landmark ("near Dhamboji chowk")
  *   2. drop    — same for the destination
- *   3. offer   — Private (suggested price, adjust with − / +) or Shared
+ *   3. offer   — Private (suggested price; lower it with −, or raise it with +) or Shared
  *                (fixed price per seat, choose 1–3 seats), then "Find auto"
  * Steps 1–2 show shortcuts: Home / Work (saved by the passenger) and recent destinations.
  * If a ride is already in progress, we jump straight to it.
@@ -34,6 +34,7 @@ import {
   randomId,
   rupees,
   shadow,
+  tabular,
   Sheet,
   TextField,
 } from '@autoride/mobile-ui';
@@ -68,6 +69,7 @@ export default function HomeScreen() {
   const [placeNotice, setPlaceNotice] = useState<string | null>(null);
   // One key per "Find auto" screen: a retry on a bad network can't create two rides.
   const idempotencyKey = useRef(randomId());
+  const sentBody = useRef<string | null>(null);
 
   // A ride in progress? Go to it.
   useEffect(() => {
@@ -107,6 +109,7 @@ export default function HomeScreen() {
       setKind('PRIVATE');
       setSeats(1);
       idempotencyKey.current = randomId();
+      sentBody.current = null;
       setStep('offer');
       setTimeout(() => mapRef.current?.fitTo([pickup, dropPlace], 90), 300);
     } catch (err: unknown) {
@@ -122,14 +125,18 @@ export default function HomeScreen() {
     setError(null);
     try {
       const where = { pickup: withLandmark(pickup), drop: withLandmark(drop) };
-      const ride = await api.rides.request(
-        kind === 'SHARED' ? { ...where, rideType: 'SHARED', seats } : { ...where, offeredFare: offer },
-        idempotencyKey.current,
-      );
+      const body = kind === 'SHARED' ? { ...where, rideType: 'SHARED' as const, seats } : { ...where, offeredFare: offer };
+      // Same key only for the exact same request (a safe retry); a changed offer is a new request.
+      const signature = JSON.stringify(body);
+      if (sentBody.current !== null && sentBody.current !== signature) idempotencyKey.current = randomId();
+      sentBody.current = signature;
+      const ride = await api.rides.request(body, idempotencyKey.current);
       queryClient.setQueryData(queryKeys.activeRide, ride);
       router.replace(`/ride/${ride.id}`);
     } catch (err: unknown) {
       setError(errorMessage(t, err));
+      // The request may have reached the server before the connection dropped: if so, open that ride.
+      void queryClient.invalidateQueries({ queryKey: queryKeys.activeRide });
     } finally {
       setBusy(false);
     }
@@ -188,17 +195,15 @@ export default function HomeScreen() {
         onCenterChange={(lat, lng) => setCenter({ lat, lng })}
       />
 
-      {/* Floating buttons over the map */}
-      <SafeAreaView edges={['top']} style={{ position: 'absolute', top: 0, left: 0, right: 0, flexDirection: 'row', justifyContent: 'space-between', padding: 14 }}>
+      {/* Over the map: the logo, or "back" once a pin is set. Trips and Account are in the tabs. */}
+      <SafeAreaView edges={['top']} style={{ position: 'absolute', top: 0, left: 0, padding: 16 }}>
         {step !== 'pickup' ? (
-          <IconButton icon="arrow-left" onPress={back} background={colors.card} color={colors.text} size={50} />
+          <View style={[{ borderRadius: 24 }, shadow]}>
+            <IconButton icon="arrow-left" onPress={back} label={t('common.back')} background={colors.card} color={colors.text} size={48} />
+          </View>
         ) : (
-          <BrandLogo size={50} style={shadow} />
+          <BrandLogo size={48} style={shadow} />
         )}
-        <View style={{ flexDirection: 'row', gap: 10 }}>
-          <IconButton icon="history" onPress={() => router.push('/history')} background={colors.card} color={colors.text} size={50} />
-          <IconButton icon="account-circle-outline" onPress={() => router.push('/settings')} background={colors.card} color={colors.text} size={50} />
-        </View>
       </SafeAreaView>
 
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -215,12 +220,12 @@ export default function HomeScreen() {
               <View style={{ flexDirection: 'row', gap: 8 }}>
                 <Chip icon="map-marker-distance" label={distance(estimate.distanceMeters)} />
                 <Chip icon="clock-outline" label={minutes(estimate.durationSeconds)} />
-                <Chip icon="cash" label={t('driverApp.ride.cash')} tone="green" />
+                <Chip icon="cash" label={t('driverApp.ride.cash')} />
               </View>
 
               {/* Private or Shared (shared only when the fare rule is on) */}
               {estimate.shared && (
-                <View style={{ flexDirection: 'row', gap: 10 }}>
+                <View style={{ flexDirection: 'row', gap: 8 }}>
                   <KindTab
                     selected={kind === 'PRIVATE'}
                     icon="rickshaw"
@@ -241,30 +246,38 @@ export default function HomeScreen() {
               )}
 
               {kind === 'SHARED' && estimate.shared ? (
-                <View style={{ backgroundColor: colors.background, borderRadius: 20, padding: 14, gap: 6 }}>
-                  <Text style={{ fontSize: 14, fontWeight: '700', color: colors.muted, textAlign: 'center' }}>{t('shared.seats')}</Text>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <PriceButton icon="minus" disabled={seats <= 1} onPress={() => setSeats(seats - 1)} />
-                    <View style={{ alignItems: 'center' }}>
-                      <Text style={{ fontSize: 42, fontWeight: '900', color: colors.text }}>{seats}</Text>
-                      <Text style={{ fontSize: 18, fontWeight: '800', color: colors.primary }}>{rupees(estimate.shared.perSeatFare * seats)}</Text>
-                    </View>
-                    <PriceButton icon="plus" disabled={seats >= estimate.shared.maxSeats} onPress={() => setSeats(seats + 1)} />
-                  </View>
-                  <Text style={{ fontSize: 13, color: colors.muted, textAlign: 'center' }}>{t('shared.fixedPrice')}</Text>
-                </View>
+                <Stepper
+                  label={t('shared.seats')}
+                  value={String(seats)}
+                  note={rupees(estimate.shared.perSeatFare * seats)}
+                  footer={t('shared.fixedPrice')}
+                  canLower={seats > 1}
+                  canRaise={seats < estimate.shared.maxSeats}
+                  onLower={() => setSeats(seats - 1)}
+                  onRaise={() => setSeats(seats + 1)}
+                />
               ) : (
-              <View style={{ backgroundColor: colors.background, borderRadius: 20, padding: 14, gap: 6 }}>
-                <Text style={{ fontSize: 14, fontWeight: '700', color: colors.muted, textAlign: 'center' }}>{t('riderApp.offer.title')}</Text>
-                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <PriceButton icon="minus" disabled={offer - PRICE_STEP < estimate.minFare} onPress={() => setOffer(offer - PRICE_STEP)} />
-                  <Text style={{ fontSize: 42, fontWeight: '900', color: colors.text }}>{rupees(offer)}</Text>
-                  <PriceButton icon="plus" disabled={offer + PRICE_STEP > estimate.maxFare} onPress={() => setOffer(offer + PRICE_STEP)} />
-                </View>
-                <Text style={{ fontSize: 13, color: colors.muted, textAlign: 'center' }}>
-                  {t('riderApp.offer.suggested', { price: rupees(estimate.suggestedFare) })} · {t('riderApp.offer.range', { min: rupees(estimate.minFare), max: rupees(estimate.maxFare) })}
-                </Text>
-              </View>
+                /* Lowering comes first: it is on the left and drawn stronger than raising. */
+                <Stepper
+                  label={t('riderApp.offer.title')}
+                  value={rupees(offer)}
+                  note={
+                    offer < estimate.suggestedFare
+                      ? t('riderApp.offer.below', { amount: rupees(estimate.suggestedFare - offer) })
+                      : offer > estimate.suggestedFare
+                        ? t('riderApp.offer.above', { amount: rupees(offer - estimate.suggestedFare) })
+                        : t('riderApp.offer.atSuggested')
+                  }
+                  noteTone={offer < estimate.suggestedFare ? colors.primary : colors.subtle}
+                  footer={t('riderApp.offer.range', { min: rupees(estimate.minFare), max: rupees(estimate.maxFare) })}
+                  canLower={offer > estimate.minFare}
+                  canRaise={offer < estimate.maxFare}
+                  onLower={() => setOffer(Math.max(estimate.minFare, offer - PRICE_STEP))}
+                  onRaise={() => setOffer(Math.min(estimate.maxFare, offer + PRICE_STEP))}
+                  lowerLabel={t('riderApp.offer.lower')}
+                  raiseLabel={t('riderApp.offer.raise')}
+                  emphasizeLower
+                />
               )}
 
               <BigButton
@@ -280,13 +293,14 @@ export default function HomeScreen() {
             </>
           ) : (
             <>
+              {/* The route-line marks: green dot = pickup, red square = drop. */}
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                <View style={{ width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: isPickup ? colors.primaryLight : colors.dangerBg }}>
-                  <Icon name={isPickup ? 'map-marker-account' : 'flag-checkered'} size={26} color={isPickup ? colors.primary : colors.drop} />
+                <View style={{ width: 24, alignItems: 'center' }}>
+                  <View style={{ width: 14, height: 14, borderRadius: isPickup ? 7 : 2, backgroundColor: isPickup ? colors.pickup : colors.drop }} />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: 20, fontWeight: '900', color: colors.text }}>{isPickup ? t('riderApp.home.setPickup') : t('riderApp.home.setDrop')}</Text>
-                  <Text style={{ fontSize: 13, color: colors.muted }}>{t('riderApp.home.moveMapHint')}</Text>
+                  <Text style={{ fontSize: 20, fontWeight: '600', color: colors.text }}>{isPickup ? t('riderApp.home.setPickup') : t('riderApp.home.setDrop')}</Text>
+                  <Text style={{ fontSize: 14, color: colors.subtle, lineHeight: 20 }}>{t('riderApp.home.moveMapHint')}</Text>
                 </View>
               </View>
               <PlaceShortcuts
@@ -330,14 +344,64 @@ function withLandmark(place: RidePlace): { lat: number; lng: number; landmark?: 
   return { lat: place.lat, lng: place.lng, ...(place.landmark ? { landmark: place.landmark } : {}) };
 }
 
-function PriceButton({ icon, onPress, disabled }: { icon: 'minus' | 'plus'; onPress: () => void; disabled: boolean }) {
+/**
+ * A big − value + control. `emphasizeLower` draws the − button stronger, because
+ * passengers mostly want to offer less, not more.
+ */
+function Stepper(props: {
+  label: string;
+  value: string;
+  note?: string;
+  noteTone?: string;
+  footer?: string;
+  canLower: boolean;
+  canRaise: boolean;
+  onLower: () => void;
+  onRaise: () => void;
+  lowerLabel?: string;
+  raiseLabel?: string;
+  emphasizeLower?: boolean;
+}) {
+  return (
+    <View style={{ backgroundColor: colors.raised, borderRadius: 16, padding: 16, gap: 8 }}>
+      <Text style={{ fontSize: 15, color: colors.muted, textAlign: 'center' }}>{props.label}</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <StepButton icon="minus" strong={props.emphasizeLower} disabled={!props.canLower} onPress={props.onLower} label={props.lowerLabel} />
+        <View style={{ flex: 1, alignItems: 'center', gap: 2 }}>
+          <Text style={[{ fontSize: 40, fontWeight: '600', color: colors.text }, tabular]} numberOfLines={1} adjustsFontSizeToFit>
+            {props.value}
+          </Text>
+          {props.note ? <Text style={[{ fontSize: 14, fontWeight: '500', color: props.noteTone ?? colors.subtle }, tabular]}>{props.note}</Text> : null}
+        </View>
+        <StepButton icon="plus" disabled={!props.canRaise} onPress={props.onRaise} label={props.raiseLabel} />
+      </View>
+      {props.footer ? <Text style={[{ fontSize: 13, color: colors.subtle, textAlign: 'center' }, tabular]}>{props.footer}</Text> : null}
+    </View>
+  );
+}
+
+function StepButton({ icon, onPress, disabled, strong, label }: { icon: 'minus' | 'plus'; onPress: () => void; disabled: boolean; strong?: boolean; label?: string }) {
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled}
-      style={{ width: 60, height: 60, borderRadius: 30, backgroundColor: colors.card, alignItems: 'center', justifyContent: 'center', opacity: disabled ? 0.3 : 1, borderWidth: 2, borderColor: colors.border }}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      hitSlop={6}
+      style={({ pressed }) => ({
+        width: 60,
+        height: 60,
+        borderRadius: 30,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: strong ? colors.primary : colors.card,
+        borderWidth: strong ? 0 : 1,
+        borderColor: colors.border,
+        opacity: disabled ? 0.3 : pressed ? 0.8 : 1,
+        transform: [{ scale: pressed ? 0.96 : 1 }],
+      })}
     >
-      <Icon name={icon} size={30} color={colors.primary} />
+      <Icon name={icon} size={28} color={strong ? colors.white : colors.text} />
     </Pressable>
   );
 }
@@ -351,20 +415,20 @@ function KindTab(props: { selected: boolean; icon: 'rickshaw' | 'account-group';
       accessibilityState={{ checked: props.selected }}
       style={{
         flex: 1,
-        borderRadius: 16,
+        borderRadius: 12,
         padding: 12,
         gap: 4,
-        borderWidth: 2,
+        borderWidth: 1.5,
         borderColor: props.selected ? colors.primary : colors.border,
         backgroundColor: props.selected ? colors.primaryLight : colors.card,
       }}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-        <Icon name={props.icon} size={22} color={props.selected ? colors.primary : colors.muted} />
-        <Text style={{ fontSize: 16, fontWeight: '900', color: colors.text }}>{props.title}</Text>
+        <Icon name={props.icon} size={20} color={props.selected ? colors.primary : colors.subtle} />
+        <Text style={{ fontSize: 16, fontWeight: '600', color: colors.text }}>{props.title}</Text>
       </View>
-      <Text style={{ fontSize: 15, fontWeight: '800', color: colors.primary }}>{props.price}</Text>
-      <Text style={{ fontSize: 12, color: colors.muted }} numberOfLines={2}>
+      <Text style={[{ fontSize: 15, fontWeight: '600', color: colors.text }, tabular]}>{props.price}</Text>
+      <Text style={{ fontSize: 13, color: colors.subtle, lineHeight: 18 }} numberOfLines={2}>
         {props.hint}
       </Text>
     </Pressable>
@@ -395,15 +459,15 @@ function PlaceShortcuts(props: {
         gap: 6,
         paddingHorizontal: 12,
         paddingVertical: 8,
-        borderRadius: 999,
-        borderWidth: 1.5,
+        borderRadius: 10,
+        borderWidth: 1,
         borderColor: filled ? colors.primary : colors.border,
         backgroundColor: filled ? colors.primaryLight : colors.card,
         opacity: pressed || busy ? 0.6 : 1,
       })}
     >
-      <Icon name={icon} size={16} color={filled ? colors.primaryDark : colors.muted} />
-      <Text style={{ fontSize: 13, fontWeight: '800', color: filled ? colors.primaryDark : colors.muted }} numberOfLines={1}>
+      <Icon name={icon} size={16} color={filled ? colors.primaryDark : colors.subtle} />
+      <Text style={{ fontSize: 14, fontWeight: '500', color: filled ? colors.primaryDark : colors.muted }} numberOfLines={1}>
         {label}
       </Text>
     </Pressable>

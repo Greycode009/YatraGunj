@@ -193,9 +193,15 @@ export class LocationService {
     }
   }
 
-  /** Job: drivers whose phone stopped sending GPS are set offline. Returns their ids. */
+  /**
+   * Job: drivers whose phone stopped sending GPS are set offline. Returns their ids.
+   * Drivers on a ride are left online: a dead zone mid-trip must not stop their tracking
+   * for the rest of the ride (the phone catches up when signal returns).
+   */
   async cleanupStale(): Promise<string[]> {
-    const stale = await this.store.findStale(await this.store.listOnlineDriverIds());
+    const silent = await this.store.findStale(await this.store.listOnlineDriverIds());
+    const onRide = await Promise.all(silent.map(async (userId) => (await this.store.getDriverRides(userId)).length > 0));
+    const stale = silent.filter((_, i) => !onRide[i]);
     if (stale.length === 0) return [];
     await this.store.setOffline(stale);
     await this.drivers.setOnlineFlag(stale, false);

@@ -3,12 +3,13 @@
  * <Outlet /> = the current page.
  */
 import { useQuery } from '@tanstack/react-query';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { setLanguage } from '@/lib/i18n';
+import { Icon, type IconName } from './icons';
 
 export function Layout() {
   const { t, i18n } = useTranslation();
@@ -22,20 +23,29 @@ export function Layout() {
   const openTickets = useQuery({ queryKey: ['admin', 'complaints', 'OPEN'], queryFn: () => api.admin.complaints('OPEN'), refetchInterval: 30_000 });
   const ticketCount = openTickets.data?.length ?? 0;
   useEffect(() => {
-    document.title = sosCount > 0 ? `(${sosCount}) 🚨 ${t('adminApp.title')}` : t('adminApp.title');
+    document.title = sosCount > 0 ? `(${sosCount}) SOS · ${t('adminApp.title')}` : t('adminApp.title');
   }, [sosCount, t]);
 
-  const links = [
-    { to: '/', label: t('adminApp.nav.dashboard'), icon: '📊', end: true },
-    { to: '/sos', label: sosCount > 0 ? `${t('adminApp.nav.sos')} (${sosCount})` : t('adminApp.nav.sos'), icon: '🚨', end: false },
-    { to: '/rides', label: t('adminApp.nav.rides'), icon: '🛺', end: false },
-    { to: '/people', label: t('adminApp.nav.people'), icon: '👥', end: false },
-    { to: '/drivers', label: t('adminApp.nav.drivers'), icon: '🧑‍✈️', end: false },
-    { to: '/fares', label: t('adminApp.nav.fares'), icon: '💰', end: false },
-    { to: '/insights', label: t('adminApp.nav.insights'), icon: '📈', end: false },
-    { to: '/map', label: t('adminApp.nav.liveMap'), icon: '🗺️', end: false },
-    { to: '/support', label: ticketCount > 0 ? `${t('adminApp.nav.support')} (${ticketCount})` : t('adminApp.nav.support'), icon: '🎧', end: false },
+  const links: Array<{ to: string; label: string; icon: IconName; end: boolean; count?: number; urgent?: boolean }> = [
+    { to: '/', label: t('adminApp.nav.dashboard'), icon: 'dashboard', end: true },
+    { to: '/sos', label: t('adminApp.nav.sos'), icon: 'alert', end: false, count: sosCount, urgent: true },
+    { to: '/rides', label: t('adminApp.nav.rides'), icon: 'route', end: false },
+    { to: '/people', label: t('adminApp.nav.people'), icon: 'people', end: false },
+    { to: '/drivers', label: t('adminApp.nav.drivers'), icon: 'rider', end: false },
+    { to: '/fares', label: t('adminApp.nav.fares'), icon: 'fare', end: false },
+    { to: '/insights', label: t('adminApp.nav.insights'), icon: 'insights', end: false },
+    { to: '/map', label: t('adminApp.nav.liveMap'), icon: 'map', end: false },
+    { to: '/support', label: t('adminApp.nav.support'), icon: 'support', end: false, count: ticketCount },
   ];
+
+  // Phone: the four most used pages sit in the bottom bar, the rest under "More".
+  const PHONE_TABS = ['/', '/sos', '/rides', '/drivers'];
+  const phoneTabs = links.filter((l) => PHONE_TABS.includes(l.to));
+  const moreLinks = links.filter((l) => !PHONE_TABS.includes(l.to));
+  const location = useLocation();
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreActive = moreLinks.some((l) => location.pathname.startsWith(l.to));
+  useEffect(() => setMoreOpen(false), [location.pathname]);
 
   async function logout() {
     await signOut();
@@ -43,92 +53,177 @@ export function Layout() {
   }
 
   const languageSwitch = (
-    <div className="flex overflow-hidden rounded-lg border border-slate-300 text-sm">
-      {(['en', 'ne'] as const).map((lng) => (
-        <button
-          key={lng}
-          onClick={() => setLanguage(lng)}
-          className={`px-3 py-1.5 ${i18n.language === lng ? 'bg-brand text-white' : 'bg-white text-slate-700 hover:bg-slate-50'}`}
-        >
-          {lng === 'en' ? 'EN' : 'नेपाली'}
-        </button>
-      ))}
+    <div className="inline-flex rounded-lg bg-slate-100 p-0.5 text-sm">
+      {(['en', 'ne'] as const).map((lng) => {
+        const active = i18n.language === lng;
+        return (
+          <button
+            key={lng}
+            onClick={() => setLanguage(lng)}
+            aria-pressed={active}
+            className={`rounded-md px-2.5 py-1 font-medium ${active ? 'bg-white text-slate-900 shadow-[0_0_0_1px_var(--color-slate-200)]' : 'text-slate-500 hover:text-slate-900'}`}
+          >
+            {lng === 'en' ? 'EN' : 'नेपाली'}
+          </button>
+        );
+      })}
     </div>
   );
+
+  const count = (link: (typeof links)[number]) =>
+    link.count ? (
+      <span className={`ml-auto text-xs font-medium ${link.urgent ? 'rounded-md bg-red-700 px-1.5 py-0.5 text-white' : 'text-slate-500'}`}>{link.count}</span>
+    ) : null;
 
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
       {/* Desktop sidebar */}
-      <aside className="hidden w-60 shrink-0 flex-col bg-brand-dark text-white md:flex">
-        <div className="flex items-center gap-3 px-5 py-5 text-xl font-extrabold">
-          <img src="/logo.svg" alt="" className="h-9 w-9 rounded-lg" />
-          {t('adminApp.title')}
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-slate-200 bg-white md:flex">
+        <div className="flex items-center gap-3 px-5 pb-6 pt-5">
+          <img src="/logo.svg" alt="" className="h-8 w-8 rounded-lg" />
+          <span className="text-base font-semibold text-slate-900">{t('adminApp.title')}</span>
         </div>
-        <nav className="flex flex-1 flex-col gap-1 px-3">
+        <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3">
           {links.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               end={link.end}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold ${isActive ? 'bg-white/20' : 'hover:bg-white/10'}`
+                `flex h-9 items-center gap-3 rounded-lg px-3 text-sm transition-colors ${
+                  isActive ? 'bg-slate-100 font-medium text-slate-900' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                }`
               }
             >
-              <span>{link.icon}</span>
-              {link.label}
+              {({ isActive }) => (
+                <>
+                  <Icon name={link.icon} className={isActive ? 'text-brand' : 'text-slate-500'} />
+                  {link.label}
+                  {count(link)}
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
-        <div className="border-t border-white/20 p-4 text-sm">
-          <div className="font-semibold">{user?.name ?? 'Admin'}</div>
-          <div className="text-white/70">{user?.phone}</div>
-          <button className="mt-3 text-white/80 underline hover:text-white" onClick={() => void logout()}>
-            {t('adminApp.nav.logout')}
-          </button>
+        <div className="flex flex-col gap-3 border-t border-slate-200 p-4">
+          {languageSwitch}
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <div className="truncate text-sm font-medium text-slate-900">{user?.name ?? 'Admin'}</div>
+              <div className="text-xs text-slate-500">{user?.phone}</div>
+            </div>
+            <button
+              className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+              onClick={() => void logout()}
+              title={t('adminApp.nav.logout')}
+              aria-label={t('adminApp.nav.logout')}
+            >
+              <Icon name="logout" />
+            </button>
+          </div>
         </div>
       </aside>
 
-      {/* Phone top bar */}
-      <header className="bg-brand-dark text-white md:hidden">
-        <div className="flex items-center justify-between px-4 py-3">
-          <span className="flex items-center gap-2 font-extrabold">
-            <img src="/logo.svg" alt="" className="h-7 w-7 rounded-md" />
-            {t('adminApp.title')}
-          </span>
-          <button className="text-sm underline" onClick={() => void logout()}>
-            {t('adminApp.nav.logout')}
-          </button>
-        </div>
-        <nav className="flex gap-1 overflow-x-auto px-2 pb-2">
-          {links.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.end}
-              className={({ isActive }) =>
-                `whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold ${isActive ? 'bg-white/20' : 'hover:bg-white/10'}`
-              }
-            >
-              {link.icon} {link.label}
-            </NavLink>
-          ))}
-        </nav>
+      {/* Phone: a slim top bar; the menu lives in the bottom bar (thumb reach). */}
+      <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 md:hidden">
+        <span className="flex items-center gap-2 text-base font-semibold">
+          <img src="/logo.svg" alt="" className="h-7 w-7 rounded-md" />
+          {t('adminApp.title')}
+        </span>
       </header>
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex justify-end border-b border-slate-200 bg-white px-4 py-2 md:px-6 md:py-3">{languageSwitch}</div>
-        <main className="flex-1 p-4 md:p-6">
-          {sosCount > 0 && (
-            <Link
-              to="/sos?status=OPEN"
-              className="mb-4 flex animate-pulse items-center gap-3 rounded-xl bg-red-600 px-4 py-3 font-bold text-white shadow-lg hover:bg-red-700"
-            >
-              🚨 {t('adminApp.sos.banner', { count: sosCount })} →
-            </Link>
-          )}
-          <Outlet />
-        </main>
-      </div>
+      <nav
+        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+        aria-label={t('adminApp.nav.menu')}
+      >
+        {phoneTabs.map((link) => (
+          <NavLink
+            key={link.to}
+            to={link.to}
+            end={link.end}
+            className={({ isActive }) => `relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] ${isActive ? 'font-medium text-slate-900' : 'text-slate-500'}`}
+          >
+            {({ isActive }) => (
+              <>
+                <Icon name={link.icon} size={22} className={isActive ? 'text-brand' : ''} />
+                {link.label}
+                {link.count ? (
+                  <span className={`absolute right-[calc(50%-22px)] top-2 min-w-4 rounded-full px-1 text-[10px] leading-4 text-white ${link.urgent ? 'bg-red-700' : 'bg-slate-700'}`}>
+                    {link.count}
+                  </span>
+                ) : null}
+              </>
+            )}
+          </NavLink>
+        ))}
+        <button
+          onClick={() => setMoreOpen(true)}
+          className={`relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] ${moreActive ? 'font-medium text-slate-900' : 'text-slate-500'}`}
+          aria-haspopup="dialog"
+          aria-expanded={moreOpen}
+        >
+          <Icon name="more" size={22} className={moreActive ? 'text-brand' : ''} />
+          {t('adminApp.nav.more')}
+          {ticketCount > 0 && <span className="absolute right-[calc(50%-18px)] top-2.5 h-2 w-2 rounded-full bg-slate-700" />}
+        </button>
+      </nav>
+
+      {/* "More": the rest of the menu, language and log out, as a sheet from the bottom. */}
+      {moreOpen && (
+        <div className="fixed inset-0 z-40 bg-slate-900/40 md:hidden" onClick={() => setMoreOpen(false)}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="absolute inset-x-0 bottom-0 rounded-t-2xl bg-white px-4 pb-[calc(16px+env(safe-area-inset-bottom))] pt-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-200" />
+            <div className="flex flex-col">
+              {moreLinks.map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  end={link.end}
+                  onClick={() => setMoreOpen(false)}
+                  className={({ isActive }) => `flex h-12 items-center gap-3 rounded-lg px-3 text-base ${isActive ? 'bg-slate-100 font-medium text-slate-900' : 'text-slate-700'}`}
+                >
+                  {({ isActive }) => (
+                    <>
+                      <Icon name={link.icon} size={20} className={isActive ? 'text-brand' : 'text-slate-500'} />
+                      {link.label}
+                      {count(link)}
+                    </>
+                  )}
+                </NavLink>
+              ))}
+            </div>
+            <div className="mt-3 flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
+              {languageSwitch}
+              <button className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100" onClick={() => void logout()}>
+                <Icon name="logout" size={18} />
+                {t('adminApp.nav.logout')}
+              </button>
+            </div>
+            <div className="mt-2 px-3 text-xs text-slate-500">
+              {user?.name ?? 'Admin'} · {user?.phone}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <main className="mx-auto flex w-full min-w-0 max-w-[1440px] flex-1 flex-col p-4 pb-24 md:p-8">
+        {sosCount > 0 && (
+          <Link
+            to="/sos?status=OPEN"
+            className="mb-6 flex items-center gap-3 rounded-xl bg-red-700 px-4 py-3 text-sm font-medium text-white hover:bg-red-800"
+          >
+            <span className="live-dot text-white" />
+            {t('adminApp.sos.banner', { count: sosCount })}
+            <Icon name="chevronRight" className="ml-auto" />
+          </Link>
+        )}
+        <Outlet />
+      </main>
     </div>
   );
 }

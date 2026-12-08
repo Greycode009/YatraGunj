@@ -9,7 +9,7 @@
  * because others may still be in the auto.
  */
 import { useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { type RideView, TERMINAL_RIDE_STATUSES } from '@autoride/types';
@@ -31,9 +31,19 @@ export default function HomeScreen() {
   /** Shared passengers who just got off / cancelled (newest first). */
   const [notices, setNotices] = useState<RideView[]>([]);
 
+  /** Rides we already showed as ended: a later update (e.g. the passenger paid online) only refreshes them. */
+  const ended = useRef(new Set<string>());
+
   function rideEnded(ride: RideView) {
     applyRideUpdate(queryClient, ride);
     for (const key of [queryKeys.todayStats, queryKeys.earnings, queryKeys.history, queryKeys.wallet]) void queryClient.invalidateQueries({ queryKey: key });
+    if (ended.current.has(ride.id)) {
+      // Never re-open an old ride's summary over the ride the driver is doing now.
+      setFinished((shown) => (shown?.id === ride.id ? ride : shown));
+      setNotices((list) => list.map((r) => (r.id === ride.id ? ride : r)));
+      return;
+    }
+    ended.current.add(ride.id);
     if (ride.rideType === 'SHARED') setNotices((list) => [ride, ...list.filter((r) => r.id !== ride.id)].slice(0, 4));
     else setFinished(ride);
   }

@@ -7,7 +7,8 @@ import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router';
 import { DriverVerificationStatus } from '@autoride/types';
-import { Badge, Button, Card, ErrorBox, PageLoading, STATUS_COLORS } from '@/components/ui';
+import { Icon } from '@/components/icons';
+import { Badge, Button, Card, ErrorBox, FilterTabs, PageLoading, STATUS_COLORS } from '@/components/ui';
 import { api } from '@/lib/api';
 import { errorMessage, formatDateTime } from '@/lib/format';
 
@@ -48,33 +49,26 @@ export function DriversPage() {
   }
 
   const rows = list.data?.pages.flatMap((p) => p.items) ?? [];
-  const tab = (value: string | null, label: string) => (
-    <button
-      key={label}
-      onClick={() => setFilter({ status: value })}
-      className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${(status ?? null) === value ? 'bg-brand text-white' : 'bg-white text-slate-700 hover:bg-slate-50'}`}
-    >
-      {label}
-    </button>
-  );
-
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold">{t('adminApp.drivers.title')}</h1>
+      <h1 className="text-2xl font-medium tracking-tight">{t('adminApp.drivers.title')}</h1>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
-          {tab(null, t('adminApp.drivers.all'))}
-          {TABS.map((s) => tab(s, t(`driver.status.${s}`)))}
-        </div>
-        <form onSubmit={onSearch} className="flex gap-2">
+        <FilterTabs<string>
+          value={status ?? null}
+          onChange={(value) => setFilter({ status: value })}
+          options={[{ value: null, label: t('adminApp.drivers.all') }, ...TABS.map((s) => ({ value: s as string, label: t(`driver.status.${s}`) }))]}
+        />
+        <form onSubmit={onSearch} className="flex w-full gap-2 sm:w-auto">
           <input
             value={phoneInput}
             onChange={(e) => setPhoneInput(e.target.value)}
             placeholder={t('adminApp.drivers.searchPhone')}
-            className="w-56 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-brand"
+            className="w-full min-w-0 rounded-lg border sm:w-56 border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand"
           />
-          <Button type="submit" variant="secondary">🔍</Button>
+          <Button type="submit" variant="secondary" aria-label="Search">
+            <Icon name="search" size={16} />
+          </Button>
         </form>
       </div>
 
@@ -83,9 +77,27 @@ export function DriversPage() {
       ) : list.error ? (
         <ErrorBox>{errorMessage(t, list.error)}</ErrorBox>
       ) : (
-        <Card className="overflow-x-auto p-0">
+        <Card className="overflow-hidden p-0">
+          <ul className="divide-y divide-slate-100 md:hidden">
+            {rows.map((d) => (
+              <li key={d.userId}>
+                <button onClick={() => navigate(`/drivers/${d.userId}`)} className="flex w-full flex-col gap-1.5 px-4 py-3 text-left text-sm active:bg-slate-50">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate font-medium">{d.name ?? '—'}</span>
+                    <Badge color={STATUS_COLORS[d.verificationStatus]}>{t(`driver.status.${d.verificationStatus}`)}</Badge>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 text-slate-600">
+                    <span>{d.phone}</span>
+                    <span className="font-mono text-[13px]">{d.plateNumber ?? '—'}</span>
+                  </div>
+                  <div className="text-xs text-slate-500">{t('adminApp.drivers.docCounts', d.documents)}</div>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden overflow-x-auto md:block">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
+            <thead className="border-b border-slate-200 text-xs text-slate-500 [&_th]:font-normal">
               <tr>
                 <th className="px-4 py-3">{t('adminApp.drivers.name')}</th>
                 <th className="px-4 py-3">{t('adminApp.drivers.phone')}</th>
@@ -98,18 +110,19 @@ export function DriversPage() {
             <tbody className="divide-y divide-slate-100">
               {rows.map((d) => (
                 <tr key={d.userId} onClick={() => navigate(`/drivers/${d.userId}`)} className="cursor-pointer hover:bg-slate-50">
-                  <td className="px-4 py-3 font-semibold">{d.name ?? '—'}</td>
-                  <td className="px-4 py-3">{d.phone}</td>
-                  <td className="px-4 py-3 font-mono">{d.plateNumber ?? '—'}</td>
+                  <td className="px-4 py-3 font-medium">{d.name ?? '—'}</td>
+                  <td className="whitespace-nowrap px-4 py-3">{d.phone}</td>
+                  <td className="whitespace-nowrap px-4 py-3 font-mono text-[13px]">{d.plateNumber ?? '—'}</td>
                   <td className="px-4 py-3">
                     <Badge color={STATUS_COLORS[d.verificationStatus]}>{t(`driver.status.${d.verificationStatus}`)}</Badge>
                   </td>
-                  <td className="px-4 py-3 text-slate-600">{t('adminApp.drivers.docCounts', d.documents)}</td>
-                  <td className="px-4 py-3 text-slate-600">{formatDateTime(d.submittedAt)}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-slate-600">{t('adminApp.drivers.docCounts', d.documents)}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-slate-600">{formatDateTime(d.submittedAt)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          </div>
           {rows.length === 0 && <div className="p-8 text-center text-slate-500">{t('adminApp.drivers.empty')}</div>}
         </Card>
       )}

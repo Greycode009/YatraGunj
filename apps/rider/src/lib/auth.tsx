@@ -5,6 +5,7 @@
  *   status: 'loading' (checking saved login) | 'signedOut' | 'signedIn'
  */
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { ApiError } from '@autoride/api-client';
 import type { AuthUser } from '@autoride/types';
 import { api, hasStoredSession, onSessionExpired } from './api';
@@ -22,6 +23,7 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const queryClient = useQueryClient();
   const [status, setStatus] = useState<AuthStatus>('loading');
   const [user, setUser] = useState<AuthUser | null>(null);
 
@@ -53,10 +55,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(
     () =>
       onSessionExpired(() => {
+        queryClient.clear();
         setUser(null);
         setStatus('signedOut');
       }),
-    [],
+    [queryClient],
   );
 
   const signIn = useCallback((u: AuthUser) => {
@@ -67,9 +70,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signOut = useCallback(async () => {
     await unregisterPush();
     await api.auth.logout();
+    queryClient.clear(); // the next person to log in on this phone starts clean
     setUser(null);
     setStatus('signedOut');
-  }, []);
+  }, [queryClient]);
 
   const value = useMemo(() => ({ status, user, signIn, signOut }), [status, user, signIn, signOut]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

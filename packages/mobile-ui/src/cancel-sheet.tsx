@@ -37,9 +37,9 @@ export function CancelSheet(props: {
   return (
     <Modal visible={props.visible} transparent animationType="slide" onRequestClose={props.onClose}>
       <Pressable style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.45)' }} onPress={props.onClose} accessibilityLabel={t('cancel.keep')} />
-      <SafeAreaView edges={['bottom']} style={[{ backgroundColor: colors.card, borderTopLeftRadius: 26, borderTopRightRadius: 26, padding: 18, gap: 12 }, shadowStrong]}>
+      <SafeAreaView edges={['bottom']} style={[{ backgroundColor: colors.card, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 20, gap: 12 }, shadowStrong]}>
         <View style={{ alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: colors.border }} />
-        <Text style={{ fontSize: 20, fontWeight: '900', color: colors.text }}>{t('cancel.title')}</Text>
+        <Text style={{ fontSize: 20, fontWeight: '600', color: colors.text }}>{t('cancel.title')}</Text>
         {props.warning ? <Banner kind="warning">{props.warning}</Banner> : null}
 
         <View style={{ gap: 8 }}>
@@ -67,8 +67,8 @@ export function CancelSheet(props: {
                 }}
               >
                 <Icon name={on ? 'radiobox-marked' : 'radiobox-blank'} size={22} color={on ? colors.danger : colors.subtle} />
-                <Text style={{ flex: 1, fontSize: 16, fontWeight: '700', color: colors.text }}>{t(`cancel.reasons.${r.code}`)}</Text>
-                {r.disabledHint ? <Text style={{ fontSize: 13, fontWeight: '800', color: colors.warning }}>{r.disabledHint}</Text> : null}
+                <Text style={{ flex: 1, fontSize: 16, fontWeight: '500', color: colors.text }}>{t(`cancel.reasons.${r.code}`)}</Text>
+                {r.disabledHint ? <Text style={{ fontSize: 13, fontWeight: '500', color: colors.warning }}>{r.disabledHint}</Text> : null}
               </Pressable>
             );
           })}

@@ -24,7 +24,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -34,7 +34,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Yatragunj">
-        <img src="assets/logo.png" alt="" width="40" height="40" />
+        <img src="assets/logo.png" alt="" width="36" height="36" />
         <span class="brand-name"><span class="brand-ne">यात्रागञ्ज</span><span class="brand-en">Yatragunj</span></span>
       </a>
 
@@ -44,7 +44,7 @@
           <button type="button" data-lang="en" aria-pressed="false" lang="en">English</button>
         </div>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
           <span class="sr-only" data-i18n="menu">मेनु</span>
         </button>
       </div>
@@ -64,23 +64,22 @@
   <main id="main">
     <!-- ===== Hero ===== -->
     <section class="hero" id="top">
-      <div class="hero-shape" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow" data-i18n="heroEyebrow">नेपालगञ्जको आफ्नै अटो एप</p>
+          <p class="hero-kicker" data-i18n="heroEyebrow">नेपालगञ्जको आफ्नै अटो एप</p>
           <h1 data-i18n="heroTitle">नेपालगञ्जमा जहाँ पनि अटो बुक गर्नुहोस्</h1>
           <p class="hero-sub" data-i18n="heroSub">आफ्नो मूल्य, नजिकैका राइडर, सुरक्षित यात्रा</p>
-          <div class="hero-ctas">
-            <a class="btn btn-green" href="#download" data-i18n="heroPassenger">यात्री एप</a>
-            <a class="btn btn-yellow" href="#rider" data-i18n="heroRider">राइडर एप</a>
-          </div>
           <ul class="hero-points">
             <li data-i18n="heroPoint1">नगद · eSewa · Khalti</li>
             <li data-i18n="heroPoint2">सेयर्ड यात्रा, प्रति सिट</li>
           </ul>
+          <div class="hero-ctas">
+            <a class="btn btn-green" href="#download" data-i18n="heroPassenger">यात्री एप</a>
+            <a class="btn btn-quiet" href="#rider" data-i18n="heroRider">राइडर एप</a>
+          </div>
         </div>
         <div class="hero-visual">
-          <img class="phone" src="assets/phone-passenger.png" width="528" height="1048"
+          <img class="phone" src="assets/phone-passenger.png" width="528" height="1048" fetchpriority="high"
                data-i18n-attr="alt:altPassengerPhone"
                alt="यात्री एपमा नजिकैका राइडरका प्रस्तावहरू देखाइएको फोन" />
         </div>
@@ -90,23 +89,22 @@
     <!-- ===== How it works ===== -->
     <section class="section" id="how" aria-labelledby="how-title">
       <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow" data-i18n="howEyebrow">कसरी चल्छ</p>
-          <h2 id="how-title" data-i18n="howTitle">तीन सजिलो चरणमा यात्रा</h2>
+        <header class="section-head">
+          <h2 id="how-title" data-i18n="howTitle">तीन चरणमा यात्रा</h2>
         </header>
-        <ol class="steps">
-          <li class="card step reveal">
-            <span class="step-num" aria-hidden="true">1</span>
+        <ol class="route route-steps">
+          <li class="route-stop">
+            <span class="route-num" aria-hidden="true">1</span>
             <h3 data-i18n="step1Title">पिकअप र गन्तव्यमा पिन राख्नुहोस्</h3>
             <p data-i18n="step1Text">नक्सामा आफू चढ्ने ठाउँ र जाने ठाउँ छान्नुहोस्।</p>
           </li>
-          <li class="card step reveal">
-            <span class="step-num" aria-hidden="true">2</span>
+          <li class="route-stop">
+            <span class="route-num" aria-hidden="true">2</span>
             <h3 data-i18n="step2Title">आफ्नो भाडा प्रस्ताव गर्नुहोस्</h3>
             <p data-i18n="step2Text">आफूलाई ठीक लाग्ने भाडा भन्नुहोस्, वा सेयर्ड यात्रा छानेर प्रति सिट मात्र तिर्नुहोस्।</p>
           </li>
-          <li class="card step reveal">
-            <span class="step-num" aria-hidden="true">3</span>
+          <li class="route-stop">
+            <span class="route-num" aria-hidden="true">3</span>
             <h3 data-i18n="step3Title">नजिकैको राइडरले स्वीकार गर्छन्</h3>
             <p data-i18n="step3Text">अटो कहाँ आइपुग्यो लाइभ हेर्नुहोस्, अनि नगद, eSewa वा Khalti बाट भुक्तानी गर्नुहोस्।</p>
           </li>
@@ -115,40 +113,33 @@
     </section>
 
     <!-- ===== Features ===== -->
-    <section class="section section-alt" id="features" aria-labelledby="features-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow" data-i18n="featEyebrow">किन यात्रागञ्ज?</p>
-          <h2 id="features-title" data-i18n="featTitle">शहरभित्रको यात्रा, अझ सजिलो</h2>
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container split">
+        <header class="section-head">
+          <h2 id="features-title" data-i18n="featTitle">एपमा के छ</h2>
         </header>
         <ul class="features">
-          <li class="card feature reveal">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+          <li>
             <h3 data-i18n="feat1Title">मोलमोलाइ गर्न मिल्ने भाडा</h3>
             <p data-i18n="feat1Text">भाडा तपाईं आफैं प्रस्ताव गर्नुहोस्, राइडरले स्वीकार वा अर्को मूल्य भन्न सक्छन्।</p>
           </li>
-          <li class="card feature reveal">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg></span>
+          <li>
             <h3 data-i18n="feat2Title">सेयर्ड यात्रा, प्रति सिट भुक्तानी</h3>
             <p data-i18n="feat2Text">उही बाटोका यात्रुसँग अटो सेयर गर्नुहोस् र आफ्नो सिटको मात्र पैसा तिर्नुहोस्।</p>
           </li>
-          <li class="card feature reveal">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <li>
             <h3 data-i18n="feat3Title">लाइभ ट्र्याकिङ र ट्रिप कोड</h3>
             <p data-i18n="feat3Text">अटो कहाँ छ नक्सामा हेर्नुहोस्; ट्रिप कोड मिलेपछि मात्र यात्रा सुरु हुन्छ।</p>
           </li>
-          <li class="card feature reveal">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6l8-3z"/><path d="M12 8v5M12 16.2v.3"/></svg></span>
+          <li>
             <h3 data-i18n="feat4Title">SOS र परिवारसँग यात्रा सेयर</h3>
             <p data-i18n="feat4Text">आपतकालमा एक थिचाइमा SOS; आफ्नो यात्रा परिवारसँग लाइभ सेयर गर्नुहोस्।</p>
           </li>
-          <li class="card feature reveal">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 14.5h2"/></svg></span>
+          <li>
             <h3 data-i18n="feat5Title">नगद, eSewa, Khalti</h3>
             <p data-i18n="feat5Text">आफूलाई सजिलो लाग्ने तरिकाले भुक्तानी गर्नुहोस्।</p>
           </li>
-          <li class="card feature reveal">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
+          <li>
             <h3 data-i18n="feat6Title">नेपाली + English</h3>
             <p data-i18n="feat6Text">पूरै एप नेपाली वा अंग्रेजीमा चलाउनुहोस्।</p>
           </li>
@@ -157,36 +148,35 @@
     </section>
 
     <!-- ===== Safety ===== -->
-    <section class="band band-safety" id="safety" aria-labelledby="safety-title">
+    <section class="section" id="safety" aria-labelledby="safety-title">
       <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow eyebrow-light" data-i18n="safetyEyebrow">सुरक्षा</p>
-          <h2 id="safety-title" data-i18n="safetyTitle">तपाईंको सुरक्षा, हाम्रो प्राथमिकता</h2>
+        <header class="section-head">
+          <h2 id="safety-title" data-i18n="safetyTitle">हरेक यात्रामा सुरक्षा</h2>
         </header>
         <ul class="safety-list">
-          <li class="reveal">
-            <span class="icon icon-light" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6l8-3z"/><path d="M12 8v5M12 16.2v.3"/></svg></span>
+          <li>
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6l8-3z"/><path d="M12 8v5M12 16.2v.3"/></svg></span>
             <div>
               <h3 data-i18n="safe1Title">SOS सूचना</h3>
               <p data-i18n="safe1Text">SOS थिच्नासाथ हाम्रो सपोर्ट टोली र तपाईंको आपतकालीन सम्पर्कलाई तुरुन्त खबर जान्छ।</p>
             </div>
           </li>
-          <li class="reveal">
-            <span class="icon icon-light" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span>
+          <li>
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span>
             <div>
               <h3 data-i18n="safe2Title">लाइभ लिंक सेयर</h3>
               <p data-i18n="safe2Text">यात्राको लाइभ लिंक पठाउनुहोस्, परिवारले तपाईं कहाँ पुग्नुभयो हेर्न सक्छन्।</p>
             </div>
           </li>
-          <li class="reveal">
-            <span class="icon icon-light" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/></svg></span>
+          <li>
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/></svg></span>
             <div>
               <h3 data-i18n="safe3Title">प्रमाणित राइडर</h3>
               <p data-i18n="safe3Text">हरेक राइडरको कागजात जाँच गरिन्छ; चढ्नुअघि अटोको नम्बर प्लेट मिलाउनुहोस्।</p>
             </div>
           </li>
-          <li class="reveal">
-            <span class="icon icon-light" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5z"/></svg></span>
+          <li>
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5z"/></svg></span>
             <div>
               <h3 data-i18n="safe4Title">दुवैतर्फ रेटिङ</h3>
               <p data-i18n="safe4Text">यात्री र राइडर दुवैले एकअर्कालाई रेटिङ दिन्छन्, त्यसैले सबैले राम्रो व्यवहार गर्छन्।</p>
@@ -197,10 +187,13 @@
     </section>
 
     <!-- ===== Become a rider ===== -->
-    <section class="band band-rider" id="rider" aria-labelledby="rider-title">
+    <section class="section" id="rider" aria-labelledby="rider-title">
       <div class="container rider-inner">
-        <div class="rider-copy reveal">
-          <p class="eyebrow eyebrow-dark" data-i18n="riderEyebrow">राइडरका लागि</p>
+        <div class="rider-copy">
+          <p class="rider-mark">
+            <img src="assets/logo-rider.png" alt="" width="24" height="24" loading="lazy" />
+            <span data-i18n="riderEyebrow">राइडरका लागि</span>
+          </p>
           <h2 id="rider-title" data-i18n="riderTitle">आफ्नो अटोबाट कमाउनुहोस्</h2>
           <ul class="checks">
             <li data-i18n="riderB1">आफू नजिकैका यात्राका अनुरोधहरू</li>
@@ -211,15 +204,15 @@
           </ul>
 
           <h3 class="join-title" data-i18n="joinTitle">जोडिन ३ चरण</h3>
-          <ol class="join-steps">
-            <li><span aria-hidden="true">1</span><span data-i18n="join1">राइडर एप डाउनलोड गर्नुहोस्</span></li>
-            <li><span aria-hidden="true">2</span><span data-i18n="join2">लाइसेन्स, ब्लुबुक र अटोको फोटो अपलोड गर्नुहोस्</span></li>
-            <li><span aria-hidden="true">3</span><span data-i18n="join3">स्वीकृत भएपछि कमाउन सुरु गर्नुहोस्</span></li>
+          <ol class="route route-col">
+            <li class="route-stop"><span class="route-num" aria-hidden="true">1</span><span data-i18n="join1">राइडर एप डाउनलोड गर्नुहोस्</span></li>
+            <li class="route-stop"><span class="route-num" aria-hidden="true">2</span><span data-i18n="join2">लाइसेन्स, ब्लुबुक र अटोको फोटो अपलोड गर्नुहोस्</span></li>
+            <li class="route-stop"><span class="route-num" aria-hidden="true">3</span><span data-i18n="join3">स्वीकृत भएपछि कमाउन सुरु गर्नुहोस्</span></li>
           </ol>
 
-          <a class="btn btn-dark" data-apk="rider" data-label="downloadRider" href="#download">राइडर एप डाउनलोड गर्नुहोस्</a>
+          <a class="btn btn-ink" data-apk="rider" data-label="downloadRider" href="#download">राइडर एप डाउनलोड गर्नुहोस्</a>
         </div>
-        <div class="rider-visual reveal">
+        <div class="rider-visual">
           <img class="phone" src="assets/phone-rider.png" width="528" height="1048" loading="lazy"
                data-i18n-attr="alt:altRiderPhone"
                alt="राइडर एपमा नयाँ यात्राको अनुरोध देखाइएको फोन" />
@@ -230,25 +223,24 @@
     <!-- ===== Download ===== -->
     <section class="section" id="download" aria-labelledby="download-title">
       <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow" data-i18n="dlEyebrow">डाउनलोड</p>
+        <header class="section-head">
           <h2 id="download-title" data-i18n="dlTitle">एप डाउनलोड गर्नुहोस्</h2>
         </header>
         <div class="dl-grid">
-          <article class="dl-card dl-passenger reveal">
-            <img src="assets/logo.png" width="88" height="88" alt="" loading="lazy" />
+          <article class="dl-card">
+            <img src="assets/logo.png" width="56" height="56" alt="" loading="lazy" />
             <div class="dl-body">
               <h3 data-i18n="dlPassengerTitle">यात्री एप</h3>
-              <p data-i18n="dlPassengerText">नेपालगञ्जभित्र जहाँ पनि अटो बुक गर्न।</p>
-              <a class="btn btn-white" data-apk="passenger" data-label="downloadPassenger" href="#download">यात्री एप डाउनलोड गर्नुहोस्</a>
+              <p data-i18n="dlPassengerText">नेपालगञ्जभित्र जहाँ पनि अटो बुक गर्न</p>
+              <a class="btn btn-green" data-apk="passenger" data-label="downloadPassenger" href="#download">यात्री एप डाउनलोड गर्नुहोस्</a>
             </div>
           </article>
-          <article class="dl-card dl-rider reveal">
-            <img src="assets/logo-rider.png" width="88" height="88" alt="" loading="lazy" />
+          <article class="dl-card">
+            <img src="assets/logo-rider.png" width="56" height="56" alt="" loading="lazy" />
             <div class="dl-body">
               <h3 data-i18n="dlRiderTitle">राइडर एप</h3>
-              <p data-i18n="dlRiderText">अटो तथा ई-रिक्सा चालकका लागि।</p>
-              <a class="btn btn-dark" data-apk="rider" data-label="downloadRider" href="#download">राइडर एप डाउनलोड गर्नुहोस्</a>
+              <p data-i18n="dlRiderText">अटो तथा ई-रिक्सा चालकका लागि</p>
+              <a class="btn btn-ink" data-apk="rider" data-label="downloadRider" href="#download">राइडर एप डाउनलोड गर्नुहोस्</a>
             </div>
           </article>
         </div>
@@ -256,14 +248,13 @@
     </section>
 
     <!-- ===== Contact ===== -->
-    <section class="section section-alt" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-inner">
-        <header class="section-head reveal">
-          <p class="eyebrow" data-i18n="contactEyebrow">सम्पर्क</p>
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container split">
+        <header class="section-head">
           <h2 id="contact-title" data-i18n="contactTitle">हामीलाई सम्पर्क गर्नुहोस्</h2>
           <p class="section-sub" data-i18n="contactSub">प्रश्न, सुझाव वा राइडर बन्न सहयोग चाहियो? हामी सहयोग गर्न तयार छौं।</p>
         </header>
-        <ul class="card contact-list reveal">
+        <ul class="contact-list">
           <li data-contact="phone" hidden>
             <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.8 6.8l1.4-2.2 4.3 1.7V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg></span>
             <div><span class="contact-label" data-i18n="contactPhone">फोन</span><a class="contact-value" href="#"></a></div>
@@ -288,7 +279,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a class="brand brand-footer" href="#top" aria-label="Yatragunj">
-        <img src="assets/logo.png" alt="" width="32" height="32" loading="lazy" />
+        <img src="assets/logo.png" alt="" width="28" height="28" loading="lazy" />
         <span>यात्रागञ्ज · Yatragunj</span>
       </a>
       <p data-i18n="footerTag">नेपालगञ्जको अटो र ई-रिक्सा बुकिङ सेवा</p>

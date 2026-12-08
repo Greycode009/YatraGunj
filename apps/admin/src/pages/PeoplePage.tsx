@@ -6,6 +6,7 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router';
+import { Icon } from '@/components/icons';
 import { Badge, Button, Card, ErrorBox, FilterTabs, PageLoading, Stars, STATUS_COLORS } from '@/components/ui';
 import { api } from '@/lib/api';
 import { errorMessage, formatDateTime } from '@/lib/format';
@@ -52,7 +53,7 @@ export function PeoplePage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold">{t('adminApp.people.title')}</h1>
+      <h1 className="text-2xl font-medium tracking-tight">{t('adminApp.people.title')}</h1>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <FilterTabs<Tab>
@@ -60,14 +61,16 @@ export function PeoplePage() {
           onChange={(v) => setParam('tab', v)}
           options={[{ value: null, label: t('adminApp.people.all') }, ...TABS.map((x) => ({ value: x, label: t(`adminApp.people.${x}`) }))]}
         />
-        <form onSubmit={onSearch} className="flex gap-2">
+        <form onSubmit={onSearch} className="flex w-full gap-2 sm:w-auto">
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={t('adminApp.people.search')}
-            className="w-64 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-brand"
+            className="w-full min-w-0 rounded-lg border sm:w-64 border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand"
           />
-          <Button type="submit" variant="secondary">🔍</Button>
+          <Button type="submit" variant="secondary" aria-label="Search">
+            <Icon name="search" size={16} />
+          </Button>
         </form>
       </div>
 
@@ -76,9 +79,34 @@ export function PeoplePage() {
       ) : list.error ? (
         <ErrorBox>{errorMessage(t, list.error)}</ErrorBox>
       ) : (
-        <Card className="overflow-x-auto p-0">
+        <Card className="overflow-hidden p-0">
+          <ul className="divide-y divide-slate-100 md:hidden">
+            {rows.map((u) => (
+              <li key={u.userId}>
+                <button onClick={() => navigate(`/people/${u.userId}`)} className="flex w-full flex-col gap-1.5 px-4 py-3 text-left text-sm active:bg-slate-50">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate font-medium">{u.name ?? '—'}</span>
+                    <div className="flex flex-wrap justify-end gap-1">
+                      {u.status === 'BLOCKED' && <Badge color="red">{t('adminApp.people.blocked')}</Badge>}
+                      {u.roles.map((r) => (
+                        <Badge key={r} color={r === 'ADMIN' ? 'blue' : 'gray'}>
+                          {t(`adminApp.people.role${r}`)}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="text-slate-600">{u.phone}</div>
+                  <div className="flex flex-wrap gap-x-3 text-xs text-slate-500">
+                    {u.passenger && <span>{t('adminApp.people.passengerStats')}: {u.passenger.ratingAvg.toFixed(1)} · {t('adminApp.people.rideCount', { count: u.passenger.totalRides })}</span>}
+                    {u.rider && <span>{t('adminApp.people.riderStats')}: {u.rider.ratingAvg.toFixed(1)} · {t('adminApp.people.rideCount', { count: u.rider.totalRides })}</span>}
+                  </div>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden overflow-x-auto md:block">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
+            <thead className="border-b border-slate-200 text-xs text-slate-500 [&_th]:font-normal">
               <tr>
                 <th className="px-4 py-3">{t('adminApp.people.name')}</th>
                 <th className="px-4 py-3">{t('adminApp.people.phone')}</th>
@@ -91,7 +119,7 @@ export function PeoplePage() {
             <tbody className="divide-y divide-slate-100">
               {rows.map((u) => (
                 <tr key={u.userId} onClick={() => navigate(`/people/${u.userId}`)} className="cursor-pointer hover:bg-slate-50">
-                  <td className="px-4 py-3 font-semibold">
+                  <td className="px-4 py-3 font-medium">
                     {u.name ?? '—'} {u.status === 'BLOCKED' && <Badge color="red">{t('adminApp.people.blocked')}</Badge>}
                   </td>
                   <td className="px-4 py-3">{u.phone}</td>
@@ -119,7 +147,7 @@ export function PeoplePage() {
                       <>
                         <Badge color={STATUS_COLORS[u.rider.verificationStatus]}>{t(`driver.status.${u.rider.verificationStatus}`)}</Badge>
                         <div className="text-xs text-slate-500">
-                          ★ {u.rider.ratingAvg.toFixed(1)} · {t('adminApp.people.rideCount', { count: u.rider.totalRides })}
+                          {u.rider.ratingAvg.toFixed(1)} · {t('adminApp.people.rideCount', { count: u.rider.totalRides })}
                         </div>
                       </>
                     ) : (
@@ -131,6 +159,7 @@ export function PeoplePage() {
               ))}
             </tbody>
           </table>
+          </div>
           {rows.length === 0 && <div className="p-8 text-center text-slate-500">{t('adminApp.people.empty')}</div>}
         </Card>
       )}

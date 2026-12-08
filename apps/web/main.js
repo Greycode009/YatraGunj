@@ -1,4 +1,4 @@
-/* Yatragunj marketing site — language toggle, config wiring, menu, small animations. */
+/* Yatragunj marketing site — language toggle, config wiring, menu. */
 (function () {
   "use strict";
 
@@ -23,8 +23,7 @@
       heroPoint2: "सेयर्ड यात्रा, प्रति सिट",
       altPassengerPhone: "यात्री एपमा नजिकैका राइडरका प्रस्तावहरू देखाइएको फोन",
 
-      howEyebrow: "कसरी चल्छ",
-      howTitle: "तीन सजिलो चरणमा यात्रा",
+      howTitle: "तीन चरणमा यात्रा",
       step1Title: "पिकअप र गन्तव्यमा पिन राख्नुहोस्",
       step1Text: "नक्सामा आफू चढ्ने ठाउँ र जाने ठाउँ छान्नुहोस्।",
       step2Title: "आफ्नो भाडा प्रस्ताव गर्नुहोस्",
@@ -32,8 +31,7 @@
       step3Title: "नजिकैको राइडरले स्वीकार गर्छन्",
       step3Text: "अटो कहाँ आइपुग्यो लाइभ हेर्नुहोस्, अनि नगद, eSewa वा Khalti बाट भुक्तानी गर्नुहोस्।",
 
-      featEyebrow: "किन यात्रागञ्ज?",
-      featTitle: "शहरभित्रको यात्रा, अझ सजिलो",
+      featTitle: "एपमा के छ",
       feat1Title: "मोलमोलाइ गर्न मिल्ने भाडा",
       feat1Text: "भाडा तपाईं आफैं प्रस्ताव गर्नुहोस्, राइडरले स्वीकार वा अर्को मूल्य भन्न सक्छन्।",
       feat2Title: "सेयर्ड यात्रा, प्रति सिट भुक्तानी",
@@ -47,8 +45,7 @@
       feat6Title: "नेपाली + English",
       feat6Text: "पूरै एप नेपाली वा अंग्रेजीमा चलाउनुहोस्।",
 
-      safetyEyebrow: "सुरक्षा",
-      safetyTitle: "तपाईंको सुरक्षा, हाम्रो प्राथमिकता",
+      safetyTitle: "हरेक यात्रामा सुरक्षा",
       safe1Title: "SOS सूचना",
       safe1Text: "SOS थिच्नासाथ हाम्रो सपोर्ट टोली र तपाईंको आपतकालीन सम्पर्कलाई तुरुन्त खबर जान्छ।",
       safe2Title: "लाइभ लिंक सेयर",
@@ -71,17 +68,15 @@
       join3: "स्वीकृत भएपछि कमाउन सुरु गर्नुहोस्",
       altRiderPhone: "राइडर एपमा नयाँ यात्राको अनुरोध देखाइएको फोन",
 
-      dlEyebrow: "डाउनलोड",
       dlTitle: "एप डाउनलोड गर्नुहोस्",
       dlPassengerTitle: "यात्री एप",
-      dlPassengerText: "नेपालगञ्जभित्र जहाँ पनि अटो बुक गर्न।",
+      dlPassengerText: "नेपालगञ्जभित्र जहाँ पनि अटो बुक गर्न",
       dlRiderTitle: "राइडर एप",
-      dlRiderText: "अटो तथा ई-रिक्सा चालकका लागि।",
+      dlRiderText: "अटो तथा ई-रिक्सा चालकका लागि",
       downloadPassenger: "यात्री एप डाउनलोड गर्नुहोस्",
       downloadRider: "राइडर एप डाउनलोड गर्नुहोस्",
       comingSoon: "छिट्टै आउँदैछ",
 
-      contactEyebrow: "सम्पर्क",
       contactTitle: "हामीलाई सम्पर्क गर्नुहोस्",
       contactSub: "प्रश्न, सुझाव वा राइडर बन्न सहयोग चाहियो? हामी सहयोग गर्न तयार छौं।",
       contactPhone: "फोन",
@@ -120,8 +115,7 @@
       heroPoint2: "Shared rides, per seat",
       altPassengerPhone: "Phone showing offers from nearby riders in the passenger app",
 
-      howEyebrow: "How it works",
-      howTitle: "Your trip in three easy steps",
+      howTitle: "Your trip in three steps",
       step1Title: "Drop a pin for pickup and destination",
       step1Text: "Pick where you are and where you're going on the map.",
       step2Title: "Offer your price",
@@ -129,23 +123,21 @@
       step3Title: "A nearby rider accepts",
       step3Text: "Track the auto live, then pay by cash, eSewa or Khalti.",
 
-      featEyebrow: "Why Yatragunj?",
-      featTitle: "Getting around town, made easy",
-      feat1Title: "Bargain-friendly prices",
+      featTitle: "What's in the app",
+      feat1Title: "Fares you can bargain",
       feat1Text: "You offer the fare; riders accept it or counter with their own.",
       feat2Title: "Shared rides, pay per seat",
       feat2Text: "Share an auto with people going your way and pay only for your seat.",
-      feat3Title: "Live tracking & trip code",
+      feat3Title: "Live tracking and trip code",
       feat3Text: "See the auto on the map; the trip starts only when the code matches.",
-      feat4Title: "SOS + share trip with family",
+      feat4Title: "SOS and trip sharing with family",
       feat4Text: "One-tap SOS in an emergency, and a live trip link for your family.",
       feat5Title: "Cash, eSewa, Khalti",
       feat5Text: "Pay whichever way suits you.",
       feat6Title: "नेपाली + English",
       feat6Text: "Use the whole app in Nepali or English.",
 
-      safetyEyebrow: "Safety",
-      safetyTitle: "Your safety comes first",
+      safetyTitle: "Safety on every trip",
       safe1Title: "SOS alerts",
       safe1Text: "Pressing SOS instantly alerts our support team and your emergency contact.",
       safe2Title: "Share a live link",
@@ -160,7 +152,7 @@
       riderB1: "Ride requests near you",
       riderB2: "Accept or send a counter-offer",
       riderB3: "Shared trips, several passengers at once",
-      riderB4: "Earnings & wallet in one place",
+      riderB4: "Earnings and wallet in one place",
       riderB5: "Pay your dues online",
       joinTitle: "Join in 3 steps",
       join1: "Download the rider app",
@@ -168,17 +160,15 @@
       join3: "Get approved and start earning",
       altRiderPhone: "Phone showing a new ride request in the rider app",
 
-      dlEyebrow: "Download",
       dlTitle: "Get the app",
       dlPassengerTitle: "Passenger app",
-      dlPassengerText: "Book an auto anywhere in Nepalgunj.",
+      dlPassengerText: "Book an auto anywhere in Nepalgunj",
       dlRiderTitle: "Rider app",
-      dlRiderText: "For auto and e-rickshaw drivers.",
+      dlRiderText: "For auto and e-rickshaw drivers",
       downloadPassenger: "Download passenger app",
       downloadRider: "Download rider app",
       comingSoon: "Coming soon",
 
-      contactEyebrow: "Contact",
       contactTitle: "Get in touch",
       contactSub: "Questions, feedback or help becoming a rider? We're happy to help.",
       contactPhone: "Phone",
@@ -338,21 +328,6 @@
         menuBtn.focus();
       }
     });
-  }
-
-  /* ---------- Entrance animations ---------- */
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduceMotion && "IntersectionObserver" in window) {
-    document.documentElement.classList.add("anim");
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
   }
 
   /* ---------- Init ---------- */

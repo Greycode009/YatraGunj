@@ -68,18 +68,24 @@ export async function unregisterPush(): Promise<void> {
   registeredToken = null;
 }
 
+const handledTaps = new Set<string>();
+
 /** Tapping a notification opens the right screen (also when it started the app). */
 export function usePushTaps(): void {
   useEffect(() => {
     if (!supported) return;
-    const open = (raw: unknown) => {
-      const data = (raw ?? {}) as Partial<PushData>;
+    const open = (r: Notifications.NotificationResponse) => {
+      // The same tap can arrive twice (launch + listener, or after a remount): handle it once.
+      const id = r.notification.request.identifier;
+      if (handledTaps.has(id)) return;
+      handledTaps.add(id);
+      const data = (r.notification.request.content.data ?? {}) as Partial<PushData>;
       // Requests, rides and account news all live on the home screen.
-      if (data.type === 'support') router.push('/support');
-      else if (data.type) router.replace('/home');
+      if (data.type === 'support') router.navigate('/support');
+      else if (data.type) router.navigate('/home');
     };
-    void Notifications.getLastNotificationResponseAsync().then((r) => r && open(r.notification.request.content.data));
-    const sub = Notifications.addNotificationResponseReceivedListener((r) => open(r.notification.request.content.data));
+    void Notifications.getLastNotificationResponseAsync().then((r) => r && open(r));
+    const sub = Notifications.addNotificationResponseReceivedListener(open);
     return () => sub.remove();
   }, []);
 }

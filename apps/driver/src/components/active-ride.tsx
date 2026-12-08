@@ -43,6 +43,7 @@ import {
   SosButton,
   SosSheet,
   StepProgress,
+  tabular,
   TextField,
 } from '@autoride/mobile-ui';
 import { api } from '@/lib/api';
@@ -135,8 +136,8 @@ export function ActiveRide({ ride, onFinished }: { ride: RideView; onFinished: (
       ? t('cancel.availableIn', { time: `${Math.floor(noShowLeft / 60000)}:${String(Math.floor((noShowLeft % 60000) / 1000)).padStart(2, '0')}` })
       : null;
 
-  function confirm(title: string, onYes: () => void) {
-    confirmAction({ title, yes: t('driverApp.ride.yes'), no: t('driverApp.ride.no'), onYes });
+  function confirm(title: string, onYes: () => void, tone?: 'danger') {
+    confirmAction({ title, yes: t('driverApp.ride.yes'), no: t('driverApp.ride.no'), onYes, tone });
   }
 
   const markers: MapMarker[] = [
@@ -169,17 +170,17 @@ export function ActiveRide({ ride, onFinished }: { ride: RideView; onFinished: (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <Avatar name={ride.rider?.name} size={50} />
           <View style={{ flex: 1 }}>
-            <Text style={{ fontSize: 19, fontWeight: '900', color: colors.text }} numberOfLines={1}>
+            <Text style={{ fontSize: 19, fontWeight: '600', color: colors.text }} numberOfLines={1}>
               {ride.rider?.name ?? '—'}
             </Text>
             <View style={{ flexDirection: 'row', gap: 6, marginTop: 4 }}>
-              <Chip icon="star" label={(ride.rider?.rating ?? 5).toFixed(1)} tone="yellow" />
+              <Chip icon="star" label={(ride.rider?.rating ?? 5).toFixed(1)} />
               <PaymentChip ride={ride} />
             </View>
           </View>
           <View style={{ alignItems: 'flex-end' }}>
-            <Text style={{ fontSize: 12, fontWeight: '700', color: colors.muted }}>{t('driverApp.ride.fare')}</Text>
-            <Text style={{ fontSize: 24, fontWeight: '900', color: colors.primary }}>{rupees(ride.agreedFare)}</Text>
+            <Text style={{ fontSize: 12, fontWeight: '500', color: colors.muted }}>{t('driverApp.ride.fare')}</Text>
+            <Text style={[{ fontSize: 24, fontWeight: '600', color: colors.text }, tabular]}>{rupees(ride.agreedFare)}</Text>
           </View>
         </View>
 
@@ -222,7 +223,7 @@ export function ActiveRide({ ride, onFinished }: { ride: RideView; onFinished: (
               maxLength={4}
               value={otp}
               onChangeText={(v) => setOtp(v.replace(/\D/g, ''))}
-              style={{ fontSize: 28, letterSpacing: 14, fontWeight: '800' }}
+              style={{ fontSize: 28, letterSpacing: 14, fontWeight: '600' }}
               placeholder="• • • •"
             />
             <BigButton icon="play" label={t('driverApp.ride.startTrip')} loading={busy} disabled={otp.length !== 4} onPress={() => void act(() => api.rides.start(ride.id, otp))} />
@@ -233,13 +234,13 @@ export function ActiveRide({ ride, onFinished }: { ride: RideView; onFinished: (
             icon="flag-checkered"
             label={t('driverApp.ride.endTrip')}
             loading={busy}
-            onPress={() => confirm(t('driverApp.ride.endTripConfirm'), () => void act(() => api.rides.complete(ride.id)))}
+            onPress={() => confirm(t('driverApp.ride.endTripConfirm'), () => void act(() => api.rides.complete(ride.id)), 'danger')}
           />
         )}
 
         {ride.status !== 'IN_PROGRESS' && (
           <Pressable onPress={() => setCancelOpen(true)} style={{ alignSelf: 'center', padding: 4 }}>
-            <Text style={{ color: colors.danger, fontSize: 14, fontWeight: '700' }}>{t('driverApp.ride.cancelRide')}</Text>
+            <Text style={{ color: colors.danger, fontSize: 14, fontWeight: '500' }}>{t('driverApp.ride.cancelRide')}</Text>
           </Pressable>
         )}
       </Sheet>
@@ -272,18 +273,18 @@ export function RideFinished({ ride, onDone }: { ride: RideView; onDone: () => v
   const { t } = useTranslation();
   const completed = ride.status === 'COMPLETED';
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: completed ? colors.primary : colors.background }}>
-      <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, gap: 22 }}>
-        <View style={{ alignSelf: 'center', width: 96, height: 96, borderRadius: 48, backgroundColor: completed ? 'rgba(255,255,255,0.2)' : colors.warningBg, alignItems: 'center', justifyContent: 'center' }}>
-          <Icon name={completed ? 'check-bold' : 'close'} size={56} color={completed ? colors.white : colors.warning} />
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+      <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, gap: 24 }}>
+        <View style={{ alignSelf: 'center', width: 72, height: 72, borderRadius: 36, backgroundColor: completed ? colors.primary : colors.warningBg, alignItems: 'center', justifyContent: 'center' }}>
+          <Icon name={completed ? 'check-bold' : 'close'} size={40} color={completed ? colors.white : colors.warning} />
         </View>
         {completed ? (
-          <View style={[{ backgroundColor: colors.card, borderRadius: 24, padding: 22, alignItems: 'center', gap: 6 }, shadow]}>
-            <Text style={{ fontSize: 18, fontWeight: '800', color: colors.muted }}>{t('driverApp.ride.completed')}</Text>
-            <Text style={{ fontSize: 46, fontWeight: '900', color: colors.text }}>{rupees(ride.agreedFare)}</Text>
+          <View style={{ backgroundColor: colors.card, borderRadius: 20, borderWidth: 1, borderColor: colors.border, padding: 24, alignItems: 'center', gap: 8 }}>
+            <Text style={{ fontSize: 17, color: colors.muted }}>{t('driverApp.ride.completed')}</Text>
+            <Text style={[{ fontSize: 48, fontWeight: '600', color: colors.text }, tabular]}>{rupees(ride.agreedFare)}</Text>
             <FinishedPayment ride={ride} />
             {ride.commission !== null && (
-              <Text style={{ fontSize: 13, color: colors.muted }}>{t('adminApp.dashboard.commission')}: {rupees(ride.commission)}</Text>
+              <Text style={[{ fontSize: 14, color: colors.subtle }, tabular]}>{t('adminApp.dashboard.commission')}: {rupees(ride.commission)}</Text>
             )}
           </View>
         ) : (
@@ -291,7 +292,6 @@ export function RideFinished({ ride, onDone }: { ride: RideView; onDone: () => v
         )}
         {completed && <RatePassenger ride={ride} />}
         <BigButton
-          variant={completed ? 'accent' : 'primary'}
           icon="check"
           label={completed ? t('driverApp.ride.done') : t('driverApp.ride.ok')}
           onPress={onDone}
@@ -345,7 +345,7 @@ export function PaymentChip({ ride }: { ride: RideView }) {
   const { t } = useTranslation();
   if (ride.payment.paid) return <Chip icon="check-decagram" label={t('payment.paid')} tone="green" />;
   if (ride.payment.method === 'CASH') return <Chip icon="cash" label={t('driverApp.ride.cash')} tone="green" />;
-  return <Chip icon="wallet" label={t('payment.passengerPays', { method: methodLabel(t, ride.payment.method) })} tone="blue" />;
+  return <Chip icon="wallet" label={t('payment.passengerPays', { method: methodLabel(t, ride.payment.method) })} />;
 }
 
 /** After the trip: collect cash, or wait for the online payment (with a cash fallback). */
@@ -361,7 +361,7 @@ function FinishedPayment({ ride }: { ride: RideView }) {
   }
   return (
     <View style={{ alignSelf: 'stretch', gap: 8, alignItems: 'center' }}>
-      <Chip icon="timer-sand" label={t('payment.waitingOnline', { method: methodLabel(t, ride.payment.method) })} tone="blue" />
+      <Chip icon="timer-sand" label={t('payment.waitingOnline', { method: methodLabel(t, ride.payment.method) })} />
       <BigButton
         variant="secondary"
         icon="cash"

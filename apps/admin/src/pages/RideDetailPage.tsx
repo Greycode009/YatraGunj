@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import { ACTIVE_RIDE_STATUSES, type LatLng } from '@autoride/types';
 import { cancelReasonLabel } from '@/components/RideTable';
+import { RouteMark } from '@/components/icons';
 import { Badge, Button, Card, ErrorBox, PageLoading, ReasonDialog, RIDE_STATUS_COLORS, Stars } from '@/components/ui';
 import { api } from '@/lib/api';
 import { errorMessage, formatDateTime, km, rupees } from '@/lib/format';
@@ -46,7 +47,7 @@ export function RideDetailPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <Link to="/rides" className="text-sm font-semibold text-brand hover:underline">
+      <Link to="/rides" className="text-sm font-medium text-brand hover:underline">
         {t('adminApp.ride.back')}
       </Link>
 
@@ -55,20 +56,24 @@ export function RideDetailPage() {
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <Badge color={RIDE_STATUS_COLORS[ride.status]}>{t(`adminApp.rideStatus.${ride.status}`)}</Badge>
-            {ride.rideType === 'SHARED' && <Badge color="blue">{t('adminApp.rides.shared', { seats: ride.seats })}</Badge>}
+            {ride.rideType === 'SHARED' && <span className="text-sm text-slate-500">{t('adminApp.rides.shared', { seats: ride.seats })}</span>}
             <span className="font-mono text-xs text-slate-400">{ride.id}</span>
           </div>
-          <div className="text-xl font-bold">
-            {ride.pickup.landmark ?? t('adminApp.ride.pickup')} → {ride.drop.landmark ?? t('adminApp.ride.drop')}
+          <div className="flex gap-3">
+            <RouteMark />
+            <div className="flex flex-col gap-1 text-lg font-medium leading-snug">
+              <span>{ride.pickup.landmark ?? t('adminApp.ride.pickup')}</span>
+              <span>{ride.drop.landmark ?? t('adminApp.ride.drop')}</span>
+            </div>
           </div>
           <div className="text-sm text-slate-500">
             {formatDateTime(ride.requestedAt)} · {km(ride.distanceMeters)}
           </div>
           {ride.cancelReason && (
             <div className="text-sm">
-              <span className="font-semibold">{t('adminApp.ride.cancelReason')}:</span> {cancelReasonLabel(t, ride.cancelReason)}
+              <span className="font-medium">{t('adminApp.ride.cancelReason')}:</span> {cancelReasonLabel(t, ride.cancelReason)}
               {cancelPenaltyFor && (
-                <span className="ml-2 font-semibold text-red-600">
+                <span className="ml-2 text-red-700">
                   ({t('adminApp.rides.counts', { who: who(cancelPenaltyFor) })})
                 </span>
               )}
@@ -84,7 +89,7 @@ export function RideDetailPage() {
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         {/* Map */}
-        <div className="h-72 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm lg:col-span-2 lg:h-auto lg:min-h-80">
+        <div className="h-72 overflow-hidden rounded-xl border border-slate-200 bg-white lg:col-span-2 lg:h-auto lg:min-h-80">
           <RouteMap pickup={ride.pickup} drop={ride.drop} />
         </div>
 
@@ -107,12 +112,12 @@ export function RideDetailPage() {
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         {/* Timeline */}
         <Card>
-          <h2 className="mb-3 text-lg font-bold">{t('adminApp.ride.timeline')}</h2>
+          <h2 className="mb-3 text-base font-medium">{t('adminApp.ride.timeline')}</h2>
           <ol className="flex flex-col gap-3 border-l-2 border-slate-200 pl-4">
             {timeline.map((step, i) => (
               <li key={i} className="relative">
                 <span className="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-white bg-brand" />
-                <div className="font-semibold">{t(`adminApp.rideStatus.${step.to}`)}</div>
+                <div className="font-medium">{t(`adminApp.rideStatus.${step.to}`)}</div>
                 <div className="text-xs text-slate-500">
                   {formatDateTime(step.at)} · {t('adminApp.ride.by', { who: who(step.actorRole) })}
                 </div>
@@ -124,7 +129,7 @@ export function RideDetailPage() {
 
         {/* Offers */}
         <Card>
-          <h2 className="mb-3 text-lg font-bold">{t('adminApp.ride.offers')}</h2>
+          <h2 className="mb-3 text-base font-medium">{t('adminApp.ride.offers')}</h2>
           {offers.length === 0 ? (
             <p className="text-sm text-slate-500">{t('adminApp.ride.noOffers')}</p>
           ) : (
@@ -132,7 +137,7 @@ export function RideDetailPage() {
               {offers.map((o) => (
                 <li key={o.id} className="flex items-center justify-between gap-2 py-2">
                   <div>
-                    <Link to={`/people/${o.rider.userId}`} className="font-semibold hover:underline">
+                    <Link to={`/people/${o.rider.userId}`} className="font-medium hover:underline">
                       {o.rider.name ?? o.rider.phone}
                     </Link>
                     <div className="text-xs text-slate-500">
@@ -140,7 +145,7 @@ export function RideDetailPage() {
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="font-bold">{rupees(o.amount)}</div>
+                    <div className="font-medium">{rupees(o.amount)}</div>
                     <Badge color={o.status === 'ACCEPTED' ? 'green' : o.status === 'PENDING' ? 'blue' : 'gray'}>{o.status}</Badge>
                   </div>
                 </li>
@@ -151,14 +156,14 @@ export function RideDetailPage() {
 
         {/* Ratings */}
         <Card>
-          <h2 className="mb-3 text-lg font-bold">{t('adminApp.ride.ratings')}</h2>
+          <h2 className="mb-3 text-base font-medium">{t('adminApp.ride.ratings')}</h2>
           {ratings.length === 0 ? (
             <p className="text-sm text-slate-500">{t('adminApp.ride.noRatings')}</p>
           ) : (
             <ul className="flex flex-col gap-3 text-sm">
               {ratings.map((r, i) => (
                 <li key={i}>
-                  <div className="text-xs font-semibold text-slate-500">
+                  <div className="text-xs font-medium text-slate-500">
                     {r.raterRole === 'RIDER' ? t('adminApp.ride.passengerRated') : t('adminApp.ride.riderRated')}
                   </div>
                   <Stars value={r.score} />
@@ -197,11 +202,11 @@ export function RideDetailPage() {
 function PersonRow(props: { label: string; userId: string | null; name: string | null; phone: string | null; rating: number | undefined; extra?: string }) {
   return (
     <div>
-      <div className="text-xs font-semibold uppercase text-slate-500">{props.label}</div>
+      <div className="text-xs text-slate-500">{props.label}</div>
       {props.userId ? (
         <div className="flex items-center justify-between gap-2">
           <div>
-            <Link to={`/people/${props.userId}`} className="font-semibold hover:underline">
+            <Link to={`/people/${props.userId}`} className="font-medium hover:underline">
               {props.name ?? '—'}
             </Link>
             <div className="text-sm text-slate-500">
@@ -221,7 +226,7 @@ function Money({ label, value, strong }: { label: string; value: string; strong?
   return (
     <div>
       <div className="text-xs text-slate-500">{label}</div>
-      <div className={strong ? 'text-lg font-extrabold text-brand' : 'font-semibold'}>{value}</div>
+      <div className={strong ? 'text-lg font-medium text-brand' : 'font-medium'}>{value}</div>
     </div>
   );
 }

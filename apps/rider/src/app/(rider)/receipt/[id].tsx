@@ -6,7 +6,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, Share, Text, View } from 'react-native';
-import { Banner, BigButton, colors, describePlace, distance, errorMessage, Icon, Loading, methodLabel, minutes, nepalDateTime, PlaceTimeline, rupees, shadow } from '@autoride/mobile-ui';
+import { Banner, BigButton, colors, describePlace, distance, errorMessage, Icon, Loading, methodLabel, minutes, nepalDateTime, PlaceTimeline, rupees, shadow, tabular, weight } from '@autoride/mobile-ui';
 import { Plate } from '@/components/ride-parts';
 import { useRide } from '@/lib/queries';
 
@@ -55,21 +55,24 @@ export default function ReceiptScreen() {
   ];
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, gap: 14 }}>
-      {/* the "paper" */}
-      <View style={[{ backgroundColor: colors.card, borderRadius: 22, overflow: 'hidden' }, shadow]}>
-        <View style={{ backgroundColor: colors.primary, padding: 18, alignItems: 'center', gap: 4 }}>
-          <Icon name="check-decagram" size={34} color={colors.white} />
-          <Text style={{ color: colors.white, fontSize: 14, fontWeight: '700', opacity: 0.9 }}>{t('receipt.fare')}</Text>
-          <Text style={{ color: colors.white, fontSize: 44, fontWeight: '900' }}>{rupees(fare)}</Text>
+    <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }}>
+      {/* The receipt itself: a white slip with a torn-off line under the total. */}
+      <View style={[{ backgroundColor: colors.card, borderRadius: 16, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' }, shadow]}>
+        <View style={{ padding: 24, alignItems: 'center', gap: 4 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <Icon name="check-circle" size={18} color={colors.primary} />
+            <Text style={{ fontSize: 15, color: colors.muted }}>{t('receipt.fare')}</Text>
+          </View>
+          <Text style={[{ color: colors.text, fontSize: 44, fontWeight: weight.semibold }, tabular]}>{rupees(fare)}</Text>
         </View>
-        <View style={{ padding: 16, gap: 14 }}>
+        <View style={{ borderTopWidth: 1, borderStyle: 'dashed', borderTopColor: colors.border, marginHorizontal: 16 }} />
+        <View style={{ padding: 16, gap: 12 }}>
           <PlaceTimeline pickup={{ title: from.title, ...(from.near ? { subtitle: from.near } : {}) }} drop={{ title: to.title, ...(to.near ? { subtitle: to.near } : {}) }} />
           <View style={{ borderTopWidth: 1, borderTopColor: colors.border }} />
           {rows.map(([label, value]) => (
             <View key={label} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
               <Text style={{ fontSize: 14, color: colors.muted }}>{label}</Text>
-              <Text style={{ fontSize: 14, fontWeight: '800', color: colors.text, flexShrink: 1, textAlign: 'right' }}>{value}</Text>
+              <Text style={[{ fontSize: 14, fontWeight: weight.medium, color: colors.text, flexShrink: 1, textAlign: 'right' }, tabular]}>{value}</Text>
             </View>
           ))}
           {ride.driver && (
@@ -78,7 +81,7 @@ export default function ReceiptScreen() {
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
                 <View style={{ flexShrink: 1 }}>
                   <Text style={{ fontSize: 13, color: colors.muted }}>{t('receipt.rider')}</Text>
-                  <Text style={{ fontSize: 16, fontWeight: '900', color: colors.text }} numberOfLines={2}>
+                  <Text style={{ fontSize: 16, fontWeight: weight.medium, color: colors.text }} numberOfLines={2}>
                     {ride.driver.name ?? '—'}
                   </Text>
                 </View>
@@ -86,7 +89,7 @@ export default function ReceiptScreen() {
               </View>
             </>
           )}
-          <Text style={{ fontSize: 13, color: colors.muted, textAlign: 'center', marginTop: 4 }}>{t('receipt.thanks')}</Text>
+          <Text style={{ fontSize: 13, color: colors.subtle, textAlign: 'center', marginTop: 4 }}>{t('receipt.thanks')}</Text>
         </View>
       </View>
 

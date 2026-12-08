@@ -25,12 +25,19 @@ import {
   PlaceTimeline,
   PulseRing,
   rupees,
+  tabular,
 } from '@autoride/mobile-ui';
 import { api } from '@/lib/api';
 import { useTracker } from '@/lib/location';
 import { useNow, useOnReconnect, useRealtimeEvent } from '@/lib/realtime';
 
 const COUNTER_STEPS = [1000, 2000, 3000]; // +Rs 10, +20, +30 (paisa)
+
+/** Counter-offer amounts above the passenger's offer, capped at maxFare, without duplicates. */
+function counterAmounts(r: RideRequestForDriver): number[] {
+  const amounts = COUNTER_STEPS.map((step) => Math.min(r.maxFare, r.offeredFare + step)).filter((a) => a > r.offeredFare);
+  return [...new Set(amounts)];
+}
 
 /** `hideWhenEmpty`: on a shared trip we only show the box when someone is asking. */
 export function RideRequests({ hideWhenEmpty = false }: { hideWhenEmpty?: boolean } = {}) {
@@ -55,6 +62,10 @@ export function RideRequests({ hideWhenEmpty = false }: { hideWhenEmpty?: boolea
   useRealtimeEvent('ride:request-closed', ({ rideId }) => {
     setRequests((list) => list.filter((r) => r.rideId !== rideId));
   });
+  // The passenger accepted my offer (or the ride ended): it is no longer a request.
+  useRealtimeEvent('ride:updated', (ride) => {
+    if (ride.status !== 'REQUESTED') setRequests((list) => list.filter((r) => r.rideId !== ride.id));
+  });
 
   // Hide requests whose 15 s ran out without an offer from us.
   const visible = requests.filter((r) => r.myBid || new Date(r.respondBy).getTime() > now);
@@ -62,9 +73,9 @@ export function RideRequests({ hideWhenEmpty = false }: { hideWhenEmpty?: boolea
   if (visible.length === 0) {
     if (hideWhenEmpty) return null;
     return (
-      <Card style={{ alignItems: 'center', paddingVertical: 24 }}>
-        <PulseRing size={44} />
-        <Text style={{ fontSize: 16, color: colors.muted, fontWeight: '600', textAlign: 'center' }}>{t('driverApp.requests.none')}</Text>
+      <Card style={{ alignItems: 'center', paddingVertical: 20 }}>
+        <PulseRing size={40} />
+        <Text style={{ fontSize: 16, color: colors.muted, textAlign: 'center', lineHeight: 24 }}>{t('driverApp.requests.none')}</Text>
       </Card>
     );
   }
@@ -128,8 +139,8 @@ function RequestCard(props: {
     <Card style={{ padding: 0, overflow: 'hidden', gap: 0 }}>
       {/* countdown bar along the top edge */}
       {!r.myBid && (
-        <View style={{ height: 6, backgroundColor: colors.border }}>
-          <View style={{ height: 6, width: `${progress * 100}%`, backgroundColor: urgent ? colors.danger : colors.accent }} />
+        <View style={{ height: 4, backgroundColor: colors.border }}>
+          <View style={{ height: 4, width: `${progress * 100}%`, backgroundColor: urgent ? colors.danger : colors.primary }} />
         </View>
       )}
 
@@ -148,8 +159,8 @@ function RequestCard(props: {
         />
       ) : (
         <Pressable onPress={() => setShowMap(true)} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, paddingTop: 12 }}>
-          <Icon name="map-outline" size={18} color={colors.info} />
-          <Text style={{ color: colors.info, fontWeight: '700' }}>{t('driverApp.requests.showMap')}</Text>
+          <Icon name="map-outline" size={18} color={colors.primary} />
+          <Text style={{ color: colors.primary, fontWeight: '500', fontSize: 15 }}>{t('driverApp.requests.showMap')}</Text>
         </Pressable>
       )}
 
@@ -157,12 +168,12 @@ function RequestCard(props: {
         {/* price + timer */}
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <View>
-            <Text style={{ fontSize: 13, fontWeight: '700', color: colors.muted }}>{t('driverApp.requests.riderOffers')}</Text>
-            <Text style={{ fontSize: 34, fontWeight: '900', color: colors.text }}>{rupees(r.offeredFare)}</Text>
+            <Text style={{ fontSize: 14, color: colors.subtle }}>{t('driverApp.requests.riderOffers')}</Text>
+            <Text style={[{ fontSize: 34, fontWeight: '600', color: colors.text }, tabular]}>{rupees(r.offeredFare)}</Text>
           </View>
           <View style={{ alignItems: 'flex-end', gap: 6 }}>
             {!r.myBid && <Chip icon="timer-outline" label={t('driverApp.requests.secondsLeft', { seconds: secondsLeft })} tone={urgent ? 'red' : 'yellow'} />}
-            {shared && <Chip icon="account-group" label={t('shared.badge', { count: r.seats })} tone="blue" />}
+            {shared && <Chip icon="account-group" label={t('shared.badge', { count: r.seats })} />}
           </View>
         </View>
 
@@ -179,19 +190,19 @@ function RequestCard(props: {
 
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <Avatar name={r.riderName} size={36} />
-          <Text style={{ flex: 1, fontSize: 16, fontWeight: '700', color: colors.text }} numberOfLines={1}>
+          <Text style={{ flex: 1, fontSize: 16, color: colors.text }} numberOfLines={1}>
             {r.riderName ?? '—'}
           </Text>
-          <Chip icon="star" label={r.riderRating.toFixed(1)} tone="yellow" />
-          <Chip icon="cash" label={t('driverApp.ride.cash')} tone="green" />
+          <Chip icon="star" label={r.riderRating.toFixed(1)} />
+          <Chip icon="cash" label={t('driverApp.ride.cash')} />
         </View>
 
         {error && <Banner kind="error">{error}</Banner>}
 
         {r.myBid ? (
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.primaryLight, borderRadius: 14, padding: 14 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.primaryLight, borderRadius: 12, padding: 12 }}>
             <ActivityIndicator color={colors.primary} />
-            <Text style={{ flex: 1, color: colors.primaryDark, fontWeight: '700' }}>
+            <Text style={{ flex: 1, color: colors.primaryDark, fontWeight: '500' }}>
               {t('driverApp.requests.offerSent', { price: rupees(r.myBid.amount) })}
             </Text>
           </View>
@@ -199,25 +210,26 @@ function RequestCard(props: {
           <>
             <BigButton icon="check-bold" label={t('driverApp.requests.accept', { price: rupees(r.offeredFare) })} onPress={() => void offer(r.offeredFare)} loading={busy} />
             {shared ? (
-              <Text style={{ fontSize: 13, fontWeight: '700', color: colors.muted, textAlign: 'center' }}>{t('shared.noCounter')}</Text>
+              <Text style={{ fontSize: 14, color: colors.subtle, textAlign: 'center' }}>{t('shared.noCounter')}</Text>
             ) : (
             <>
-            <Text style={{ fontSize: 13, fontWeight: '700', color: colors.muted }}>{t('driverApp.requests.counterTitle')}</Text>
-            <View style={{ flexDirection: 'row', gap: 8 }}>
-              {COUNTER_STEPS.map((step) => {
-                const amount = Math.min(r.maxFare, r.offeredFare + step);
-                return (
-                  <BigButton
-                    key={step}
-                    style={{ flex: 1, paddingHorizontal: 4, minHeight: 52 }}
-                    variant="secondary"
-                    label={rupees(amount)}
-                    onPress={() => void offer(amount)}
-                    disabled={busy || amount <= r.offeredFare}
-                  />
-                );
-              })}
-            </View>
+            {counterAmounts(r).length > 0 && (
+              <>
+                <Text style={{ fontSize: 14, color: colors.subtle }}>{t('driverApp.requests.counterTitle')}</Text>
+                <View style={{ flexDirection: 'row', gap: 8 }}>
+                  {counterAmounts(r).map((amount) => (
+                    <BigButton
+                      key={amount}
+                      style={{ flex: 1, paddingHorizontal: 4, minHeight: 52 }}
+                      variant="secondary"
+                      label={rupees(amount)}
+                      onPress={() => void offer(amount)}
+                      disabled={busy}
+                    />
+                  ))}
+                </View>
+              </>
+            )}
             </>
             )}
             <Pressable
@@ -228,7 +240,7 @@ function RequestCard(props: {
               style={{ alignSelf: 'center', padding: 6, flexDirection: 'row', alignItems: 'center', gap: 4 }}
             >
               <Icon name="close" size={18} color={colors.subtle} />
-              <Text style={{ fontSize: 15, fontWeight: '700', color: colors.subtle }}>{t('driverApp.requests.decline')}</Text>
+              <Text style={{ fontSize: 15, fontWeight: '500', color: colors.muted }}>{t('driverApp.requests.decline')}</Text>
             </Pressable>
           </>
         )}

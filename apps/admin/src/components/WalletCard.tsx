@@ -45,8 +45,8 @@ export function WalletCard({ userId, wallet }: { userId: string; wallet: RiderWa
     <Card className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold">{t('adminApp.person.wallet')}</h2>
-          <div className={`text-2xl font-extrabold ${owes ? 'text-red-600' : 'text-brand'}`}>
+          <h2 className="text-base font-medium">{t('adminApp.person.wallet')}</h2>
+          <div className={`text-2xl font-medium ${owes ? 'text-red-700' : 'text-slate-900'}`}>
             {wallet.balance === 0
               ? t('wallet.settled')
               : owes
@@ -66,14 +66,14 @@ export function WalletCard({ userId, wallet }: { userId: string; wallet: RiderWa
 
       {action && (
         <div className="flex flex-col gap-3 rounded-lg bg-slate-50 p-4">
-          <div className="text-sm font-bold">{labels[action]}</div>
+          <div className="text-sm font-medium">{labels[action]}</div>
           <div className="flex flex-wrap gap-3">
             <label className="flex flex-col gap-1 text-sm">
-              <span className="font-semibold text-slate-600">{t('adminApp.person.amountRs')}</span>
+              <span className="font-medium text-slate-600">{t('adminApp.person.amountRs')}</span>
               <input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} className="w-32 rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand" />
             </label>
             <label className="flex min-w-60 flex-1 flex-col gap-1 text-sm">
-              <span className="font-semibold text-slate-600">{t('adminApp.person.note')}</span>
+              <span className="font-medium text-slate-600">{t('adminApp.person.note')}</span>
               <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} className="rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand" />
             </label>
           </div>
@@ -103,11 +103,11 @@ export function WalletCard({ userId, wallet }: { userId: string; wallet: RiderWa
             {wallet.entries.map((e) => (
               <tr key={e.id}>
                 <td className="py-2 pr-3 text-slate-500">{formatDateTime(e.createdAt)}</td>
-                <td className="py-2 pr-3 font-semibold">
+                <td className="py-2 pr-3 font-medium">
                   {t(`wallet.types.${e.type}`)}
                   {e.note && <div className="text-xs font-normal text-slate-500">{e.note}</div>}
                 </td>
-                <td className={`py-2 pr-3 text-right font-bold ${e.amount >= 0 ? 'text-brand' : 'text-red-600'}`}>
+                <td className={`py-2 pr-3 text-right font-medium ${e.amount >= 0 ? 'text-slate-900' : 'text-red-700'}`}>
                   {e.amount >= 0 ? '+' : '−'}
                   {rupees(Math.abs(e.amount))}
                 </td>

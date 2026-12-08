@@ -70,7 +70,8 @@ function toPoint(loc: Location.LocationObject): LocationPoint {
     lng: longitude,
     ...(heading !== null && heading >= 0 ? { heading } : {}),
     ...(speed !== null && speed >= 0 ? { speed } : {}),
-    ...(accuracy !== null ? { accuracy } : {}),
+    // The API rejects accuracy over 10 km; such a fix is useless anyway, so leave the field out.
+    ...(accuracy !== null && accuracy <= 10_000 ? { accuracy } : {}),
     recordedAt: new Date(loc.timestamp).toISOString(),
   };
 }
@@ -90,6 +91,9 @@ async function send(points: LocationPoint[]): Promise<void> {
     if (err instanceof ApiError && err.code === 'DRIVER_OFFLINE') {
       await stopTracking();
       setState({ forcedOffline: true });
+    } else if (err instanceof ApiError && err.status >= 400 && err.status < 500 && ![401, 408, 429].includes(err.status)) {
+      // The server refused these points (e.g. invalid): resending them would fail every time
+      // and block newer points, so drop this batch.
     } else {
       // Network problem: keep the points and try again with the next update.
       buffer = [...batch, ...buffer].slice(-MAX_BUFFER);

@@ -44,11 +44,11 @@ export function RidesPage() {
   }
 
   const rows = list.data?.pages.flatMap((p) => p.items) ?? [];
-  const dateInput = 'rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm outline-none focus:border-brand';
+  const dateInput = 'rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-sm outline-none focus:border-brand';
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold">{t('adminApp.rides.title')}</h1>
+      <h1 className="text-2xl font-medium tracking-tight">{t('adminApp.rides.title')}</h1>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <FilterTabs<Group>
@@ -57,11 +57,11 @@ export function RidesPage() {
           options={[{ value: null, label: t('adminApp.rides.all') }, ...GROUPS.map((g) => ({ value: g, label: t(`adminApp.rides.${g}`) }))]}
         />
         <div className="flex flex-wrap items-center gap-2 text-sm">
-          <label className="flex items-center gap-1">
+          <label className="flex items-center gap-1.5 text-slate-600">
             {t('adminApp.rides.from')}
             <input type="date" value={from} onChange={(e) => setParam('from', e.target.value || null)} className={dateInput} />
           </label>
-          <label className="flex items-center gap-1">
+          <label className="flex items-center gap-1.5 text-slate-600">
             {t('adminApp.rides.to')}
             <input type="date" value={to} onChange={(e) => setParam('to', e.target.value || null)} className={dateInput} />
           </label>

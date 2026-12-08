@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, Text, TextInput, View } from 'react-native';
 import type { RatingTag, SubmitRatingRequest } from '@autoride/types';
 import { Avatar } from './design';
-import { colors, shadow } from './theme';
+import { colors, weight } from './theme';
 import { Banner, BigButton, Icon } from './ui';
 
 /** Read-only or tappable row of 5 stars. */
@@ -53,10 +53,12 @@ export function RatingCard(props: {
   }
 
   return (
-    <View style={[{ backgroundColor: colors.card, borderRadius: 24, padding: 20, gap: 16, alignItems: 'center' }, shadow]}>
-      <Avatar name={props.name} size={64} />
-      <Text style={{ fontSize: 20, fontWeight: '900', color: colors.text, textAlign: 'center' }}>{props.title}</Text>
-      {props.name ? <Text style={{ fontSize: 15, fontWeight: '700', color: colors.muted, marginTop: -10 }}>{props.name}</Text> : null}
+    <View style={{ backgroundColor: colors.card, borderRadius: 16, borderWidth: 1, borderColor: colors.border, padding: 20, gap: 16, alignItems: 'center' }}>
+      <Avatar name={props.name} size={56} />
+      <View style={{ alignItems: 'center', gap: 2 }}>
+        <Text style={{ fontSize: 19, fontWeight: weight.semibold, color: colors.text, textAlign: 'center' }}>{props.title}</Text>
+        {props.name ? <Text style={{ fontSize: 15, color: colors.muted }}>{props.name}</Text> : null}
+      </View>
 
       <Stars value={score} size={44} onChange={setScore} />
 
@@ -71,15 +73,15 @@ export function RatingCard(props: {
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: on }}
                 style={{
-                  paddingHorizontal: 14,
-                  paddingVertical: 9,
-                  borderRadius: 999,
-                  borderWidth: 2,
+                  paddingHorizontal: 12,
+                  paddingVertical: 8,
+                  borderRadius: 8,
+                  borderWidth: 1,
                   borderColor: on ? colors.primary : colors.border,
-                  backgroundColor: on ? colors.primaryLight : colors.white,
+                  backgroundColor: on ? colors.primaryLight : colors.card,
                 }}
               >
-                <Text style={{ fontSize: 14, fontWeight: '800', color: on ? colors.primaryDark : colors.muted }}>{t(`rating.tags.${tag}`)}</Text>
+                <Text style={{ fontSize: 14, fontWeight: weight.medium, color: on ? colors.primaryDark : colors.muted }}>{t(`rating.tags.${tag}`)}</Text>
               </Pressable>
             );
           })}
@@ -97,9 +99,9 @@ export function RatingCard(props: {
           style={{
             alignSelf: 'stretch',
             minHeight: 60,
-            borderWidth: 2,
+            borderWidth: 1,
             borderColor: colors.border,
-            borderRadius: 14,
+            borderRadius: 12,
             padding: 12,
             fontSize: 16,
             color: colors.text,
@@ -123,7 +125,7 @@ export function RatingCard(props: {
           }}
         />
         <Pressable onPress={props.onSkip} style={{ alignSelf: 'center', padding: 8 }} accessibilityRole="button">
-          <Text style={{ fontSize: 15, fontWeight: '700', color: colors.muted }}>{t('rating.skip')}</Text>
+          <Text style={{ fontSize: 15, fontWeight: '500', color: colors.muted }}>{t('rating.skip')}</Text>
         </Pressable>
       </View>
     </View>

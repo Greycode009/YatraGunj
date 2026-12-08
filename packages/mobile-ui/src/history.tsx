@@ -7,10 +7,10 @@ import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, Text, View } from 'react-native';
 import type { RideHistoryItem } from '@autoride/types';
-import { Avatar, Chip, EmptyState, PlaceTimeline } from './design';
+import { Avatar, EmptyState, PlaceTimeline } from './design';
 import { describePlace, rupees } from './format';
 import { Stars } from './rating';
-import { colors, shadow } from './theme';
+import { colors, tabular, weight } from './theme';
 import { BigButton, Icon, Loading } from './ui';
 
 const MONTHS = {
@@ -38,23 +38,23 @@ export function RideHistoryRow({ item, onPress, onReport }: { item: RideHistoryI
       onPress={onPress ? () => onPress(item) : undefined}
       disabled={!onPress}
       accessibilityRole={onPress ? 'button' : undefined}
-      style={({ pressed }) => [{ backgroundColor: colors.card, borderRadius: 18, padding: 14, gap: 12, opacity: pressed ? 0.85 : 1 }, shadow]}
+      style={({ pressed }) => ({ backgroundColor: pressed ? colors.raised : colors.card, borderRadius: 16, borderWidth: 1, borderColor: colors.border, padding: 16, gap: 12 })}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <Text style={{ flex: 1, fontSize: 14, fontWeight: '700', color: colors.muted }}>{nepalDateTime(item.requestedAt, lang)}</Text>
-        <Chip label={t(`history.status.${item.status}`)} tone={done ? 'green' : 'red'} />
+        <Text style={[{ flex: 1, fontSize: 14, color: colors.subtle }, tabular]}>{nepalDateTime(item.requestedAt, lang)}</Text>
+        <Text style={{ fontSize: 13, fontWeight: weight.medium, color: done ? colors.muted : colors.danger }}>{t(`history.status.${item.status}`)}</Text>
       </View>
       <PlaceTimeline pickup={{ title: pickup.title, subtitle: pickup.near ?? undefined }} drop={{ title: drop.title, subtitle: drop.near ?? undefined }} />
       {(item.otherName || done) && (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10 }}>
           <Avatar name={item.otherName} size={34} />
           <View style={{ flex: 1, gap: 2 }}>
-            <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text }} numberOfLines={1}>
+            <Text style={{ fontSize: 15, fontWeight: weight.medium, color: colors.text }} numberOfLines={1}>
               {item.otherName ?? '—'}
             </Text>
             {item.myRating ? <Stars value={item.myRating} size={14} /> : null}
           </View>
-          {done && <Text style={{ fontSize: 20, fontWeight: '900', color: colors.text }}>{rupees(item.fare)}</Text>}
+          {done && <Text style={[{ fontSize: 20, fontWeight: weight.semibold, color: colors.text }, tabular]}>{rupees(item.fare)}</Text>}
         </View>
       )}
       {(onPress || onReport) && (
@@ -62,14 +62,14 @@ export function RideHistoryRow({ item, onPress, onReport }: { item: RideHistoryI
           {onReport ? (
             <Pressable onPress={() => onReport(item)} hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
               <Icon name="flag-outline" size={16} color={colors.muted} />
-              <Text style={{ fontSize: 13, fontWeight: '800', color: colors.muted }}>{t('support.report')}</Text>
+              <Text style={{ fontSize: 14, color: colors.muted }}>{t('support.report')}</Text>
             </Pressable>
           ) : (
             <View />
           )}
           {onPress && done ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
-              <Text style={{ fontSize: 13, fontWeight: '800', color: colors.primary }}>{t('receipt.view')}</Text>
+              <Text style={{ fontSize: 14, fontWeight: weight.medium, color: colors.primary }}>{t('receipt.view')}</Text>
               <Icon name="chevron-right" size={18} color={colors.primary} />
             </View>
           ) : null}

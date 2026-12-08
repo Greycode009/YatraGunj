@@ -96,7 +96,7 @@ export function SharedTrip({ rides, onRideEnded }: { rides: RideView[]; onRideEn
       <SafeAreaView edges={['top']} style={{ position: 'absolute', top: 0, left: 0, right: 0, padding: 12 }}>
         <View style={[{ backgroundColor: colors.card, borderRadius: 18, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 10 }, shadow]}>
           <View style={{ flex: 1, gap: 4 }}>
-            <Text style={{ fontSize: 18, fontWeight: '900', color: colors.text }}>{t('shared.tripTitle')}</Text>
+            <Text style={{ fontSize: 18, fontWeight: '600', color: colors.text }}>{t('shared.tripTitle')}</Text>
             <Chip icon="seat-passenger" label={t('shared.seatsFree', { free: seatsFree, total: seatsTotal })} tone={seatsFree > 0 ? 'green' : 'neutral'} />
           </View>
           <SosButton onPress={() => setSosOpen(true)} />
@@ -105,7 +105,7 @@ export function SharedTrip({ rides, onRideEnded }: { rides: RideView[]; onRideEn
 
       <Sheet style={{ maxHeight: '62%' }}>
         <ScrollView style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 12, paddingBottom: 6 }}>
-          <SectionHeader title={t('shared.passengers')} right={<Chip label={String(rides.length)} tone="blue" />} />
+          <SectionHeader title={t('shared.passengers')} right={<Chip label={String(rides.length)} />} />
           {rides.map((ride) => (
             <PassengerCard key={ride.id} ride={ride} onRideEnded={onRideEnded} />
           ))}
@@ -154,15 +154,18 @@ function PassengerCard({ ride, onRideEnded }: { ride: RideView; onRideEnded: (ri
       : null;
   const statusLabel = onBoard ? t('shared.statusOnTrip') : arrived ? t('shared.statusArrived') : t('shared.statusComing');
 
-  async function act(run: () => Promise<RideView>) {
+  /** Runs a ride action; true when the server accepted it. */
+  async function act(run: () => Promise<RideView>): Promise<boolean> {
     setBusy(true);
     setError(null);
     try {
       const updated = await run();
       applyRideUpdate(queryClient, updated);
       if (TERMINAL_RIDE_STATUSES.includes(updated.status)) onRideEnded(updated);
+      return true;
     } catch (err: unknown) {
       setError(errorMessage(t, err));
+      return false;
     } finally {
       setBusy(false);
     }
@@ -173,19 +176,19 @@ function PassengerCard({ ride, onRideEnded }: { ride: RideView; onRideEnded: (ri
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
         <Avatar name={ride.rider?.name} size={42} />
         <View style={{ flex: 1, gap: 4 }}>
-          <Text style={{ fontSize: 17, fontWeight: '900', color: colors.text }} numberOfLines={1}>
+          <Text style={{ fontSize: 17, fontWeight: '600', color: colors.text }} numberOfLines={1}>
             {ride.rider?.name ?? '—'}
           </Text>
           <View style={{ flexDirection: 'row', gap: 6, flexWrap: 'wrap' }}>
-            <Chip label={statusLabel} tone={onBoard ? 'green' : arrived ? 'yellow' : 'blue'} />
+            <Chip label={statusLabel} tone={onBoard ? 'green' : arrived ? 'yellow' : 'neutral'} />
             <Chip icon="seat-passenger" label={t('shared.badge', { count: ride.seats })} />
             {ride.payment.method !== 'CASH' && <PaymentChip ride={ride} />}
           </View>
         </View>
-        <Text style={{ fontSize: 20, fontWeight: '900', color: colors.primary }}>{rupees(ride.agreedFare)}</Text>
+        <Text style={{ fontSize: 20, fontWeight: '600', color: colors.primary }}>{rupees(ride.agreedFare)}</Text>
       </View>
 
-      <Text style={{ fontSize: 15, fontWeight: '700', color: colors.text }}>
+      <Text style={{ fontSize: 15, fontWeight: '500', color: colors.text }}>
         {onBoard ? '🏁 ' : '📍 '}
         {next.title}
         {next.near ? <Text style={{ color: colors.muted, fontWeight: '500' }}> · {next.near}</Text> : null}
@@ -217,7 +220,7 @@ function PassengerCard({ ride, onRideEnded }: { ride: RideView; onRideEnded: (ri
             maxLength={4}
             value={otp}
             onChangeText={(v) => setOtp(v.replace(/\D/g, ''))}
-            style={{ fontSize: 24, letterSpacing: 12, fontWeight: '800' }}
+            style={{ fontSize: 24, letterSpacing: 12, fontWeight: '600' }}
             placeholder="• • • •"
           />
           <BigButton icon="play" label={t('driverApp.ride.startTrip')} loading={busy} disabled={otp.length !== 4} onPress={() => void act(() => api.rides.start(ride.id, otp))} />
@@ -233,6 +236,7 @@ function PassengerCard({ ride, onRideEnded }: { ride: RideView; onRideEnded: (ri
               title: t('driverApp.ride.endTripConfirm'),
               yes: t('driverApp.ride.yes'),
               no: t('driverApp.ride.no'),
+              tone: 'danger',
               onYes: () => void act(() => api.rides.complete(ride.id)),
             })
           }
@@ -241,7 +245,7 @@ function PassengerCard({ ride, onRideEnded }: { ride: RideView; onRideEnded: (ri
 
       {!onBoard && (
         <Pressable onPress={() => setCancelOpen(true)} style={{ alignSelf: 'center', padding: 2 }}>
-          <Text style={{ color: colors.danger, fontSize: 13, fontWeight: '700' }}>{t('driverApp.ride.cancelRide')}</Text>
+          <Text style={{ color: colors.danger, fontSize: 13, fontWeight: '500' }}>{t('driverApp.ride.cancelRide')}</Text>
         </Pressable>
       )}
 
@@ -252,7 +256,7 @@ function PassengerCard({ ride, onRideEnded }: { ride: RideView; onRideEnded: (ri
         busy={busy}
         error={error}
         onConfirm={(reason: CancelReason) =>
-          void act(() => api.rides.cancel(ride.id, reason)).then(() => setCancelOpen(false))
+          void act(() => api.rides.cancel(ride.id, reason)).then((ok) => ok && setCancelOpen(false))
         }
         onClose={() => setCancelOpen(false)}
       />

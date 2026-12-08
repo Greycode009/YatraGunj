@@ -18,7 +18,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { colors, shadow, sizes } from './theme';
+import { colors, sizes, weight } from './theme';
 
 /** Any icon from https://icons.expo.fyi (set: MaterialCommunityIcons). */
 export type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
@@ -71,7 +71,7 @@ const BUTTON_COLORS: Record<ButtonVariant, { bg: string; fg: string; border?: st
   danger: { bg: colors.danger, fg: colors.white },
   dark: { bg: colors.text, fg: colors.white },
   accent: { bg: colors.accent, fg: colors.text },
-  secondary: { bg: colors.white, fg: colors.primary, border: colors.border },
+  secondary: { bg: colors.card, fg: colors.text, border: colors.border },
 };
 
 export function BigButton(props: {
@@ -93,9 +93,9 @@ export function BigButton(props: {
       style={({ pressed }) => [
         styles.button,
         { backgroundColor: variant.bg },
-        variant.border ? { borderWidth: 2, borderColor: variant.border } : null,
+        variant.border ? { borderWidth: 1, borderColor: variant.border } : null,
         inactive && styles.disabled,
-        pressed && !inactive && { opacity: 0.85, transform: [{ scale: 0.99 }] },
+        pressed && !inactive && { opacity: 0.9, transform: [{ scale: 0.98 }] },
         props.style,
       ]}
     >
@@ -103,7 +103,7 @@ export function BigButton(props: {
         <ActivityIndicator color={variant.fg} />
       ) : (
         <View style={styles.buttonInner}>
-          {props.icon && <Icon name={props.icon} size={22} color={variant.fg} />}
+          {props.icon && <Icon name={props.icon} size={20} color={variant.fg} />}
           <Text style={[styles.buttonText, { color: variant.fg }]} numberOfLines={1}>
             {props.label}
           </Text>
@@ -119,7 +119,7 @@ export function TextField(props: TextInputProps & { label: string; hint?: string
     <View style={{ gap: 6 }}>
       {label ? <Text style={styles.label}>{label}</Text> : null}
       <View style={[styles.inputWrap, error ? { borderColor: colors.danger } : null]}>
-        {icon && <Icon name={icon} size={22} color={colors.subtle} />}
+        {icon && <Icon name={icon} size={20} color={colors.subtle} />}
         <TextInput placeholderTextColor={colors.subtle} style={[styles.input, style]} {...inputProps} />
       </View>
       {error ? <Text style={styles.error}>{error}</Text> : hint ? <Text style={styles.hint}>{hint}</Text> : null}
@@ -157,29 +157,29 @@ export function Loading() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 18, gap: sizes.gap },
-  title: { fontSize: sizes.title, fontWeight: '800', color: colors.text },
-  body: { fontSize: sizes.text, color: colors.text, lineHeight: 25 },
-  button: { minHeight: sizes.touch, borderRadius: 16, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18 },
+  content: { padding: 16, gap: sizes.gap },
+  title: { fontSize: sizes.title, fontWeight: weight.semibold, color: colors.text, lineHeight: 34 },
+  body: { fontSize: sizes.text, color: colors.text, lineHeight: 26 },
+  button: { minHeight: sizes.touch, borderRadius: sizes.control, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
   buttonInner: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  buttonText: { fontSize: sizes.button, fontWeight: '800' },
+  buttonText: { fontSize: sizes.button, fontWeight: weight.semibold },
   disabled: { opacity: 0.4 },
-  label: { fontSize: sizes.text, fontWeight: '700', color: colors.text },
+  label: { fontSize: sizes.small + 1, fontWeight: weight.medium, color: colors.muted },
   inputWrap: {
     minHeight: sizes.touch,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 16,
-    paddingHorizontal: 14,
-    backgroundColor: colors.white,
+    borderRadius: sizes.control,
+    paddingHorizontal: 16,
+    backgroundColor: colors.card,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
   },
-  input: { flex: 1, fontSize: 19, color: colors.text, paddingVertical: 12 },
-  hint: { fontSize: sizes.small, color: colors.muted },
-  error: { fontSize: sizes.small, color: colors.danger, fontWeight: '700' },
-  card: { backgroundColor: colors.card, borderRadius: sizes.radius, padding: 16, gap: 12, ...shadow },
-  banner: { borderRadius: 14, padding: 14, flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
-  bannerText: { flex: 1, fontSize: sizes.text - 1, fontWeight: '600', lineHeight: 22 },
+  input: { flex: 1, fontSize: 18, color: colors.text, paddingVertical: 12 },
+  hint: { fontSize: sizes.small, color: colors.subtle, lineHeight: 20 },
+  error: { fontSize: sizes.small, color: colors.danger, fontWeight: weight.medium },
+  card: { backgroundColor: colors.card, borderRadius: sizes.radius, padding: 16, gap: 12, borderWidth: 1, borderColor: colors.border },
+  banner: { borderRadius: sizes.control, padding: 12, flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
+  bannerText: { flex: 1, fontSize: sizes.small + 1, fontWeight: weight.medium, lineHeight: 22 },
 });

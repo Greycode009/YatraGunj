@@ -45,11 +45,25 @@ export const MapView = forwardRef<MapViewHandle, MapViewProps>(function MapView(
     if (ready && fitJson) post({ cmd: 'fit', points: JSON.parse(fitJson) as unknown, padding: 40 });
   }, [ready, fitJson]);
 
+  // A camera move asked for before the map loaded would be lost: keep the latest and run it on load.
+  const readyRef = useRef(false);
+  const pendingCamera = useRef<object | null>(null);
+  const camera = (msg: object) => {
+    if (readyRef.current) post(msg);
+    else pendingCamera.current = msg;
+  };
+  useEffect(() => {
+    if (!ready) return;
+    readyRef.current = true;
+    if (pendingCamera.current) post(pendingCamera.current);
+    pendingCamera.current = null;
+  }, [ready]);
+
   useImperativeHandle(
     ref,
     () => ({
-      flyTo: (lat, lng, zoom) => post({ cmd: 'fly', lat, lng, zoom }),
-      fitTo: (points, padding) => post({ cmd: 'fit', points, padding: padding ?? 60 }),
+      flyTo: (lat, lng, zoom) => camera({ cmd: 'fly', lat, lng, zoom }),
+      fitTo: (points, padding) => camera({ cmd: 'fit', points, padding: padding ?? 60 }),
     }),
     [],
   );

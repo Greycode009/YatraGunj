@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 import type { AdminSosAlert } from '@autoride/types';
+import { Icon } from '@/components/icons';
 import { Badge, Button, Card, ErrorBox, FilterTabs, PageLoading, ReasonDialog, RIDE_STATUS_COLORS } from '@/components/ui';
 import { api } from '@/lib/api';
 import { errorMessage, formatDateTime } from '@/lib/format';
@@ -38,7 +39,7 @@ export function SosPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">🚨 {t('adminApp.sos.title')}</h1>
+        <h1 className="text-2xl font-medium tracking-tight">{t('adminApp.sos.title')}</h1>
         <FilterTabs<Tab>
           value={tab}
           onChange={(v) => setParams(v ? { status: v } : {})}
@@ -83,14 +84,14 @@ export function SosPage() {
 
 function SosCard({ alert: a, busy, onAcknowledge, onResolve }: { alert: AdminSosAlert; busy: boolean; onAcknowledge: () => void; onResolve: () => void }) {
   const { t } = useTranslation();
-  const tone = a.status === 'OPEN' ? 'border-red-400 ring-2 ring-red-200' : a.status === 'ACKNOWLEDGED' ? 'border-amber-300' : '';
+  const tone = a.status === 'OPEN' ? 'border-red-300 shadow-[inset_3px_0_0_var(--color-red-700)]' : a.status === 'ACKNOWLEDGED' ? 'shadow-[inset_3px_0_0_var(--color-amber-500)]' : '';
 
   return (
     <Card className={`flex flex-col gap-3 ${tone}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Badge color={a.status === 'OPEN' ? 'red' : a.status === 'ACKNOWLEDGED' ? 'yellow' : 'green'}>{t(`adminApp.sos.${TAB_LABEL[a.status]}`)}</Badge>
-          <span className="text-sm font-semibold">
+          <span className="text-sm font-medium">
             {a.raisedAs === 'DRIVER' ? t('adminApp.sos.raisedByRider') : t('adminApp.sos.raisedByPassenger')}
           </span>
         </div>
@@ -99,37 +100,41 @@ function SosCard({ alert: a, busy, onAcknowledge, onResolve }: { alert: AdminSos
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <Link to={`/people/${a.person.userId}`} className="text-lg font-bold hover:underline">
+          <Link to={`/people/${a.person.userId}`} className="text-base font-medium hover:underline">
             {a.person.name ?? '—'}
           </Link>
           <div className="text-slate-600">{a.person.phone}</div>
         </div>
-        <a href={`tel:${a.person.phone}`} className="rounded-lg bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-700">
-          📞 {t('adminApp.sos.call', { phone: a.person.phone })}
+        <a href={`tel:${a.person.phone}`} className="inline-flex items-center gap-2 rounded-lg bg-red-700 px-4 py-2 text-sm font-medium text-white hover:bg-red-800">
+          <Icon name="phone" size={16} />
+          {t('adminApp.sos.call', { phone: a.person.phone })}
         </a>
       </div>
 
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
         {a.lat !== null && a.lng !== null && (
-          <a href={mapsLink(a.lat, a.lng)} target="_blank" rel="noreferrer" className="font-semibold text-brand hover:underline">
-            📍 {t('adminApp.sos.phoneGps')} → {t('adminApp.sos.openMap')}
+          <a href={mapsLink(a.lat, a.lng)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-medium text-brand hover:underline">
+            <Icon name="pin" size={16} />
+            {t('adminApp.sos.phoneGps')} · {t('adminApp.sos.openMap')}
           </a>
         )}
         {a.ride?.riderLocation && (
-          <a href={mapsLink(a.ride.riderLocation.lat, a.ride.riderLocation.lng)} target="_blank" rel="noreferrer" className="font-semibold text-brand hover:underline">
-            🛺 {t('adminApp.sos.riderLive')} → {t('adminApp.sos.openMap')}
+          <a href={mapsLink(a.ride.riderLocation.lat, a.ride.riderLocation.lng)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-medium text-brand hover:underline">
+            <Icon name="rider" size={16} />
+            {t('adminApp.sos.riderLive')} · {t('adminApp.sos.openMap')}
           </a>
         )}
-        <span className={a.contactNotified ? 'text-green-700' : 'text-slate-500'}>
-          {a.contactNotified ? `✓ ${t('adminApp.sos.contactNotified')}` : t('adminApp.sos.noContact')}
+        <span className="inline-flex items-center gap-1 text-slate-600">
+          {a.contactNotified && <Icon name="check" size={16} className="text-brand" />}
+          {a.contactNotified ? t('adminApp.sos.contactNotified') : t('adminApp.sos.noContact')}
         </span>
       </div>
 
       {a.ride ? (
         <div className="rounded-lg bg-slate-50 p-3 text-sm">
           <div className="mb-1 flex items-center justify-between gap-2">
-            <Link to={`/rides/${a.ride.id}`} className="font-semibold hover:underline">
-              {t('adminApp.sos.ride')}: {a.ride.pickupLandmark ?? '📍'} → {a.ride.dropLandmark ?? '🏁'}
+            <Link to={`/rides/${a.ride.id}`} className="font-medium hover:underline">
+              {t('adminApp.sos.ride')}: {a.ride.pickupLandmark ?? t('adminApp.ride.pickup')} – {a.ride.dropLandmark ?? t('adminApp.ride.drop')}
             </Link>
             <Badge color={RIDE_STATUS_COLORS[a.ride.status]}>{t(`adminApp.rideStatus.${a.ride.status}`)}</Badge>
           </div>
@@ -147,7 +152,7 @@ function SosCard({ alert: a, busy, onAcknowledge, onResolve }: { alert: AdminSos
         <div className="text-sm text-slate-500">{t('adminApp.sos.noRide')}</div>
       )}
 
-      {a.note && <p className="text-sm text-slate-700">📝 {a.note}</p>}
+      {a.note && <p className="flex gap-2 text-sm text-slate-700"><Icon name="note" size={16} className="mt-0.5 text-slate-500" />{a.note}</p>}
       <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
         {a.acknowledgedAt && <span>{t('adminApp.sos.handledAt', { time: formatDateTime(a.acknowledgedAt) })}</span>}
         {a.resolvedAt && <span>· {t('adminApp.sos.resolvedAt', { time: formatDateTime(a.resolvedAt) })}</span>}

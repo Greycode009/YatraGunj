@@ -24,6 +24,10 @@ export function roundUpToRs5(paisa: number): number {
   return Math.ceil(paisa / ROUND_TO_PAISA) * ROUND_TO_PAISA;
 }
 
+export function roundDownToRs5(paisa: number): number {
+  return Math.floor(paisa / ROUND_TO_PAISA) * ROUND_TO_PAISA;
+}
+
 export function calculateFare(
   rule: FareRuleValues,
   distanceMeters: number,
@@ -36,8 +40,9 @@ export function calculateFare(
 
   return {
     suggestedFare,
-    // The minimum offer never goes below the minimum fare.
-    minFare: Math.max(rule.minimumFare, roundUpToRs5((suggestedFare * rule.bidMinPercent) / 100)),
+    // Passengers can always offer less than the suggestion (bargaining down is the point),
+    // even on minimum-fare trips. Rounded down so the floor is never above bidMinPercent.
+    minFare: Math.max(ROUND_TO_PAISA, roundDownToRs5((suggestedFare * rule.bidMinPercent) / 100)),
     maxFare: roundUpToRs5((suggestedFare * rule.bidMaxPercent) / 100),
   };
 }

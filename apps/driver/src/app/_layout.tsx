@@ -14,7 +14,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { AppIntro, colors, Loading } from '@autoride/mobile-ui';
+import { AppIntro, colors, ConfirmHost, Loading, stackScreenOptions } from '@autoride/mobile-ui';
 import { AuthProvider } from '@/lib/auth';
 import { initI18n } from '@/lib/i18n';
 import { RealtimeProvider } from '@/lib/realtime';
@@ -48,20 +48,14 @@ export default function RootLayout() {
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <RealtimeProvider>
-            <StatusBar style="light" />
-            <Stack
-              screenOptions={{
-                headerStyle: { backgroundColor: colors.primary },
-                headerTintColor: colors.white,
-                headerTitleStyle: { fontWeight: '700', fontSize: 20 },
-                contentStyle: { backgroundColor: colors.background },
-              }}
-            >
+            <StatusBar style="dark" />
+            <Stack screenOptions={stackScreenOptions}>
               <Stack.Screen name="index" options={{ headerShown: false }} />
               <Stack.Screen name="login" options={{ headerShown: false }} />
               <Stack.Screen name="verify" options={{ title: '' }} />
               <Stack.Screen name="(driver)" options={{ headerShown: false }} />
             </Stack>
+            <ConfirmHost />
           </RealtimeProvider>
         </AuthProvider>
       </QueryClientProvider>

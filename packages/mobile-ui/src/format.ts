@@ -17,7 +17,9 @@ export function describePlace(place: RidePlace, language: 'ne' | 'en'): { title:
 }
 
 export function rupees(paisa: number | null | undefined): string {
-  return `Rs ${Math.round((paisa ?? 0) / 100)}`;
+  const value = paisa ?? 0;
+  // Fares are whole rupees; wallet fees and splits can have paisa, so show those exactly.
+  return `Rs ${value % 100 === 0 ? value / 100 : (value / 100).toFixed(2)}`;
 }
 
 export function distance(meters: number | null | undefined): string {

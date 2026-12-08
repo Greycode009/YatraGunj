@@ -25,16 +25,15 @@ export function SosButton({ onPress }: { onPress: () => void }) {
           alignItems: 'center',
           gap: 4,
           backgroundColor: colors.danger,
-          borderRadius: 999,
-          paddingHorizontal: 14,
-          paddingVertical: 9,
+          borderRadius: 12,
+          paddingHorizontal: 12,
+          minHeight: 40,
           opacity: pressed ? 0.85 : 1,
         },
-        shadow,
       ]}
     >
       <Icon name="shield-alert" size={18} color={colors.white} />
-      <Text style={{ color: colors.white, fontWeight: '900', fontSize: 15 }}>{t('safety.sos')}</Text>
+      <Text style={{ color: colors.white, fontWeight: '600', fontSize: 15 }}>{t('safety.sos')}</Text>
     </Pressable>
   );
 }
@@ -53,14 +52,14 @@ export function SosSheet(props: {
   return (
     <Modal visible={props.visible} transparent animationType="slide" onRequestClose={props.onClose}>
       <Pressable style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.5)' }} onPress={props.onClose} accessibilityLabel={t('safety.close')} />
-      <SafeAreaView edges={['bottom']} style={[{ backgroundColor: colors.card, borderTopLeftRadius: 26, borderTopRightRadius: 26, padding: 18, gap: 12 }, shadowStrong]}>
+      <SafeAreaView edges={['bottom']} style={[{ backgroundColor: colors.card, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 20, gap: 12 }, shadowStrong]}>
         <View style={{ alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: colors.border }} />
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: colors.dangerBg, alignItems: 'center', justifyContent: 'center' }}>
             <Icon name="shield-alert" size={26} color={colors.danger} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={{ fontSize: 21, fontWeight: '900', color: colors.text }}>{t('safety.sosTitle')}</Text>
+            <Text style={{ fontSize: 21, fontWeight: '600', color: colors.text }}>{t('safety.sosTitle')}</Text>
             <Text style={{ fontSize: 14, color: colors.muted }}>{t('safety.sosHint')}</Text>
           </View>
         </View>

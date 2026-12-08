@@ -85,6 +85,6 @@ const styles = StyleSheet.create({
   screen: { alignItems: 'center', justifyContent: 'center', zIndex: 1000, elevation: 1000 },
   center: { alignItems: 'center', gap: 14 },
   logoWrap: { borderRadius: 28, backgroundColor: colors.white },
-  name: { color: colors.white, fontSize: 38, fontWeight: '900', letterSpacing: 0.5 },
-  tagline: { color: 'rgba(255,255,255,0.85)', fontSize: 16, fontWeight: '600' },
+  name: { color: colors.white, fontSize: 38, fontWeight: '600', letterSpacing: 0.5 },
+  tagline: { color: 'rgba(255,255,255,0.85)', fontSize: 16, fontWeight: '400' },
 });

@@ -57,8 +57,8 @@ export default function DocumentsScreen() {
         const isUploading = uploading === type;
         return (
           <Card key={type}>
-            <Text style={{ fontSize: sizes.button, fontWeight: '700', color: colors.text }}>{t(`driver.documents.${type}`)}</Text>
-            <Text style={{ fontSize: sizes.small, fontWeight: '700', color: STATUS_COLOR[status] }}>
+            <Text style={{ fontSize: sizes.button, fontWeight: '500', color: colors.text }}>{t(`driver.documents.${type}`)}</Text>
+            <Text style={{ fontSize: sizes.small, fontWeight: '500', color: STATUS_COLOR[status] }}>
               {t(`driverApp.docStatus.${status}`)}
             </Text>
             {status === 'REJECTED' && doc?.reviewNote ? <Banner kind="error">{doc.reviewNote}</Banner> : null}

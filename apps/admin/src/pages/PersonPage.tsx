@@ -38,9 +38,9 @@ export function PersonPage() {
 
   const cancelBox = (label: string, c: AdminUserDetail['cancels']['asPassenger']) => (
     <div>
-      <div className="text-xs font-semibold uppercase text-slate-500">{label}</div>
-      <div className="text-2xl font-extrabold">{c.last24h}</div>
-      <div className={`text-xs ${c.breakUntil ? 'font-semibold text-red-600' : 'text-slate-500'}`}>
+      <div className="text-xs text-slate-500">{label}</div>
+      <div className="text-2xl font-medium">{c.last24h}</div>
+      <div className={`text-xs ${c.breakUntil ? 'font-medium text-red-700' : 'text-slate-500'}`}>
         {c.breakUntil ? t('adminApp.person.onBreakUntil', { time: formatDateTime(c.breakUntil) }) : t('adminApp.person.noBreak')}
       </div>
     </div>
@@ -48,7 +48,7 @@ export function PersonPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <Link to="/people" className="text-sm font-semibold text-brand hover:underline">
+      <Link to="/people" className="text-sm font-medium text-brand hover:underline">
         {t('adminApp.person.back')}
       </Link>
 
@@ -56,7 +56,7 @@ export function PersonPage() {
       <Card className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-bold">{p.name ?? '—'}</h1>
+            <h1 className="text-2xl font-medium tracking-tight">{p.name ?? '—'}</h1>
             {p.roles.map((r) => (
               <Badge key={r} color={r === 'ADMIN' ? 'blue' : 'gray'}>
                 {t(`adminApp.people.role${r}`)}
@@ -68,7 +68,7 @@ export function PersonPage() {
           <div className="text-sm text-slate-500">
             {t('adminApp.people.joined')}: {formatDateTime(p.createdAt)} · {t('adminApp.person.language')}: {p.language === 'ne' ? 'नेपाली' : 'English'}
           </div>
-          {blocked && p.blockedReason && <div className="text-sm font-semibold text-red-600">{t('adminApp.person.blockedBecause', { reason: p.blockedReason })}</div>}
+          {blocked && p.blockedReason && <div className="text-sm font-medium text-red-600">{t('adminApp.person.blockedBecause', { reason: p.blockedReason })}</div>}
         </div>
         <div className="flex flex-wrap gap-2">
           {p.rider && (
@@ -93,13 +93,11 @@ export function PersonPage() {
       {/* Stats */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <Card>
-          <div className="mb-2 font-bold">{t('adminApp.people.passengerStats')}</div>
+          <div className="mb-2 font-medium">{t('adminApp.people.passengerStats')}</div>
           {p.passenger ? (
             <div className="flex flex-col gap-1 text-sm">
               <Stars value={p.passenger.ratingAvg} />
-              <div>
-                ★ {p.passenger.ratingAvg.toFixed(1)} · {t('adminApp.insights.ratingCount', { count: p.passenger.ratingCount })}
-              </div>
+              <div className="text-slate-500">{t('adminApp.insights.ratingCount', { count: p.passenger.ratingCount })}</div>
               <div>{t('adminApp.people.rideCount', { count: p.passenger.totalRides })}</div>
             </div>
           ) : (
@@ -107,16 +105,14 @@ export function PersonPage() {
           )}
         </Card>
         <Card>
-          <div className="mb-2 font-bold">{t('adminApp.people.riderStats')}</div>
+          <div className="mb-2 font-medium">{t('adminApp.people.riderStats')}</div>
           {p.rider ? (
             <div className="flex flex-col gap-1 text-sm">
               <div>
                 <Badge color={STATUS_COLORS[p.rider.verificationStatus]}>{t(`driver.status.${p.rider.verificationStatus}`)}</Badge>
               </div>
               <Stars value={p.rider.ratingAvg} />
-              <div>
-                ★ {p.rider.ratingAvg.toFixed(1)} · {t('adminApp.insights.ratingCount', { count: p.rider.ratingCount })}
-              </div>
+              <div className="text-slate-500">{t('adminApp.insights.ratingCount', { count: p.rider.ratingCount })}</div>
               <div>{t('adminApp.people.rideCount', { count: p.rider.totalRides })}</div>
             </div>
           ) : (
@@ -124,7 +120,7 @@ export function PersonPage() {
           )}
         </Card>
         <Card>
-          <div className="mb-2 font-bold">{t('adminApp.person.cancels')}</div>
+          <div className="mb-2 font-medium">{t('adminApp.person.cancels')}</div>
           <div className="grid grid-cols-2 gap-3">
             {cancelBox(t('adminApp.people.roleRIDER'), p.cancels.asPassenger)}
             {cancelBox(t('adminApp.people.roleDRIVER'), p.cancels.asRider)}
@@ -135,12 +131,12 @@ export function PersonPage() {
       {p.wallet && <WalletCard userId={p.userId} wallet={p.wallet} />}
 
       <div className="flex flex-col gap-2">
-        <h2 className="text-lg font-bold">{t('adminApp.person.recentRides')}</h2>
+        <h2 className="text-base font-medium">{t('adminApp.person.recentRides')}</h2>
         <RideTable rides={p.recentRides} emptyText={t('adminApp.rides.empty')} />
       </div>
 
       <Card>
-        <h2 className="mb-3 text-lg font-bold">{t('adminApp.person.ratingsReceived')}</h2>
+        <h2 className="mb-3 text-base font-medium">{t('adminApp.person.ratingsReceived')}</h2>
         {p.ratingsReceived.length === 0 ? (
           <p className="text-sm text-slate-500">{t('adminApp.ride.noRatings')}</p>
         ) : (
@@ -164,7 +160,7 @@ export function PersonPage() {
                   {r.comment && <p className="mt-1 text-slate-700">“{r.comment}”</p>}
                 </div>
                 <Link to={`/rides/${r.rideId}`} className="text-xs text-slate-500 hover:underline">
-                  {formatDateTime(r.createdAt)} →
+                  {formatDateTime(r.createdAt)}
                 </Link>
               </li>
             ))}

@@ -3,13 +3,14 @@
  * <Outlet /> = the current page.
  */
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { setLanguage } from '@/lib/i18n';
 import { Icon, type IconName } from './icons';
+import { useEscape } from './ui';
 
 export function Layout() {
   const { t, i18n } = useTranslation();
@@ -46,6 +47,17 @@ export function Layout() {
   const [moreOpen, setMoreOpen] = useState(false);
   const moreActive = moreLinks.some((l) => location.pathname.startsWith(l.to));
   useEffect(() => setMoreOpen(false), [location.pathname]);
+  // While "More" is open the page behind stays put.
+  useEffect(() => {
+    if (!moreOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [moreOpen]);
+  const closeMore = useCallback(() => setMoreOpen(false), []);
+  useEscape(moreOpen, closeMore);
 
   async function logout() {
     await signOut();
@@ -133,7 +145,7 @@ export function Layout() {
       </header>
 
       <nav
-        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
         aria-label={t('adminApp.nav.menu')}
       >
         {phoneTabs.map((link) => (
@@ -157,27 +169,30 @@ export function Layout() {
           </NavLink>
         ))}
         <button
-          onClick={() => setMoreOpen(true)}
-          className={`relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] ${moreActive ? 'font-medium text-slate-900' : 'text-slate-500'}`}
+          onClick={() => setMoreOpen((open) => !open)}
+          className={`relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] ${moreOpen || moreActive ? 'font-medium text-slate-900' : 'text-slate-500'}`}
           aria-haspopup="dialog"
           aria-expanded={moreOpen}
+          aria-controls="more-menu"
         >
-          <Icon name="more" size={22} className={moreActive ? 'text-brand' : ''} />
-          {t('adminApp.nav.more')}
-          {ticketCount > 0 && <span className="absolute right-[calc(50%-18px)] top-2.5 h-2 w-2 rounded-full bg-slate-700" />}
+          <Icon name={moreOpen ? 'close' : 'more'} size={22} className={!moreOpen && moreActive ? 'text-brand' : ''} />
+          {moreOpen ? t('common.close') : t('adminApp.nav.more')}
+          {!moreOpen && ticketCount > 0 && <span className="absolute right-[calc(50%-18px)] top-2.5 h-2 w-2 rounded-full bg-slate-700" />}
         </button>
       </nav>
 
-      {/* "More": the rest of the menu, language and log out, as a sheet from the bottom. */}
+      {/* "More": the rest of the menu, language and log out, as a sheet that rises above the
+          bottom bar. The bar stays on top so the same button (now "Close") shuts it. */}
       {moreOpen && (
-        <div className="fixed inset-0 z-40 bg-slate-900/40 md:hidden" onClick={() => setMoreOpen(false)}>
+        <div className="fixed inset-0 z-40 bg-slate-900/40 md:hidden" onClick={closeMore}>
           <div
+            id="more-menu"
             role="dialog"
             aria-modal="true"
-            className="absolute inset-x-0 bottom-0 rounded-t-2xl bg-white px-4 pb-[calc(16px+env(safe-area-inset-bottom))] pt-3"
+            aria-label={t('adminApp.nav.more')}
+            className="absolute inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-t-2xl border-b border-slate-200 bg-white px-4 pb-4 pt-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-200" />
             <div className="flex flex-col">
               {moreLinks.map((link) => (
                 <NavLink

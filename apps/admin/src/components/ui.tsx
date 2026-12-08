@@ -240,7 +240,7 @@ export function ReasonDialog(props: {
 }
 
 /** Close on Escape while a dialog is open. */
-function useEscape(open: boolean, onClose: () => void) {
+export function useEscape(open: boolean, onClose: () => void) {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();

@@ -310,12 +310,25 @@
   /* ---------- Mobile menu ---------- */
   var menuBtn = document.querySelector(".menu-btn");
   var nav = document.getElementById("site-nav");
+  var scrim = document.createElement("div");
+  scrim.className = "menu-scrim";
+  var ICON_MENU = "M4 7h16M4 12h16M4 17h16";
+  var ICON_CLOSE = "M6 6l12 12M18 6L6 18";
   function setMenu(open) {
     if (!menuBtn || !nav) return;
     menuBtn.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("is-open", open);
+    scrim.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
+    var icon = menuBtn.querySelector("path");
+    if (icon) icon.setAttribute("d", open ? ICON_CLOSE : ICON_MENU);
   }
   if (menuBtn && nav) {
+    document.body.appendChild(scrim);
+    scrim.addEventListener("click", function () { setMenu(false); });
+    window.matchMedia("(min-width: 960px)").addEventListener("change", function (e) {
+      if (e.matches) setMenu(false);
+    });
     menuBtn.addEventListener("click", function () {
       setMenu(menuBtn.getAttribute("aria-expanded") !== "true");
     });

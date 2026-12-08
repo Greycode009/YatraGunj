@@ -14,6 +14,7 @@ export const ne: TranslationResources = {
     deleteAccountHint: 'खाता र डाटा कसरी मेटाउने',
     continue: 'अगाडि बढ्नुहोस्',
     cancel: 'रद्द गर्नुहोस्',
+    close: 'बन्द',
     back: 'पछाडि',
     retry: 'फेरि प्रयास गर्नुहोस्',
     loading: 'लोड हुँदैछ…',

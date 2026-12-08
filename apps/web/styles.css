@@ -153,12 +153,25 @@ a { color: var(--green); text-underline-offset: 3px; }
   border: 1px solid var(--line-strong); background: transparent; color: var(--text); cursor: pointer;
 }
 
+/* Phone menu: drops over the page under the header, never pushes it down. */
 .site-nav {
-  order: 3; flex-basis: 100%;
+  position: absolute; top: 100%; left: 0; right: 0;
   display: none;
-  padding: 0 0 16px;
+  padding: 4px 20px 20px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 12px 24px rgba(31, 27, 22, .08);
 }
+@media (min-width: 760px) { .site-nav { padding: 4px 32px 20px; } }
 .site-nav.is-open { display: block; }
+.menu-scrim {
+  position: fixed; inset: 0; z-index: 40;
+  background: rgba(31, 27, 22, .32);
+  opacity: 0; pointer-events: none;
+  transition: opacity .15s var(--ease);
+}
+.menu-scrim.is-open { opacity: 1; pointer-events: auto; }
+body.menu-open { overflow: hidden; }
 .site-nav ul { display: flex; flex-direction: column; }
 .site-nav li a {
   display: block; padding: 8px 0;
@@ -174,9 +187,10 @@ a { color: var(--green); text-underline-offset: 3px; }
   .brand { margin-right: 0; }
   .menu-btn { display: none; }
   .site-nav {
-    order: 1; flex-basis: auto; display: flex; align-items: center; gap: 24px;
-    margin-left: auto; padding: 0;
+    position: static; order: 1; display: flex; align-items: center; gap: 24px;
+    margin-left: auto; padding: 0; background: none; border: 0; box-shadow: none;
   }
+  .menu-scrim { display: none; }
   .site-nav ul { flex-direction: row; gap: 24px; }
   .site-nav li a { padding: 4px 0; border: 0; font-size: 15px; color: var(--text-2); }
   .site-nav li a:hover { color: var(--text); }

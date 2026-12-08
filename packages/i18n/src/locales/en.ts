@@ -14,6 +14,7 @@ export const en = {
     deleteAccountHint: 'How to delete your account and data',
     continue: 'Continue',
     cancel: 'Cancel',
+    close: 'Close',
     back: 'Back',
     retry: 'Retry',
     loading: 'Loading…',
